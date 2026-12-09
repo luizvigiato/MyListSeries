@@ -94,5 +94,10 @@
     "ui.sidebar_description": "Displays the mobile sidebar.",
     "ui.toggle_sidebar": "Toggle sidebar",
     "ui.loading": "Loading",
-    "ui.breadcrumb": "Breadcrumb"
+    "ui.breadcrumb": "Breadcrumb",
+    "auth.tagline": "Every episode, every season, every friend.",
+    "auth.tagline_sub": "Track what you watch and see what your friends think.",
+    "dashboard.greeting": "Hi, :name",
+    "dashboard.empty_title": "No series yet",
+    "dashboard.empty_text": "The series you track will show up here."
 }

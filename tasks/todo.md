@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** tarefas 5, 6 e 7 feitas. Próxima: tarefa 8.
+> **Status (09/12/2026):** tarefas 5 a 8 feitas (visual: paleta do cachorro, tema escuro padrão, ícones). Próxima: tarefa 9.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -121,8 +121,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 **Descrição:** `APP_NAME`, título das páginas, logo simples (letra + cor), tema padrão **escuro** (mantendo opção claro/sistema do kit).
 **Critérios de aceite:**
 
-- [ ] Primeiro acesso (sem cookie) abre em tema escuro
-- [ ] "List My Series" na aba do navegador e na sidebar
+- [x] Primeiro acesso (sem cookie) abre em tema escuro
+- [x] "List My Series" na aba do navegador e na sidebar
       **Verificação:** `$T --filter=Appearance`; `$B`; manual em janela anônima.
       **Dependências:** 7 · **Arquivos:** `resources/js/components/app-logo*.tsx`, `resources/views/app.blade.php`, arquivo do tema do kit · **Tamanho:** S
 

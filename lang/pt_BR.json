@@ -94,5 +94,10 @@
     "ui.sidebar_description": "Mostra o menu lateral no celular.",
     "ui.toggle_sidebar": "Mostrar ou ocultar o menu",
     "ui.loading": "Carregando",
-    "ui.breadcrumb": "Caminho da página"
+    "ui.breadcrumb": "Caminho da página",
+    "auth.tagline": "Cada episódio, cada temporada, cada amigo.",
+    "auth.tagline_sub": "Acompanhe o que você assiste e veja o que seus amigos acham.",
+    "dashboard.greeting": "Olá, :name",
+    "dashboard.empty_title": "Nenhuma série ainda",
+    "dashboard.empty_text": "As séries que você acompanha vão aparecer aqui."
 }

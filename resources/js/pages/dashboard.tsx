@@ -1,29 +1,32 @@
-import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import { dashboard } from '@/routes';
+import { Head, usePage } from '@inertiajs/react';
+import AppLogoIcon from '@/components/app-logo-icon';
 import { useTranslation } from '@/lib/i18n';
+import { dashboard } from '@/routes';
 
 export default function Dashboard() {
     const { t } = useTranslation();
+    const { auth } = usePage().props;
 
     return (
         <>
             <Head title={t('nav.dashboard')} />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
+            <div className="flex flex-1 flex-col gap-8 p-4 md:p-8">
+                <h1 className="text-3xl font-bold">
+                    {t('dashboard.greeting', {
+                        name: auth.user.name.split(' ')[0],
+                    })}
+                </h1>
+
+                {/* Empty state until series exist (phase 2). */}
+                <section className="flex flex-1 flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-8 text-center">
+                    <AppLogoIcon className="size-24 rounded-2xl" />
+                    <h2 className="text-xl font-bold">
+                        {t('dashboard.empty_title')}
+                    </h2>
+                    <p className="max-w-sm text-muted-foreground">
+                        {t('dashboard.empty_text')}
+                    </p>
+                </section>
             </div>
         </>
     );

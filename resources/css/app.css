@@ -8,6 +8,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    --font-display:
+        'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui,
+        sans-serif;
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
@@ -16,6 +19,10 @@
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
+
+    /* Cream paper of the logo art; same in both themes. */
+    --color-poster: oklch(0.916 0.044 81.9);
+    --color-poster-foreground: oklch(0.222 0.019 77.6);
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -61,75 +68,76 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Palette taken from the dog logo: ink, cream and rust (screen-print poster look). */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
+    --background: oklch(0.946 0.026 82.4);
+    --foreground: oklch(0.222 0.019 77.6);
+    --card: oklch(0.975 0.015 82);
+    --card-foreground: oklch(0.222 0.019 77.6);
+    --popover: oklch(0.975 0.015 82);
+    --popover-foreground: oklch(0.222 0.019 77.6);
+    --primary: oklch(0.641 0.136 48.6);
+    --primary-foreground: oklch(0.222 0.019 77.6);
+    --secondary: oklch(0.917 0.036 83.8);
+    --secondary-foreground: oklch(0.222 0.019 77.6);
+    --muted: oklch(0.917 0.036 83.8);
+    --muted-foreground: oklch(0.486 0.037 77.8);
+    --accent: oklch(0.917 0.036 83.8);
+    --accent-foreground: oklch(0.222 0.019 77.6);
+    --destructive: oklch(0.541 0.192 25.1);
+    --destructive-foreground: oklch(0.541 0.192 25.1);
+    --border: oklch(0.851 0.044 81.9);
+    --input: oklch(0.851 0.044 81.9);
+    --ring: oklch(0.641 0.136 48.6);
+    --chart-1: oklch(0.641 0.136 48.6);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.917 0.036 83.8);
+    --sidebar-foreground: oklch(0.222 0.019 77.6);
+    --sidebar-primary: oklch(0.641 0.136 48.6);
+    --sidebar-primary-foreground: oklch(0.222 0.019 77.6);
+    --sidebar-accent: oklch(0.875 0.045 80);
+    --sidebar-accent-foreground: oklch(0.222 0.019 77.6);
+    --sidebar-border: oklch(0.851 0.044 81.9);
+    --sidebar-ring: oklch(0.641 0.136 48.6);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
+    --background: oklch(0.18 0.013 77.8);
+    --foreground: oklch(0.916 0.044 81.9);
+    --card: oklch(0.218 0.016 71.1);
+    --card-foreground: oklch(0.916 0.044 81.9);
+    --popover: oklch(0.218 0.016 71.1);
+    --popover-foreground: oklch(0.916 0.044 81.9);
+    --primary: oklch(0.707 0.13 51.4);
+    --primary-foreground: oklch(0.18 0.013 77.8);
+    --secondary: oklch(0.258 0.02 70);
+    --secondary-foreground: oklch(0.916 0.044 81.9);
+    --muted: oklch(0.258 0.02 70);
+    --muted-foreground: oklch(0.686 0.044 81.6);
+    --accent: oklch(0.258 0.02 70);
+    --accent-foreground: oklch(0.916 0.044 81.9);
+    --destructive: oklch(0.45 0.16 25);
+    --destructive-foreground: oklch(0.626 0.193 23);
+    --border: oklch(0.316 0.025 71.8);
+    --input: oklch(0.316 0.025 71.8);
+    --ring: oklch(0.707 0.13 51.4);
+    --chart-1: oklch(0.707 0.13 51.4);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);
     --chart-4: oklch(0.627 0.265 303.9);
     --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --sidebar: oklch(0.155 0.012 77);
+    --sidebar-foreground: oklch(0.916 0.044 81.9);
+    --sidebar-primary: oklch(0.707 0.13 51.4);
+    --sidebar-primary-foreground: oklch(0.18 0.013 77.8);
+    --sidebar-accent: oklch(0.258 0.02 70);
+    --sidebar-accent-foreground: oklch(0.916 0.044 81.9);
+    --sidebar-border: oklch(0.316 0.025 71.8);
+    --sidebar-ring: oklch(0.707 0.13 51.4);
 }
 
 @layer base {
@@ -139,5 +147,11 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display tracking-tight;
     }
 }
