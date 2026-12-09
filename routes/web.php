@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FriendController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\NoteController;
 use App\Http\Controllers\SeriesController;
@@ -25,8 +26,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('series/{series}/next-episode', [SeriesController::class, 'nextEpisode'])->name('series.next-episode');
     Route::patch('series/{series}/next-season', [SeriesController::class, 'nextSeason'])->name('series.next-season');
 
-    // Placeholders until the next tasks build these screens.
-    Route::inertia('friends', 'coming-soon', ['title' => 'nav.friends'])->name('friends.index');
+    Route::get('friends', [FriendController::class, 'index'])->name('friends.index');
+    Route::post('friends/{user}', [FriendController::class, 'store'])->middleware('throttle:30,1')->name('friends.store');
+    Route::patch('friends/{friendship}', [FriendController::class, 'update'])->name('friends.update');
+    Route::delete('friends/{friendship}', [FriendController::class, 'destroy'])->name('friends.destroy');
 });
 
 require __DIR__.'/settings.php';

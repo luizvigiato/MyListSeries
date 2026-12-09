@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Próximo: Checkpoint D2 (roteiro M4).
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefa 18 feita.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -307,9 +307,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 4](../docs/TESTES.md) · roteiro manual 
 **Descrição:** migration `friendships` (§7.3), model, helpers `User::friends()` / `isFriendWith()`; tela `/friends` com busca (nome ou e-mail, ≥ 3 letras, máx. 10), pedidos recebidos (aceitar/recusar), enviados (cancelar), lista de amigos (desfazer).
 **Critérios de aceite:**
 
-- [ ] Pedir a si mesmo é recusado; pedido cruzado vira aceite
-- [ ] Resultado da busca não contém e-mail nem telefone
-- [ ] Pedido pendente não conta como amizade
+- [x] Pedir a si mesmo é recusado; pedido cruzado vira aceite
+- [x] Resultado da busca não contém e-mail nem telefone
+- [x] Pedido pendente não conta como amizade
       **Verificação:** `$T --filter="Friendship|UserSearch"`; `$B`.
       **Dependências:** 9 · **Arquivos:** migration, `Friendship.php`, `User.php`, `FriendController.php`, `pages/friends/index.tsx`, testes · **Tamanho:** M
 

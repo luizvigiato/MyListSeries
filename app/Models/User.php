@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -51,6 +52,26 @@ class User extends Authenticatable implements HasLocalePreference
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Ids of accepted friends (either side of the request).
+     *
+     * @return Collection<int, int>
+     */
+    public function friendIds(): Collection
+    {
+        return Friendship::query()
+            ->whereNotNull('accepted_at')
+            ->where(fn ($q) => $q->where('requester_id', $this->id)->orWhere('addressee_id', $this->id))
+            ->get(['requester_id', 'addressee_id'])
+            ->map(fn (Friendship $f) => $f->requester_id === $this->id ? $f->addressee_id : $f->requester_id)
+            ->values();
+    }
+
+    public function isFriendWith(User $other): bool
+    {
+        return Friendship::between($this, $other)?->accepted_at !== null;
     }
 
     /** @return HasMany<Note, $this> */
