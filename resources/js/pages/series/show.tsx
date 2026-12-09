@@ -1,15 +1,18 @@
 import { Form, Head, Link, router } from '@inertiajs/react';
-import { Lock, Pencil, Play, SkipForward, Users } from 'lucide-react';
+import { ListPlus, Lock, Pencil, Play, SkipForward, Users } from 'lucide-react';
 import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
 import { DEFAULT_COVER } from '@/components/image-input';
 import InputError from '@/components/input-error';
+import type { PublicProfile } from '@/components/person';
+import Person from '@/components/person';
 import RatingInput from '@/components/rating-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { useTranslation } from '@/lib/i18n';
 import { advance } from '@/lib/series';
-import { index } from '@/routes/series';
+import { show as friendShow } from '@/routes/friends';
+import { create, index, show } from '@/routes/series';
 import type { SeriesCardData } from '@/types';
 
 type SeriesPage = SeriesCardData & { comment: string | null };
@@ -17,9 +20,14 @@ type SeriesPage = SeriesCardData & { comment: string | null };
 export default function SeriesShow({
     series,
     canEdit,
+    owner,
+    mine,
 }: {
     series: SeriesPage;
     canEdit: boolean;
+    owner: PublicProfile;
+    /** My series of the same title when this one is a friend's. */
+    mine: number | null;
 }) {
     const { t } = useTranslation();
 
@@ -112,6 +120,41 @@ export default function SeriesShow({
                                     {t('series.next_season')}
                                 </Button>
                             </div>
+                        )}
+                        {!canEdit && (
+                            <div className="flex flex-wrap items-center gap-3">
+                                <Link
+                                    href={friendShow.url(owner.id)}
+                                    className="rounded-md hover:underline"
+                                >
+                                    <Person user={owner} />
+                                </Link>
+                                <Button asChild className="ml-auto">
+                                    <Link
+                                        href={
+                                            mine
+                                                ? show.url(mine)
+                                                : create.url({
+                                                      query: {
+                                                          copy_from: series.id,
+                                                      },
+                                                  })
+                                        }
+                                    >
+                                        <ListPlus />
+                                        {t(
+                                            mine
+                                                ? 'series.see_mine'
+                                                : 'series.add_to_my_list',
+                                        )}
+                                    </Link>
+                                </Button>
+                            </div>
+                        )}
+                        {!canEdit && series.comment && (
+                            <blockquote className="border-l-2 border-primary pl-3 text-muted-foreground italic">
+                                {series.comment}
+                            </blockquote>
                         )}
                     </header>
 

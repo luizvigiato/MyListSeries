@@ -7,10 +7,11 @@ use App\Models\User;
 
 class SeriesPolicy
 {
-    /** Owner only for now; phase 4 opens public series to accepted friends (§10.6). */
+    /** Owner, or an accepted friend when the series is public (§10.6). */
     public function view(User $user, Series $series): bool
     {
-        return $series->user_id === $user->id;
+        return $series->user_id === $user->id
+            || ($series->is_public && $user->isFriendWith($series->user));
     }
 
     public function update(User $user, Series $series): bool

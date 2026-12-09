@@ -45,9 +45,14 @@ class SeriesController extends Controller
         // Not 403: someone else's series must not reveal that it exists.
         abort_unless($request->user()->can('view', $series), 404);
 
+        $mine = $series->user_id === $request->user()->id;
+
         return Inertia::render('series/show', [
             'series' => [...$series->toCard(), 'comment' => $series->comment],
             'canEdit' => $request->user()->can('update', $series),
+            'owner' => $series->user->only(['id', 'name', 'avatar']),
+            // Someone else's series: my own series of the same title, if I have it.
+            'mine' => $mine ? null : $request->user()->series()->where('title_id', $series->title_id)->value('id'),
         ]);
     }
 
@@ -89,10 +94,21 @@ class SeriesController extends Controller
         // "Found it → add" from a note: prefill the name (only the user's own notes).
         $note = $request->user()->notes()->find($request->integer('from_note'));
 
+        // "Add to my list" from a friend's series: prefill name, stream and cover.
+        $copy = $request->filled('copy_from')
+            ? Series::visibleTo($request->user())->with('title')->findOrFail($request->integer('copy_from'))
+            : null;
+
         return Inertia::render('series/form', [
             'series' => null,
             'myTitles' => $this->myTitles($request),
             'fromNote' => $note?->only(['id', 'content']),
+            'copyFrom' => $copy ? [
+                'id' => $copy->id,
+                'name' => $copy->title->name,
+                'stream' => $copy->stream,
+                'cover_url' => $copy->cover_url,
+            ] : null,
         ]);
     }
 
@@ -101,7 +117,7 @@ class SeriesController extends Controller
         $series = $request->user()->series()->make($request->seriesData());
         $series->cover = $request->hasFile('cover')
             ? $this->images->store($request->file('cover'), ImageStore::COVER)
-            : null;
+            : $this->copiedCover($request);
         $series->save();
 
         $removed = $this->removeNotesFor($request, $series);
@@ -111,6 +127,16 @@ class SeriesController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => $message]);
 
         return to_route('series.index');
+    }
+
+    /** A copy of the cover of the friend's series the form came from, if still visible. */
+    private function copiedCover(SeriesRequest $request): ?string
+    {
+        $source = $request->filled('copy_from')
+            ? Series::visibleTo($request->user())->find($request->integer('copy_from'))
+            : null;
+
+        return $source?->cover ? $this->images->copy($source->cover) : null;
     }
 
     /**

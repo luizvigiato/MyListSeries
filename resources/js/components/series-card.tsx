@@ -16,13 +16,19 @@ import type { SeriesCardData } from '@/types';
  * Poster card with quick actions (§10.3). Devices with hover get an overlay on
  * hover or keyboard focus; touch devices get a fixed +1 button and a ⋯ menu.
  * `propKey` is the page prop holding the card list, updated optimistically.
+ * `readOnly` (friends' series) shows no actions.
  */
 export default function SeriesCard({
     series,
-    propKey,
+    propKey = '',
+    readOnly = false,
+    caption,
 }: {
     series: SeriesCardData;
-    propKey: string;
+    propKey?: string;
+    readOnly?: boolean;
+    /** Extra line under the title, e.g. "Maria · 2 h ago". */
+    caption?: React.ReactNode;
 }) {
     const { t } = useTranslation();
 
@@ -76,30 +82,34 @@ export default function SeriesCard({
                 </Link>
 
                 {/* Hover devices: overlay shown on hover or when a button has keyboard focus. */}
-                <div className="pointer-events-none absolute inset-0 hidden flex-col justify-end gap-2 bg-black/65 p-3 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:flex">
-                    <QuickButton
-                        onClick={() => quick('episode')}
-                        icon={<Play className="size-4" />}
-                        label={t('series.next_episode')}
-                        name={series.name}
-                    />
-                    <QuickButton
-                        onClick={() => quick('season')}
-                        icon={<SkipForward className="size-4" />}
-                        label={t('series.next_season')}
-                        name={series.name}
-                    />
-                </div>
+                {!readOnly && (
+                    <div className="pointer-events-none absolute inset-0 hidden flex-col justify-end gap-2 bg-black/65 p-3 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:flex">
+                        <QuickButton
+                            onClick={() => quick('episode')}
+                            icon={<Play className="size-4" />}
+                            label={t('series.next_episode')}
+                            name={series.name}
+                        />
+                        <QuickButton
+                            onClick={() => quick('season')}
+                            icon={<SkipForward className="size-4" />}
+                            label={t('series.next_season')}
+                            name={series.name}
+                        />
+                    </div>
+                )}
 
                 {/* Touch devices: +1 always visible. */}
-                <button
-                    type="button"
-                    onClick={() => quick('episode')}
-                    aria-label={`${t('series.next_episode')}: ${series.name}`}
-                    className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-md [@media(hover:hover)]:hidden"
-                >
-                    +1
-                </button>
+                {!readOnly && (
+                    <button
+                        type="button"
+                        onClick={() => quick('episode')}
+                        aria-label={`${t('series.next_episode')}: ${series.name}`}
+                        className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-md [@media(hover:hover)]:hidden"
+                    >
+                        +1
+                    </button>
+                )}
             </div>
 
             <div className="flex items-start gap-1">
@@ -135,28 +145,37 @@ export default function SeriesCard({
                             {series.stream}
                         </p>
                     )}
+                    {caption && (
+                        <p className="truncate text-xs text-muted-foreground">
+                            {caption}
+                        </p>
+                    )}
                 </div>
 
                 {/* Touch devices: new season lives in the ⋯ menu. */}
-                <DropdownMenu>
-                    <DropdownMenuTrigger
-                        aria-label={`${t('series.more_actions')}: ${series.name}`}
-                        className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground [@media(hover:hover)]:hidden"
-                    >
-                        <MoreHorizontal className="size-5" />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        <DropdownMenuItem onSelect={() => quick('season')}>
-                            <SkipForward />
-                            {t('series.next_season')}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                            <Link href={SeriesController.edit.url(series.id)}>
-                                {t('series.form.edit_title')}
-                            </Link>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                {!readOnly && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger
+                            aria-label={`${t('series.more_actions')}: ${series.name}`}
+                            className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground [@media(hover:hover)]:hidden"
+                        >
+                            <MoreHorizontal className="size-5" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem onSelect={() => quick('season')}>
+                                <SkipForward />
+                                {t('series.next_season')}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                                <Link
+                                    href={SeriesController.edit.url(series.id)}
+                                >
+                                    {t('series.form.edit_title')}
+                                </Link>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                )}
             </div>
         </article>
     );

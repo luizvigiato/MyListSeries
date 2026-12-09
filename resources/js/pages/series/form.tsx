@@ -30,10 +30,18 @@ export default function SeriesForm({
     series,
     myTitles,
     fromNote = null,
+    copyFrom = null,
 }: {
     series: SeriesFormData | null;
     /** Note the user is turning into a series; deleted when saved. */
     fromNote?: { id: number; content: string } | null;
+    /** Friend's series being added to my list; its cover is copied on save. */
+    copyFrom?: {
+        id: number;
+        name: string;
+        stream: string | null;
+        cover_url: string | null;
+    } | null;
     /** title_id => series_id already in the user's list. */
     myTitles: Record<number, number>;
 }) {
@@ -60,6 +68,13 @@ export default function SeriesForm({
                 >
                     {({ processing, errors }) => (
                         <>
+                            {copyFrom && (
+                                <input
+                                    type="hidden"
+                                    name="copy_from"
+                                    value={copyFrom.id}
+                                />
+                            )}
                             {fromNote && (
                                 <input
                                     type="hidden"
@@ -77,7 +92,9 @@ export default function SeriesForm({
                                     required
                                     autoFocus={!series}
                                     defaultValue={
-                                        series?.name ?? fromNote?.content
+                                        series?.name ??
+                                        copyFrom?.name ??
+                                        fromNote?.content
                                     }
                                     placeholder={t(
                                         'series.field.name_placeholder',
@@ -126,7 +143,9 @@ export default function SeriesForm({
                                     name="stream"
                                     list="stream-options"
                                     maxLength={50}
-                                    defaultValue={series?.stream ?? ''}
+                                    defaultValue={
+                                        series?.stream ?? copyFrom?.stream ?? ''
+                                    }
                                 />
                                 <datalist id="stream-options">
                                     {STREAMS.map((stream) => (
@@ -182,7 +201,9 @@ export default function SeriesForm({
                                     id="cover"
                                     name="cover"
                                     variant="poster"
-                                    current={series?.cover_url}
+                                    current={
+                                        series?.cover_url ?? copyFrom?.cover_url
+                                    }
                                     error={errors.cover}
                                 />
                                 {series?.cover_url && (

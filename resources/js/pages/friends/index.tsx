@@ -1,4 +1,4 @@
-import { Head, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Check, Search, UserPlus, Users, X } from 'lucide-react';
 import FriendController from '@/actions/App/Http/Controllers/FriendController';
 import ConfirmDialog from '@/components/confirm-dialog';
@@ -187,7 +187,11 @@ export default function FriendsIndex({
                         </li>
                     ) : (
                         friends.map((entry) => (
-                            <Row key={entry.id} user={entry.user}>
+                            <Row
+                                key={entry.id}
+                                user={entry.user}
+                                href={FriendController.show.url(entry.user.id)}
+                            >
                                 <ConfirmDialog
                                     title={t('friends.remove_title', {
                                         name: entry.user.name,
@@ -233,14 +237,25 @@ function Section({
 
 function Row({
     user,
+    href,
     children,
 }: {
     user: PublicProfile;
+    href?: string;
     children: React.ReactNode;
 }) {
     return (
         <li className="flex items-center gap-2 rounded-xl border bg-card p-3">
-            <Person user={user} />
+            {href ? (
+                <Link
+                    href={href}
+                    className="min-w-0 flex-1 rounded-md hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                    <Person user={user} />
+                </Link>
+            ) : (
+                <Person user={user} className="flex-1" />
+            )}
             {children}
         </li>
     );

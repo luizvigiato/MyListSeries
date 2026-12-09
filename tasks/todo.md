@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefa 18 feita.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 e 19 feitas.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -318,9 +318,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 4](../docs/TESTES.md) · roteiro manual 
 **Descrição:** escopo `Series::visibleTo($user)` + `SeriesPolicy::view` (tabela §10.6); `/friends/{user}` com séries públicas (404 para não-amigo); `copy_from` no cadastro, copiando o arquivo da capa.
 **Critérios de aceite:**
 
-- [ ] Os 6 casos da tabela §10.6 cobertos por teste
-- [ ] `copy_from` de série não visível → 404/ignorado
-- [ ] Apagar a série do amigo não apaga a capa da cópia
+- [x] Os 6 casos da tabela §10.6 cobertos por teste
+- [x] `copy_from` de série não visível → 404/ignorado
+- [x] Apagar a série do amigo não apaga a capa da cópia
       **Verificação:** `$T --filter="SeriesVisibility|SeriesCopy"`; `$B`.
       **Dependências:** 13, 18 · **Arquivos:** `Series.php`, `SeriesPolicy.php`, `FriendController.php`, `SeriesController.php`, `pages/friends/show.tsx` · **Tamanho:** M
 

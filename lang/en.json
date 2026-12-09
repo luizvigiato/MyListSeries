@@ -178,5 +178,9 @@
     "friends.remove": "Unfriend",
     "friends.remove_title": "Unfriend :name?",
     "friends.remove_description": "You will stop seeing each other's public series.",
-    "friends.not_yourself": "You cannot add yourself."
+    "friends.not_yourself": "You cannot add yourself.",
+    "friends.public_series": "Public series: :count",
+    "friends.no_public_series": "No public series yet.",
+    "series.add_to_my_list": "Add to my list",
+    "series.see_mine": "See in my list"
 }

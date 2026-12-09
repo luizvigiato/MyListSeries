@@ -40,6 +40,17 @@ class FriendController extends Controller
         ]);
     }
 
+    /** A friend's profile with their public series; 404 for anyone else (§10.5). */
+    public function show(Request $request, User $user): Response
+    {
+        abort_unless($request->user()->isFriendWith($user), 404);
+
+        return Inertia::render('friends/show', [
+            'friend' => $this->publicProfile($user),
+            'series' => $user->series()->where('is_public', true)->with('title')->latest('updated_at')->get()->map->toCard(),
+        ]);
+    }
+
     /** Send a request; if the other person already asked me, this accepts it. */
     public function store(Request $request, User $user): RedirectResponse
     {

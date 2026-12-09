@@ -60,6 +60,15 @@ class ImageStore
         return $path;
     }
 
+    /** Independent copy of a stored image (new UUID), e.g. a friend's cover. */
+    public function copy(string $path): string
+    {
+        $copy = dirname($path).'/'.Str::uuid().'.webp';
+        Storage::disk('public')->copy($path, $copy);
+
+        return $copy;
+    }
+
     public function delete(?string $path): void
     {
         if ($path) {

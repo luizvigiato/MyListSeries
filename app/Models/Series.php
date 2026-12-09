@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Database\Factories\SeriesFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -48,6 +50,19 @@ class Series extends Model
             'rating' => 'integer',
             'is_public' => 'boolean',
         ];
+    }
+
+    /**
+     * Series the user may see (§10.6): their own, plus public ones of accepted friends.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        $query->where(fn ($q) => $q
+            ->where('user_id', $user->id)
+            ->orWhere(fn ($q) => $q->where('is_public', true)->whereIn('user_id', $user->friendIds())));
     }
 
     /** @return BelongsTo<User, $this> */

@@ -27,6 +27,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('series/{series}/next-season', [SeriesController::class, 'nextSeason'])->name('series.next-season');
 
     Route::get('friends', [FriendController::class, 'index'])->name('friends.index');
+    Route::get('friends/{user}', [FriendController::class, 'show'])->name('friends.show');
     Route::post('friends/{user}', [FriendController::class, 'store'])->middleware('throttle:30,1')->name('friends.store');
     Route::patch('friends/{friendship}', [FriendController::class, 'update'])->name('friends.update');
     Route::delete('friends/{friendship}', [FriendController::class, 'destroy'])->name('friends.destroy');

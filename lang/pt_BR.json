@@ -178,5 +178,9 @@
     "friends.remove": "Desfazer amizade",
     "friends.remove_title": "Desfazer amizade com :name?",
     "friends.remove_description": "Vocês deixam de ver as séries públicas um do outro.",
-    "friends.not_yourself": "Você não pode adicionar a si mesmo."
+    "friends.not_yourself": "Você não pode adicionar a si mesmo.",
+    "friends.public_series": "Séries públicas: :count",
+    "friends.no_public_series": "Nenhuma série pública ainda.",
+    "series.add_to_my_list": "Adicionar à minha lista",
+    "series.see_mine": "Ver na minha lista"
 }
