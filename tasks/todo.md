@@ -75,9 +75,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 - [x] `$T` e `$S` verdes; roteiro M0 executado
 - [x] Clone limpo → `docker compose up -d` → login do kit abre
-- [ ] Cadastro + login do kit funcionando com Postgres
-- [ ] "Esqueci a senha" do kit envia e-mail que aparece no Mailpit (`localhost:8025`), e o link redefine a senha
-- [ ] Revisão humana antes de seguir
+- [x] Cadastro + login do kit funcionando com Postgres
+- [x] "Esqueci a senha" do kit envia e-mail que aparece no Mailpit (`localhost:8025`), e o link redefine a senha
+- [x] Revisão humana antes de seguir
 
 ---
 
