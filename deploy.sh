@@ -12,8 +12,8 @@ ok() { echo "✅ $1"; }
 warn() { echo "⚠️  $1"; }
 
 # ---------------------------------------------------------------- requirements
-command -v php >/dev/null || fail "PHP not found (needs 8.3+)"
-php -r 'exit(PHP_VERSION_ID >= 80300 ? 0 : 1);' || fail "PHP $(php -r 'echo PHP_VERSION;') is too old (needs 8.3+)"
+command -v php >/dev/null || fail "PHP not found (needs 8.4.1+)"
+php -r 'exit(PHP_VERSION_ID >= 80401 ? 0 : 1);' || fail "PHP $(php -r 'echo PHP_VERSION;') is too old (needs 8.4.1+)"
 
 missing=""
 for ext in pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype; do

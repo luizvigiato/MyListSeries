@@ -107,15 +107,15 @@ Open that URL on your phone, then:
 
 ### What the server needs
 
-| What                 | Version / detail                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| PHP                  | 8.3+ with `pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype` (gd **with WebP**) |
-| Composer             | 2.x                                                                                                                     |
-| Node.js              | 22.18+ or 24.11+ (only to build the frontend)                                                                           |
-| PostgreSQL           | an empty database and a user that owns it                                                                               |
-| Web server           | nginx + PHP-FPM (example in [`docs/deploy/nginx.conf`](docs/deploy/nginx.conf)) or Apache (`public/.htaccess` is ready) |
-| HTTPS                | required to install the app on phones (e.g. Let's Encrypt / certbot)                                                    |
-| SMTP _(recommended)_ | new accounts must confirm their email                                                                                   |
+| What                 | Version / detail                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| PHP                  | 8.4.1+ with `pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype` (gd **with WebP**) |
+| Composer             | 2.x                                                                                                                       |
+| Node.js              | 22.18+ or 24.11+ (only to build the frontend)                                                                             |
+| PostgreSQL           | an empty database and a user that owns it                                                                                 |
+| Web server           | nginx + PHP-FPM (example in [`docs/deploy/nginx.conf`](docs/deploy/nginx.conf)) or Apache (`public/.htaccess` is ready)   |
+| HTTPS                | required to install the app on phones (e.g. Let's Encrypt / certbot)                                                      |
+| SMTP _(recommended)_ | new accounts must confirm their email                                                                                     |
 
 Debian / Ubuntu example (PHP 8.4 may need the `ppa:ondrej/php` / `packages.sury.org` repository):
 

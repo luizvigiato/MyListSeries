@@ -111,7 +111,7 @@ O `deploy.sh` instala e atualiza o app num servidor Linux que tenha PHP e Postgr
 
 | O quê                | Versão / detalhe                                                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| PHP                  | 8.3+ com `pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype` (gd **com WebP**)     |
+| PHP                  | 8.4.1+ com `pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype` (gd **com WebP**)   |
 | Composer             | 2.x                                                                                                                       |
 | Node.js              | 22.18+ ou 24.11+ (só para gerar o front)                                                                                  |
 | PostgreSQL           | um banco vazio e um usuário dono dele                                                                                     |
