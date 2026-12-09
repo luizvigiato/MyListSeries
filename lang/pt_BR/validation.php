@@ -128,6 +128,7 @@ return [
         'symbols' => 'O campo :attribute deve conter pelo menos um símbolo.',
         'uncompromised' => 'Este :attribute apareceu em um vazamento de dados. Escolha outro(a) :attribute.',
     ],
+    'phone' => 'O campo :attribute deve ser um telefone válido com código do país, como +55 (11) 99999-9999.',
     'present' => 'O campo :attribute deve estar presente.',
     'present_if' => 'O campo :attribute deve estar presente quando :other for :value.',
     'present_unless' => 'O campo :attribute deve estar presente a menos que :other seja :value.',

@@ -106,5 +106,12 @@
     "nav.notes": "Notes",
     "nav.main": "Main menu",
     "nav.account": "Account",
-    "common.coming_soon": "Coming soon. This screen is part of the next steps."
+    "common.coming_soon": "Coming soon. This screen is part of the next steps.",
+    "common.phone": "Phone",
+    "common.photo": "Photo",
+    "common.optional": "(optional)",
+    "photo.choose": "Choose photo",
+    "photo.change": "Change photo",
+    "photo.hint": "JPG, PNG or WebP, up to 5 MB.",
+    "photo.invalid": "Use a JPG, PNG or WebP image up to 5 MB."
 }

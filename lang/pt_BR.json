@@ -106,5 +106,12 @@
     "nav.notes": "Anotações",
     "nav.main": "Menu principal",
     "nav.account": "Conta",
-    "common.coming_soon": "Em breve. Esta tela faz parte dos próximos passos."
+    "common.coming_soon": "Em breve. Esta tela faz parte dos próximos passos.",
+    "common.phone": "Telefone",
+    "common.photo": "Foto",
+    "common.optional": "(opcional)",
+    "photo.choose": "Escolher foto",
+    "photo.change": "Trocar foto",
+    "photo.hint": "JPG, PNG ou WebP, até 5 MB.",
+    "photo.invalid": "Use uma imagem JPG, PNG ou WebP de até 5 MB."
 }

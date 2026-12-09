@@ -3,6 +3,8 @@
 namespace App\Concerns;
 
 use App\Models\User;
+use App\Rules\Phone;
+use App\Support\ImageStore;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Unique;
@@ -30,6 +32,24 @@ trait ProfileValidationRules
     protected function nameRules(): array
     {
         return ['required', 'string', 'max:255'];
+    }
+
+    /**
+     * Phone rules; run Phone::normalize() on the input before validating.
+     *
+     * @return array<int, ValidationRule|string>
+     */
+    protected function phoneRules(): array
+    {
+        return ['nullable', 'string', new Phone];
+    }
+
+    /**
+     * @return array<int, mixed>
+     */
+    protected function photoRules(): array
+    {
+        return ['nullable', ...ImageStore::rules(ImageStore::PHOTO)];
     }
 
     /**

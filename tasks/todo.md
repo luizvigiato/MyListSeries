@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefa 10 feita.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10 e 11 feitas.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -166,9 +166,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 1](../docs/TESTES.md) · roteiro manual 
 **Descrição:** colunas `phone` e `photo`; `CreateNewUser` valida e normaliza telefone (§10.8) e salva foto via `ImageStore`; formulário com campo de telefone mascarado e upload com prévia.
 **Critérios de aceite:**
 
-- [ ] Cadastro só com obrigatórios funciona; com tudo preenchido também
-- [ ] `+55 (11) 99999-9999` → salvo `+5511999999999`; `+1 415 555 0123` aceito sem máscara; `+55` com 9 dígitos rejeitado
-- [ ] Foto salva como WebP 400×400
+- [x] Cadastro só com obrigatórios funciona; com tudo preenchido também
+- [x] `+55 (11) 99999-9999` → salvo `+5511999999999`; `+1 415 555 0123` aceito sem máscara; `+55` com 9 dígitos rejeitado
+- [x] Foto salva como WebP 400×400
       **Verificação:** `$T --filter="Registration|PhoneRule"`; `$V` (`phone.test.ts`); `$B`.
       **Dependências:** 10 · **Arquivos:** migration, `CreateNewUser.php`, `app/Rules/Phone.php`, `resources/js/lib/phone.ts` (+ `.test.ts`), página de cadastro · **Tamanho:** M
 
