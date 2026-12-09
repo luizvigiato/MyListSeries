@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Próximo: Checkpoint C (revisão humana). Capas na exclusão da conta entram na fase 3.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefa 13 feita.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -189,9 +189,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 2](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint C — Usuário
 
-- [ ] `$T`, `$V`, `$B` e `$S` verdes; roteiro M2 executado
-- [ ] Fluxo completo: cadastro com foto → login → editar perfil → trocar idioma → excluir conta
-- [ ] Revisão humana
+- [x] `$T`, `$V`, `$B` e `$S` verdes; roteiro M2 executado
+- [x] Fluxo completo: cadastro com foto → login → editar perfil → trocar idioma → excluir conta
+- [x] Revisão humana
 
 ---
 
@@ -202,10 +202,10 @@ Casos em [`docs/TESTES.md` §3 → Fase 2](../docs/TESTES.md) · roteiro manual 
 **Descrição:** migrations `titles` (§7.5) e `series` (§7.2); `Title::normalize()` + "acha ou cria"; model, `SeriesPolicy`, controller resource, formulário (§10.4) com upload de capa, nota 0–5, comentário, switch pública/privada, stream com sugestões.
 **Critérios de aceite:**
 
-- [ ] Criar com só o nome funciona (temporada 1, episódio 0, privada, sem nota)
-- [ ] Dois usuários cadastrando "Attack on Titan" e "attack on titán " → **um** título, duas séries
-- [ ] Mesmo título duas vezes na lista do mesmo usuário → recusado com link para a existente
-- [ ] Outro usuário recebe 403 ao editar/apagar; apagar a série apaga o arquivo da capa
+- [x] Criar com só o nome funciona (temporada 1, episódio 0, privada, sem nota)
+- [x] Dois usuários cadastrando "Attack on Titan" e "attack on titán " → **um** título, duas séries
+- [x] Mesmo título duas vezes na lista do mesmo usuário → recusado com link para a existente
+- [x] Outro usuário recebe 403 ao editar/apagar; apagar a série apaga o arquivo da capa
       **Verificação:** `$T --filter="Series|Title"`; `$B`.
       **Dependências:** 10, 9 · **Arquivos:** 2 migrations, `Title.php`, `Series.php`, `SeriesPolicy.php`, `SeriesController.php`, `pages/series/form.tsx`, testes · **Tamanho:** M (no limite; se crescer, separar `titles` numa tarefa própria)
 

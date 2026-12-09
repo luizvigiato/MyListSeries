@@ -25,7 +25,7 @@ class SharedPropsTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        foreach (['series.index', 'series.create', 'friends.index', 'notes.index'] as $route) {
+        foreach (['series.index', 'friends.index', 'notes.index'] as $route) {
             $this->get(route($route))
                 ->assertInertia(fn (Assert $page) => $page->component('coming-soon'));
         }

@@ -2,7 +2,7 @@ import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import PhoneInput from '@/components/phone-input';
-import PhotoInput from '@/components/photo-input';
+import ImageInput from '@/components/image-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -82,7 +82,12 @@ export default function Register({ passwordRules }: Props) {
                                         {t('common.optional')}
                                     </span>
                                 </Label>
-                                <PhotoInput error={errors.photo} />
+                                <ImageInput
+                                    id="photo"
+                                    name="photo"
+                                    variant="avatar"
+                                    error={errors.photo}
+                                />
                             </div>
 
                             <div className="grid gap-2">

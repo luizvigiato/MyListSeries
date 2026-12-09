@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\SeriesFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
+
+/**
+ * One user's tracking of a catalog title: progress, rating and comment are personal.
+ *
+ * @property int $id
+ * @property int $user_id
+ * @property int $title_id
+ * @property string|null $stream
+ * @property int $season
+ * @property int $episode
+ * @property string|null $cover
+ * @property int|null $rating
+ * @property string|null $comment
+ * @property bool $is_public
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read string|null $cover_url
+ */
+#[Fillable(['title_id', 'stream', 'season', 'episode', 'cover', 'rating', 'comment', 'is_public'])]
+class Series extends Model
+{
+    /** @use HasFactory<SeriesFactory> */
+    use HasFactory;
+
+    protected $attributes = [
+        'season' => 1,
+        'episode' => 0,
+        'is_public' => false,
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'season' => 'integer',
+            'episode' => 'integer',
+            'rating' => 'integer',
+            'is_public' => 'boolean',
+        ];
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /** @return BelongsTo<Title, $this> */
+    public function title(): BelongsTo
+    {
+        return $this->belongsTo(Title::class);
+    }
+
+    /** @return Attribute<string|null, never> */
+    protected function coverUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->cover ? Storage::disk('public')->url($this->cover) : null);
+    }
+}

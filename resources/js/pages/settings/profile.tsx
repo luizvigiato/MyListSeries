@@ -4,7 +4,7 @@ import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import PhoneInput from '@/components/phone-input';
-import PhotoInput from '@/components/photo-input';
+import ImageInput from '@/components/image-input';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -111,7 +111,10 @@ export default function Profile() {
                                 <Label htmlFor="photo">
                                     {t('common.photo')}
                                 </Label>
-                                <PhotoInput
+                                <ImageInput
+                                    id="photo"
+                                    name="photo"
+                                    variant="avatar"
                                     current={auth.user.avatar}
                                     error={errors.photo}
                                 />

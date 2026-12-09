@@ -63,8 +63,9 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        // Files are not covered by the database cascade. Phase 3 adds the series covers here.
+        // Files are not covered by the database cascade.
         $images->delete($user->photo);
+        $user->series()->whereNotNull('cover')->pluck('cover')->each(fn (string $cover) => $images->delete($cover));
 
         Auth::logout();
 

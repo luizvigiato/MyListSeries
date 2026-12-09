@@ -6,19 +6,23 @@ import { useTranslation } from '@/lib/i18n';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+export const DEFAULT_COVER = '/images/default-cover.webp';
 
 /**
- * Profile photo picker with a round preview. Checks type and size before
- * sending only to fail fast; the backend has the final word.
+ * Image picker with a preview: round for the profile photo, 2:3 poster for
+ * covers. Checks type and size before sending only to fail fast; the backend
+ * has the final word.
  */
-export default function PhotoInput({
-    id = 'photo',
-    name = 'photo',
+export default function ImageInput({
+    id,
+    name,
+    variant,
     current,
     error,
 }: {
-    id?: string;
-    name?: string;
+    id: string;
+    name: string;
+    variant: 'avatar' | 'poster';
     current?: string | null;
     error?: string;
 }) {
@@ -45,7 +49,7 @@ export default function PhotoInput({
         }
 
         if (!TYPES.includes(file.type) || file.size > MAX_BYTES) {
-            setLocalError(t('photo.invalid'));
+            setLocalError(t('image.invalid'));
             event.target.value = '';
 
             return;
@@ -59,17 +63,25 @@ export default function PhotoInput({
     return (
         <div className="grid gap-2">
             <div className="flex items-center gap-4">
-                <Avatar className="size-16">
-                    {src && <AvatarImage src={src} alt="" />}
-                    <AvatarFallback className="bg-secondary">
-                        <Camera className="size-6 text-muted-foreground" />
-                    </AvatarFallback>
-                </Avatar>
+                {variant === 'avatar' ? (
+                    <Avatar className="size-16">
+                        {src && <AvatarImage src={src} alt="" />}
+                        <AvatarFallback className="bg-secondary">
+                            <Camera className="size-6 text-muted-foreground" />
+                        </AvatarFallback>
+                    </Avatar>
+                ) : (
+                    <img
+                        src={src ?? DEFAULT_COVER}
+                        alt=""
+                        className="aspect-2/3 w-20 rounded-md object-cover"
+                    />
+                )}
                 <label
                     htmlFor={id}
                     className="cursor-pointer rounded-md border px-3 py-2 text-sm font-medium focus-within:ring-[3px] focus-within:ring-ring/50 hover:bg-accent"
                 >
-                    {t(src ? 'photo.change' : 'photo.choose')}
+                    {t(src ? 'image.change' : 'image.choose')}
                     <input
                         id={id}
                         name={name}
@@ -80,7 +92,7 @@ export default function PhotoInput({
                     />
                 </label>
             </div>
-            <p className="text-xs text-muted-foreground">{t('photo.hint')}</p>
+            <p className="text-xs text-muted-foreground">{t('image.hint')}</p>
             <InputError message={localError ?? error} />
         </div>
     );
