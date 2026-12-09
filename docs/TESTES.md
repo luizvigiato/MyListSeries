@@ -72,6 +72,8 @@ Legenda: 🟢 PHPUnit · 🔵 Vitest · 🟠 smoke · 👁️ manual.
 | Props compartilhadas do Inertia contêm `locale` e `auth.can`                                                                               | 🟢   | `tests/Feature/SharedPropsTest.php`  |
 | Sem cookie de aparência, HTML sai com tema escuro                                                                                          | 🟢   | `tests/Feature/AppearanceTest.php`   |
 | `t()` traduz, troca `:placeholders` (o mais longo primeiro), cai para inglês se faltar, nunca devolve a chave crua quando existe em inglês | 🔵   | `resources/js/lib/i18n.test.ts`      |
+| Toda chave `'area.nome'` usada no código de `resources/js` existe no `en.json` (pega erro de digitação)                                    | 🔵   | `resources/js/lib/i18n-keys.test.ts` |
+| `/` redireciona para o Início (sem página de boas-vindas)                                                                                  | 🟢   | `tests/Feature/DashboardTest.php`    |
 | Filtro de navegação: item sem `can` sempre aparece; com `can` só se estiver em `auth.can`                                                  | 🔵   | `resources/js/navigation.test.ts`    |
 | Visual nas duas línguas, sidebar ≥ 768px, barra inferior < 768px, safe-area                                                                | 👁️   | roteiro M1                           |
 

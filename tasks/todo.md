@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** tarefas 5 e 6 feitas (PHPUnit 38 ok / 3 pulados de 2FA, Vitest 6/6, lint, PHPStan e tipos ok). Próxima: tarefa 7.
+> **Status (09/12/2026):** tarefas 5, 6 e 7 feitas. Próxima: tarefa 8.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -111,8 +111,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 **Descrição:** trocar todo texto fixo das telas do kit (auth, settings, dashboard, sidebar) por `t()`, com en + pt-BR.
 **Critérios de aceite:**
 
-- [ ] Nenhuma tela do kit com texto em inglês fixo no código
-- [ ] Teste de chaves iguais continua passando
+- [x] Nenhuma tela do kit com texto em inglês fixo no código
+- [x] Teste de chaves iguais continua passando
       **Verificação:** `grep` por textos entre `>` e `<` nos `.tsx` sem `t(`; `$T`; `$B`.
       **Dependências:** 6 · **Arquivos:** `resources/js/pages/**`, `lang/*.json` · **Tamanho:** M (muitos arquivos, mudança mecânica)
 
