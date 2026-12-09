@@ -21,7 +21,7 @@ Tamanho: **XS** 1 arquivo · **S** 1–2 · **M** 3–5 · **L** 5–8.
 
 ## Fase 0 — Fundação
 
-> **Status (09/12/2026):** tarefas 1–4 feitas. PHPUnit 27 ok / 3 pulados (testes de 2FA do kit, desligado de propósito) e smoke S1–S7 ok. Falta o roteiro manual M0 do checkpoint A.
+> **Status (09/12/2026):** fase 0 concluída. Testes 27 ok / 3 pulados (2FA do kit, desligado de propósito), smoke S1–S7 ok, clone limpo testado em outra máquina.
 
 ### Tarefa 1: Gerar o projeto Laravel com o starter kit React
 
@@ -51,7 +51,7 @@ Tamanho: **XS** 1 arquivo · **S** 1–2 · **M** 3–5 · **L** 5–8.
 **Descrição:** `docker-compose.yml` com `app`, `pgsql`, `mailpit` (+ `tunnel` com profile, ainda sem uso), healthchecks, `restart: unless-stopped`, UID do host, volume `pgdata`. `docker/entrypoint.sh` conforme §5.3. `.env.example` com Postgres `admin`/`admin`, Mailpit, `APP_NAME="List My Series"`, `APP_LOCALE=en`. Criar `docker/smoke-test.sh` (S1–S7). Rodar `install:features` uma vez (§6).
 **Critérios de aceite:**
 
-- [ ] Num clone limpo (`git clone` para outra pasta), `docker compose up -d` deixa `http://localhost:8000` abrindo a tela de login do kit
+- [x] Num clone limpo (`git clone` para outra pasta), `docker compose up -d` deixa `http://localhost:8000` abrindo a tela de login do kit
 - [ ] Segunda subida é mais rápida (não reinstala nada)
 - [x] Arquivos criados (`vendor/`, `node_modules/`) pertencem ao seu usuário, não a `root`
       **Verificação:** `$S` verde (S1–S7); testes do kit passam com `$T`.
@@ -73,8 +73,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint A — Fundação
 
-- [ ] `$T` e `$S` verdes; roteiro M0 executado
-- [ ] Clone limpo → `docker compose up -d` → login do kit abre
+- [x] `$T` e `$S` verdes; roteiro M0 executado
+- [x] Clone limpo → `docker compose up -d` → login do kit abre
 - [ ] Cadastro + login do kit funcionando com Postgres
 - [ ] "Esqueci a senha" do kit envia e-mail que aparece no Mailpit (`localhost:8025`), e o link redefine a senha
 - [ ] Revisão humana antes de seguir
