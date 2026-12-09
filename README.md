@@ -34,6 +34,36 @@ English · [Português](README.pt-BR.md)
 
 The only thing you need is **[Docker](https://docs.docker.com/get-docker/)**. No PHP, Composer or Node on your machine.
 
+### Requirements
+
+| Tool | Check | Notes |
+| --- | --- | --- |
+| Docker Engine | `docker --version` | the Docker service must be running |
+| Docker Compose v2 | `docker compose version` | some Linux distros ship it as a separate package (`docker-compose`) |
+| Docker Buildx | `docker buildx version` | used to build the app image; also a separate package on some distros |
+
+Arch / Manjaro:
+
+```bash
+sudo pacman -S docker docker-compose docker-buildx
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER   # use docker without sudo; log out and back in
+```
+
+Docker Desktop (Windows / macOS) already includes all three.
+
+> ⚠️ Being in the `docker` group is equivalent to root access on that machine.
+
+### Linux: user ID
+
+The app container runs as **your** user so files it creates in the project folder (`vendor/`, `node_modules/`, uploads) are not owned by `root`. It assumes user and group ID `1000`, the default for the first user on most Linux systems. Check with `id -u` and `id -g`; if either is not `1000`, start it like this:
+
+```bash
+env UID=$(id -u) GID=$(id -g) docker compose up -d
+```
+
+### Run
+
 ```bash
 git clone https://github.com/<your-user>/list-my-series.git
 cd list-my-series
