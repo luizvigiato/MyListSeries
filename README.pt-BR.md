@@ -16,9 +16,9 @@
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/desktop.png" alt="Minha lista no navegador do computador" width="68%">
+  <img src="docs/screenshots/web_chrome.png" alt="Início no navegador do computador" width="68%">
   &nbsp;
-  <img src="docs/screenshots/mobile.png" alt="Início no celular" width="24%">
+  <img src="docs/screenshots/phone.jpg" alt="Início no celular" width="24%">
 </p>
 
 O planejamento completo está em [`PLANEJAMENTO.md`](PLANEJAMENTO.md).

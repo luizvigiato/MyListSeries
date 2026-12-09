@@ -69,7 +69,7 @@ export default function SeriesCard({
                 />
                 {series.friends_rating && (
                     <span
-                        className="absolute top-2 left-2 z-10 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white"
+                        className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white"
                         title={t(ratingAudienceKey(series.friends_rating), {
                             count: series.friends_rating.count,
                         })}

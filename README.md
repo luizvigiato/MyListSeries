@@ -16,9 +16,9 @@ English · [Português](README.pt-BR.md)
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/desktop.png" alt="My list on a desktop browser" width="68%">
+  <img src="docs/screenshots/web_chrome.png" alt="Home on a desktop browser" width="68%">
   &nbsp;
-  <img src="docs/screenshots/mobile.png" alt="Home on a phone" width="24%">
+  <img src="docs/screenshots/phone.jpg" alt="Home on a phone" width="24%">
 </p>
 
 ---
