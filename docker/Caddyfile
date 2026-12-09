@@ -1,0 +1,12 @@
+{
+	frankenphp
+	# HTTPS only through the optional tunnel (PLANEJAMENTO.md §14.3).
+	auto_https off
+	admin off
+}
+
+:8000 {
+	root * /app/public
+	encode zstd br gzip
+	php_server
+}
