@@ -149,13 +149,13 @@ Legenda: 🟢 PHPUnit · 🔵 Vitest · 🟠 smoke · 👁️ manual.
 
 ### Fase 6 — PWA (tarefas 21–22)
 
-| Caso                                                                              | Tipo | Arquivo                              |
-| --------------------------------------------------------------------------------- | ---- | ------------------------------------ |
-| S8–S10 (headers do SW, manifest, cache de assets)                                 | 🟠   | `docker/smoke-test.sh`               |
-| `app.blade.php` contém `rel="manifest"`, `apple-touch-icon`, `viewport-fit=cover` | 🟢   | `tests/Feature/PwaMetaTest.php`      |
-| Com `X-Forwarded-Proto: https`, URLs geradas saem `https://` (trustProxies)       | 🟢   | `tests/Feature/TrustProxiesTest.php` |
-| DevTools → Manifest → Installability sem erros, SW com escopo `/`, Inertia fora do Cache Storage         | 👁️   | roteiro M6                           |
-| Instalar no Android e iPhone; **atualização sem reinstalar**                      | 👁️   | roteiro M6                           |
+| Caso                                                                                             | Tipo | Arquivo                              |
+| ------------------------------------------------------------------------------------------------ | ---- | ------------------------------------ |
+| S8–S10 (headers do SW, manifest, cache de assets)                                                | 🟠   | `docker/smoke-test.sh`               |
+| `app.blade.php` contém `rel="manifest"`, `apple-touch-icon`, `viewport-fit=cover`                | 🟢   | `tests/Feature/PwaMetaTest.php`      |
+| Com `X-Forwarded-Proto: https`, URLs geradas saem `https://` (trustProxies)                      | 🟢   | `tests/Feature/TrustProxiesTest.php` |
+| DevTools → Manifest → Installability sem erros, SW com escopo `/`, Inertia fora do Cache Storage | 👁️   | roteiro M6                           |
+| Instalar no Android e iPhone; **atualização sem reinstalar**                                     | 👁️   | roteiro M6                           |
 
 ### Fase 7 — Fechamento (tarefas 23–24)
 

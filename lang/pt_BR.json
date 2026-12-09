@@ -190,5 +190,11 @@
     "series.you_and_friends_one": "você e :count amigo",
     "series.you_and_friends_other": "você e :count amigos",
     "series.group_average": "Média",
-    "rating.average": "Média :n de 5"
+    "rating.average": "Média :n de 5",
+    "install.title": "Instale o List My Series",
+    "install.button": "Instalar",
+    "install.dismiss": "Agora não",
+    "install.share": "Compartilhar",
+    "install.ios_before": "Toque em",
+    "install.ios_after": "e depois em “Adicionar à Tela de Início”."
 }

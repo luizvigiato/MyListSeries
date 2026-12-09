@@ -190,5 +190,11 @@
     "series.you_and_friends_one": "you and :count friend",
     "series.you_and_friends_other": "you and :count friends",
     "series.group_average": "Average",
-    "rating.average": "Average :n of 5"
+    "rating.average": "Average :n of 5",
+    "install.title": "Install List My Series",
+    "install.button": "Install",
+    "install.dismiss": "Not now",
+    "install.share": "Share",
+    "install.ios_before": "Tap",
+    "install.ios_after": "then “Add to Home Screen”."
 }
