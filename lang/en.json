@@ -137,5 +137,6 @@
     "series.field.comment_placeholder": "What did you think?",
     "series.open_existing": "Open the series",
     "series.delete": "Delete series",
-    "series.delete_confirm": "Delete this series? This cannot be undone."
+    "series.delete_confirm": "Delete this series? This cannot be undone.",
+    "series.suggestions": "Titles already in the catalog"
 }

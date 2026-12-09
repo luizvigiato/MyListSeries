@@ -137,5 +137,6 @@
     "series.field.comment_placeholder": "O que você achou?",
     "series.open_existing": "Abrir a série",
     "series.delete": "Apagar série",
-    "series.delete_confirm": "Apagar esta série? Isso não pode ser desfeito."
+    "series.delete_confirm": "Apagar esta série? Isso não pode ser desfeito.",
+    "series.suggestions": "Títulos já cadastrados"
 }

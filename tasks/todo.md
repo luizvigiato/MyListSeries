@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefa 13 feita.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 e 13b feitas.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -214,9 +214,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 2](../docs/TESTES.md) · roteiro manual 
 **Descrição:** `GET /titles/search?q=` (≥ 2 letras, máx. 8, busca no `normalized_name`); autocomplete no campo nome do formulário; aviso "você já tem esta série" quando o título escolhido já estiver na lista.
 **Critérios de aceite:**
 
-- [ ] Digitar "atta" sugere "Attack on Titan" cadastrado por outro usuário
-- [ ] Resposta tem só `id` e `name` (nada sobre quem cadastrou)
-- [ ] Navegável por teclado (setas + Enter) e com rótulos para leitor de tela
+- [x] Digitar "atta" sugere "Attack on Titan" cadastrado por outro usuário
+- [x] Resposta tem só `id` e `name` (nada sobre quem cadastrou)
+- [x] Navegável por teclado (setas + Enter) e com rótulos para leitor de tela
       **Verificação:** `$T --filter=TitleSearch`; `$B`.
       **Dependências:** 13 · **Arquivos:** `TitleController.php`, `routes/web.php`, `components/title-autocomplete.tsx`, `pages/series/form.tsx`, testes · **Tamanho:** S
 

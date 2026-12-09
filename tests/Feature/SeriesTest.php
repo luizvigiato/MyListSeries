@@ -27,6 +27,16 @@ class SeriesTest extends TestCase
             ->assertInertia(fn ($page) => $page->component('series/form'));
     }
 
+    public function test_form_knows_which_titles_are_already_in_the_list()
+    {
+        $user = User::factory()->create();
+        $series = Series::factory()->for($user)->create();
+        Series::factory()->create(); // someone else's
+
+        $this->actingAs($user)->get(route('series.create'))
+            ->assertInertia(fn ($page) => $page->where('myTitles', [$series->title_id => $series->id]));
+    }
+
     public function test_creating_with_only_the_name_uses_defaults()
     {
         $user = User::factory()->create();

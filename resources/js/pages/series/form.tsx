@@ -1,8 +1,10 @@
 import { Form, Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
 import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
 import ImageInput from '@/components/image-input';
 import InputError from '@/components/input-error';
 import RatingInput from '@/components/rating-input';
+import TitleAutocomplete from '@/components/title-autocomplete';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -25,10 +27,14 @@ const STREAMS = [
 
 export default function SeriesForm({
     series,
+    myTitles,
 }: {
     series: SeriesFormData | null;
+    /** title_id => series_id already in the user's list. */
+    myTitles: Record<number, number>;
 }) {
     const { t } = useTranslation();
+    const [duplicateOf, setDuplicateOf] = useState<number | null>(null);
     const title = t(
         series ? 'series.form.edit_title' : 'series.form.create_title',
     );
@@ -60,22 +66,39 @@ export default function SeriesForm({
                                 <Label htmlFor="name">
                                     {t('series.field.name')}
                                 </Label>
-                                <Input
+                                <TitleAutocomplete
                                     id="name"
                                     name="name"
                                     required
                                     autoFocus={!series}
-                                    autoComplete="off"
                                     defaultValue={series?.name}
                                     placeholder={t(
                                         'series.field.name_placeholder',
                                     )}
+                                    onPick={(title) => {
+                                        const existing =
+                                            title && myTitles[title.id];
+
+                                        setDuplicateOf(
+                                            existing && existing !== series?.id
+                                                ? existing
+                                                : null,
+                                        );
+                                    }}
                                 />
-                                <InputError message={errors.name} />
-                                {errors.existing_series && (
+                                <InputError
+                                    message={
+                                        errors.name ??
+                                        (duplicateOf
+                                            ? t('series.already_in_list')
+                                            : undefined)
+                                    }
+                                />
+                                {(duplicateOf || errors.existing_series) && (
                                     <Link
                                         href={edit.url(
-                                            Number(errors.existing_series),
+                                            duplicateOf ??
+                                                Number(errors.existing_series),
                                         )}
                                         className="text-sm font-medium underline underline-offset-4"
                                     >

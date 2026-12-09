@@ -6,6 +6,7 @@ use App\Http\Requests\SeriesRequest;
 use App\Models\Series;
 use App\Support\ImageStore;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -14,9 +15,12 @@ class SeriesController extends Controller
 {
     public function __construct(private ImageStore $images) {}
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return Inertia::render('series/form', ['series' => null]);
+        return Inertia::render('series/form', [
+            'series' => null,
+            'myTitles' => $this->myTitles($request),
+        ]);
     }
 
     public function store(SeriesRequest $request): RedirectResponse
@@ -32,11 +36,14 @@ class SeriesController extends Controller
         return to_route('series.index');
     }
 
-    public function edit(Series $series): Response
+    public function edit(Request $request, Series $series): Response
     {
         Gate::authorize('update', $series);
 
-        return Inertia::render('series/form', ['series' => $this->formData($series)]);
+        return Inertia::render('series/form', [
+            'series' => $this->formData($series),
+            'myTitles' => $this->myTitles($request),
+        ]);
     }
 
     public function update(SeriesRequest $request, Series $series): RedirectResponse
@@ -69,6 +76,17 @@ class SeriesController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => __('series.deleted')]);
 
         return to_route('series.index');
+    }
+
+    /**
+     * title_id => series_id of the user's list, so the form can warn right after
+     * a suggestion is picked ("you already have this series").
+     *
+     * @return array<int, int>
+     */
+    private function myTitles(Request $request): array
+    {
+        return $request->user()->series()->pluck('id', 'title_id')->all();
     }
 
     /** @return array<string, mixed> */
