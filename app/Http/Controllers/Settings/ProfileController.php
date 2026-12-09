@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
+use App\Support\ImageStore;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,9 +29,21 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(ProfileUpdateRequest $request, ImageStore $images): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $user->fill($request->safe()->except(['photo', 'remove_photo']));
+
+        if ($request->hasFile('photo') || $request->boolean('remove_photo')) {
+            $images->delete($user->photo);
+            $user->photo = $request->hasFile('photo')
+                ? $images->store($request->file('photo'), ImageStore::PHOTO)
+                : null;
+        }
+
+        if ($user->isDirty('locale')) {
+            $request->session()->put('locale', $user->locale);
+        }
 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
@@ -46,9 +59,12 @@ class ProfileController extends Controller
     /**
      * Delete the user's profile.
      */
-    public function destroy(ProfileDeleteRequest $request): RedirectResponse
+    public function destroy(ProfileDeleteRequest $request, ImageStore $images): RedirectResponse
     {
         $user = $request->user();
+
+        // Files are not covered by the database cascade. Phase 3 adds the series covers here.
+        $images->delete($user->photo);
 
         Auth::logout();
 

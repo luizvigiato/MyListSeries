@@ -70,7 +70,7 @@
     "settings.nav.appearance": "Aparência",
     "settings.profile.title": "Configurações do perfil",
     "settings.profile.heading": "Perfil",
-    "settings.profile.description": "Atualize seu nome e seu endereço de e-mail",
+    "settings.profile.description": "Atualize seu nome, contato, foto e idioma",
     "settings.security.title": "Configurações de segurança",
     "settings.security.heading": "Alterar senha",
     "settings.security.description": "Use uma senha longa e aleatória para manter sua conta segura",
@@ -113,5 +113,6 @@
     "photo.choose": "Escolher foto",
     "photo.change": "Trocar foto",
     "photo.hint": "JPG, PNG ou WebP, até 5 MB.",
-    "photo.invalid": "Use uma imagem JPG, PNG ou WebP de até 5 MB."
+    "photo.invalid": "Use uma imagem JPG, PNG ou WebP de até 5 MB.",
+    "photo.remove": "Remover foto"
 }

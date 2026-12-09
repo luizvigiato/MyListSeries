@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10 e 11 feitas.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Próximo: Checkpoint C (revisão humana). Capas na exclusão da conta entram na fase 3.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -177,9 +177,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 1](../docs/TESTES.md) · roteiro manual 
 **Descrição:** tela de perfil do kit ganha telefone, foto (trocar/remover) e idioma. Excluir conta apaga foto e capas do disco antes do cascade.
 **Critérios de aceite:**
 
-- [ ] Trocar a foto apaga o arquivo antigo
-- [ ] Mudar idioma no perfil muda a interface na hora
-- [ ] Excluir a conta não deixa arquivos órfãos em `storage/app/public`
+- [x] Trocar a foto apaga o arquivo antigo
+- [x] Mudar idioma no perfil muda a interface na hora
+- [x] Excluir a conta não deixa arquivos órfãos em `storage/app/public`
       **Verificação:** `$T --filter=Profile`; `$B`.
       **Dependências:** 11 · **Arquivos:** `ProfileController.php` (ou equivalente do kit), página de perfil, testes · **Tamanho:** M
 

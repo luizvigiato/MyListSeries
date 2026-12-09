@@ -3,9 +3,11 @@
 namespace App\Http\Requests\Settings;
 
 use App\Concerns\ProfileValidationRules;
+use App\Rules\Phone;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ProfileUpdateRequest extends FormRequest
 {
@@ -19,6 +21,8 @@ class ProfileUpdateRequest extends FormRequest
         if (config('fortify.lowercase_usernames') && is_string($this->input('email'))) {
             $this->merge(['email' => Str::lower($this->input('email'))]);
         }
+
+        $this->merge(['phone' => Phone::normalize($this->input('phone'))]);
     }
 
     /**
@@ -28,6 +32,12 @@ class ProfileUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        return $this->profileRules($this->user()->id);
+        return [
+            ...$this->profileRules($this->user()->id),
+            'phone' => $this->phoneRules(),
+            'photo' => $this->photoRules(),
+            'remove_photo' => ['boolean'],
+            'locale' => ['sometimes', Rule::in(config('app.supported_locales'))],
+        ];
     }
 }

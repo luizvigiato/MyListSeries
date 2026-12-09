@@ -79,19 +79,19 @@ Legenda: 🟢 PHPUnit · 🔵 Vitest · 🟠 smoke · 👁️ manual.
 
 ### Fase 2 — Usuário (tarefas 10–12)
 
-| Caso                                                                                                                                                                            | Tipo | Arquivo                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | --------------------------------------- |
-| JPG grande → WebP no tamanho alvo (capa 600×900, foto 400×400), retorna só o caminho                                                                                            | 🟢   | `tests/Unit/ImageStoreTest.php`         |
-| Nome do arquivo é UUID, nunca o nome enviado                                                                                                                                    | 🟢   | idem                                    |
-| `delete()` remove o arquivo; caminho `null` não quebra                                                                                                                          | 🟢   | idem                                    |
-| Rejeita: > 5 MB, SVG, GIF, abaixo do mínimo, acima de 6000 px — mensagem traduzida                                                                                              | 🟢   | `tests/Feature/ImageValidationTest.php` |
-| Cadastro só com obrigatórios / com todos os campos                                                                                                                              | 🟢   | `tests/Feature/RegistrationTest.php`    |
-| Cadastro sem nome, e-mail ou senha → erro em cada campo                                                                                                                         | 🟢   | idem                                    |
-| Telefone: `+55 (11) 99999-9999` → `+5511999999999`; `+55 (11) 3333-4444` aceito; `+55` com 9 dígitos rejeitado; DDD `0x` rejeitado; `+1 415 555 0123` aceito; sem `+` rejeitado | 🟢   | `tests/Unit/PhoneRuleTest.php`          |
-| Máscara: `+5511999999999` → `+55 (11) 99999-9999`; `+551133334444` → `+55 (11) 3333-4444`; `+14155550123` fica sem máscara; digitação parcial não quebra                        | 🔵   | `resources/js/lib/phone.test.ts`        |
-| Perfil: trocar foto apaga a antiga; remover foto apaga o arquivo; mudar idioma grava `users.locale`                                                                             | 🟢   | `tests/Feature/ProfileTest.php`         |
-| Excluir conta apaga foto e capas do disco                                                                                                                                       | 🟢   | idem                                    |
-| Prévia da foto, máscara enquanto digita                                                                                                                                         | 👁️   | roteiro M2                              |
+| Caso                                                                                                                                                                            | Tipo | Arquivo                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---------------------------------------------- |
+| JPG grande → WebP no tamanho alvo (capa 600×900, foto 400×400), retorna só o caminho                                                                                            | 🟢   | `tests/Unit/ImageStoreTest.php`                |
+| Nome do arquivo é UUID, nunca o nome enviado                                                                                                                                    | 🟢   | idem                                           |
+| `delete()` remove o arquivo; caminho `null` não quebra                                                                                                                          | 🟢   | idem                                           |
+| Rejeita: > 5 MB, SVG, GIF, abaixo do mínimo, acima de 6000 px — mensagem traduzida                                                                                              | 🟢   | `tests/Feature/ImageValidationTest.php`        |
+| Cadastro só com obrigatórios / com todos os campos                                                                                                                              | 🟢   | `tests/Feature/Auth/RegistrationTest.php`      |
+| Cadastro sem nome, e-mail ou senha → erro em cada campo                                                                                                                         | 🟢   | idem                                           |
+| Telefone: `+55 (11) 99999-9999` → `+5511999999999`; `+55 (11) 3333-4444` aceito; `+55` com 9 dígitos rejeitado; DDD `0x` rejeitado; `+1 415 555 0123` aceito; sem `+` rejeitado | 🟢   | `tests/Unit/PhoneRuleTest.php`                 |
+| Máscara: `+5511999999999` → `+55 (11) 99999-9999`; `+551133334444` → `+55 (11) 3333-4444`; `+14155550123` fica sem máscara; digitação parcial não quebra                        | 🔵   | `resources/js/lib/phone.test.ts`               |
+| Perfil: trocar foto apaga a antiga; remover foto apaga o arquivo; mudar idioma grava `users.locale`                                                                             | 🟢   | `tests/Feature/Settings/ProfileExtrasTest.php` |
+| Excluir conta apaga foto (e, a partir da fase 3, as capas) do disco                                                                                                             | 🟢   | idem                                           |
+| Prévia da foto, máscara enquanto digita                                                                                                                                         | 👁️   | roteiro M2                                     |
 
 ### Fase 3 — Séries (tarefas 13–15)
 
