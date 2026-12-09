@@ -99,7 +99,6 @@
     "auth.tagline_sub": "Track what you watch and see what your friends think.",
     "dashboard.greeting": "Hi, :name",
     "dashboard.empty_title": "No series yet",
-    "dashboard.empty_text": "The series you track will show up here.",
     "nav.series": "My list",
     "nav.add": "Add",
     "nav.friends": "Friends",
@@ -148,5 +147,7 @@
     "series.all_streams": "All streams",
     "series.no_match": "No series match these filters.",
     "series.empty_text": "Add the series you are watching to track episodes and seasons.",
-    "series.add_first": "Add your first series"
+    "series.add_first": "Add your first series",
+    "dashboard.continue_watching": "Continue watching",
+    "dashboard.see_all": "See all"
 }

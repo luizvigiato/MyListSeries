@@ -99,7 +99,6 @@
     "auth.tagline_sub": "Acompanhe o que você assiste e veja o que seus amigos acham.",
     "dashboard.greeting": "Olá, :name",
     "dashboard.empty_title": "Nenhuma série ainda",
-    "dashboard.empty_text": "As séries que você acompanha vão aparecer aqui.",
     "nav.series": "Minha lista",
     "nav.add": "Adicionar",
     "nav.friends": "Amigos",
@@ -148,5 +147,7 @@
     "series.all_streams": "Todos os streams",
     "series.no_match": "Nenhuma série com esses filtros.",
     "series.empty_text": "Adicione as séries que você está assistindo para acompanhar episódios e temporadas.",
-    "series.add_first": "Adicionar a primeira série"
+    "series.add_first": "Adicionar a primeira série",
+    "dashboard.continue_watching": "Continuar assistindo",
+    "dashboard.see_all": "Ver tudo"
 }

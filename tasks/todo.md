@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13, 13b e 14 feitas.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13, 13b, 14 e 15 feitas.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -238,8 +238,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 2](../docs/TESTES.md) · roteiro manual 
 **Descrição:** dashboard com carrossel por `updated_at`, +1 no card (reaproveita o card), estado vazio com chamada para adicionar.
 **Critérios de aceite:**
 
-- [ ] Série que recebeu +1 vai para o começo do carrossel
-- [ ] Usuário sem séries vê o convite para adicionar
+- [x] Série que recebeu +1 vai para o começo do carrossel
+- [x] Usuário sem séries vê o convite para adicionar
       **Verificação:** `$T --filter=Dashboard`; `$B`.
       **Dependências:** 14 · **Arquivos:** rota/controller do dashboard, `pages/dashboard.tsx` · **Tamanho:** S
 

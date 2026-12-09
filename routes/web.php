@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\SeriesController;
 use App\Http\Controllers\TitleController;
@@ -10,7 +11,7 @@ Route::redirect('/', '/dashboard')->name('home');
 Route::post('locale', LocaleController::class)->name('locale.update');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('titles/search', [TitleController::class, 'search'])
         ->middleware('throttle:120,1')
