@@ -2,6 +2,7 @@ import { Form, Head, Link, router } from '@inertiajs/react';
 import { Check, NotebookPen, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import NoteController from '@/actions/App/Http/Controllers/NoteController';
+import ConfirmDialog from '@/components/confirm-dialog';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,11 +17,9 @@ export default function NotesIndex({ notes }: { notes: Note[] }) {
     const [editing, setEditing] = useState<number | null>(null);
 
     function destroy(note: Note) {
-        if (window.confirm(t('notes.delete_confirm'))) {
-            router.delete(NoteController.destroy.url(note.id), {
-                preserveScroll: true,
-            });
-        }
+        router.delete(NoteController.destroy.url(note.id), {
+            preserveScroll: true,
+        });
     }
 
     return (
@@ -156,14 +155,27 @@ export default function NotesIndex({ notes }: { notes: Note[] }) {
                                             >
                                                 <Pencil />
                                             </Button>
-                                            <Button
-                                                size="icon"
-                                                variant="ghost"
-                                                aria-label={t('notes.delete')}
-                                                onClick={() => destroy(note)}
-                                            >
-                                                <Trash2 />
-                                            </Button>
+                                            <ConfirmDialog
+                                                title={t(
+                                                    'notes.delete_confirm',
+                                                )}
+                                                description={note.content}
+                                                confirmLabel={t(
+                                                    'common.delete',
+                                                )}
+                                                onConfirm={() => destroy(note)}
+                                                trigger={
+                                                    <Button
+                                                        size="icon"
+                                                        variant="ghost"
+                                                        aria-label={t(
+                                                            'notes.delete',
+                                                        )}
+                                                    >
+                                                        <Trash2 />
+                                                    </Button>
+                                                }
+                                            />
                                         </div>
                                     </div>
                                 )}

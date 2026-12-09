@@ -136,7 +136,6 @@
     "series.field.comment_placeholder": "O que você achou?",
     "series.open_existing": "Abrir a série",
     "series.delete": "Apagar série",
-    "series.delete_confirm": "Apagar esta série? Isso não pode ser desfeito.",
     "series.suggestions": "Títulos já cadastrados",
     "series.progress": "T:season · E:episode",
     "series.next_episode": "+1 episódio",
@@ -160,5 +159,8 @@
     "notes.found_it": "Já achei → adicionar",
     "notes.edit": "Editar anotação",
     "notes.delete": "Apagar anotação",
-    "notes.delete_confirm": "Apagar esta anotação?"
+    "notes.delete_confirm": "Apagar esta anotação?",
+    "common.delete": "Apagar",
+    "series.delete_title": "Apagar “:name”?",
+    "series.delete_description": "Progresso, nota, comentário e capa serão apagados. Isso não pode ser desfeito."
 }

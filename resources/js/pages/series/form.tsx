@@ -1,6 +1,7 @@
 import { Form, Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
+import ConfirmDialog from '@/components/confirm-dialog';
 import ImageInput from '@/components/image-input';
 import InputError from '@/components/input-error';
 import RatingInput from '@/components/rating-input';
@@ -44,12 +45,6 @@ export default function SeriesForm({
     const action = series
         ? SeriesController.update.form(series.id)
         : SeriesController.store.form();
-
-    function destroy() {
-        if (series && window.confirm(t('series.delete_confirm'))) {
-            router.delete(SeriesController.destroy.url(series.id));
-        }
-    }
 
     return (
         <>
@@ -268,14 +263,31 @@ export default function SeriesForm({
                                     {t('common.save')}
                                 </Button>
                                 {series && (
-                                    <Button
-                                        type="button"
-                                        variant="ghost"
-                                        className="ml-auto text-destructive-foreground"
-                                        onClick={destroy}
-                                    >
-                                        {t('series.delete')}
-                                    </Button>
+                                    <ConfirmDialog
+                                        title={t('series.delete_title', {
+                                            name: series.name,
+                                        })}
+                                        description={t(
+                                            'series.delete_description',
+                                        )}
+                                        confirmLabel={t('common.delete')}
+                                        onConfirm={() =>
+                                            router.delete(
+                                                SeriesController.destroy.url(
+                                                    series.id,
+                                                ),
+                                            )
+                                        }
+                                        trigger={
+                                            <Button
+                                                type="button"
+                                                variant="ghost"
+                                                className="ml-auto text-destructive-foreground"
+                                            >
+                                                {t('series.delete')}
+                                            </Button>
+                                        }
+                                    />
                                 )}
                             </div>
                         </>

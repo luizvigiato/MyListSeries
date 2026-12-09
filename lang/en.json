@@ -136,7 +136,6 @@
     "series.field.comment_placeholder": "What did you think?",
     "series.open_existing": "Open the series",
     "series.delete": "Delete series",
-    "series.delete_confirm": "Delete this series? This cannot be undone.",
     "series.suggestions": "Titles already in the catalog",
     "series.progress": "S:season · E:episode",
     "series.next_episode": "+1 episode",
@@ -160,5 +159,8 @@
     "notes.found_it": "Found it → add",
     "notes.edit": "Edit note",
     "notes.delete": "Delete note",
-    "notes.delete_confirm": "Delete this note?"
+    "notes.delete_confirm": "Delete this note?",
+    "common.delete": "Delete",
+    "series.delete_title": "Delete “:name”?",
+    "series.delete_description": "Progress, rating, comment and cover will be gone. This cannot be undone."
 }
