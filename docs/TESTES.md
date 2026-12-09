@@ -1,4 +1,4 @@
-# Testes — List My Series
+# Testes — My List Series
 
 Especificação: [`../PLANEJAMENTO.md`](../PLANEJAMENTO.md) · Tarefas: [`../tasks/todo.md`](../tasks/todo.md)
 
@@ -40,7 +40,7 @@ Roda **no host**, com os containers no ar. Sai com código ≠ 0 na primeira fal
 | S6  | `upload_max_filesize=6M`, `post_max_size=8M`                                     | 2                |
 | S7  | `vendor/`, `node_modules/`, `storage/` pertencem ao UID do host (não `root`)     | 3                |
 | S8  | `GET /build/sw.js` → 200, `Cache-Control: no-cache`, `Service-Worker-Allowed: /` | 21               |
-| S9  | `GET /build/manifest.webmanifest` → 200, contém `"name":"List My Series"`        | 21               |
+| S9  | `GET /build/manifest.webmanifest` → 200, contém `"name":"My List Series"`        | 21               |
 | S10 | `GET /build/assets/<algum arquivo>` → `Cache-Control` com `immutable`            | 21               |
 
 ## 3. Casos de teste por fase

@@ -1,8 +1,8 @@
-# List My Series — Planejamento
+# My List Series — Planejamento
 
 Projeto simples para portfólio (GitHub). Nesta fase só existem este documento e o README; nada foi instalado ou gerado ainda.
 
-A pasta local pode continuar `SistemaAnimes`; o repositório no GitHub será `list-my-series`.
+A pasta local pode continuar `SistemaAnimes`; o repositório no GitHub é `MyListSeries`.
 
 ## 1. O problema
 
@@ -46,7 +46,7 @@ Com Inertia, o React é servido pelo próprio Laravel; o Vite só compila os ass
 Laravel na **raiz**. Quem clonar faz só:
 
 ```bash
-git clone <repo> && cd list-my-series
+git clone <repo> && cd MyListSeries
 docker compose up -d
 # app: http://localhost:8000   e-mails: http://localhost:8025
 ```
@@ -267,7 +267,7 @@ MAIL_MAILER=smtp
 MAIL_HOST=mailpit
 MAIL_PORT=1025
 MAIL_FROM_ADDRESS=no-reply@listmyseries.local
-MAIL_FROM_NAME="List My Series"
+MAIL_FROM_NAME="My List Series"
 ```
 
 ### 10.2 Início (`/dashboard`)
@@ -468,7 +468,7 @@ Instalar no celular como app (tela cheia, ícone) e pegar cada versão nova **so
 ### 14.2 Peças
 
 - `vite-plugin-pwa` gera `manifest.webmanifest` e `sw.js`.
-- Manifest: `name: "List My Series"`, `short_name: "My Series"`, `display: "standalone"`, `start_url: "/dashboard"`, cores do tema escuro. O nome é o mesmo nos dois idiomas, então um manifest só basta.
+- Manifest: `name: "My List Series"`, `short_name: "MyListSeries"`, `display: "standalone"`, `start_url: "/dashboard"`, cores do tema escuro. O nome é o mesmo nos dois idiomas, então um manifest só basta.
 - Ícones: 192, 512, 512 _maskable_, `apple-touch-icon` 180.
 - `app.blade.php`: `<link rel="manifest">`, `theme-color`, `apple-touch-icon`, `apple-mobile-web-app-capable`, `viewport-fit=cover`.
 
@@ -549,8 +549,8 @@ Resumo. O detalhamento em tarefas com critério de pronto está em [`tasks/todo.
 ## 18. Git / GitHub
 
 - **Commits sem assinatura/co-autoria do Claude.**
-- `.env` fora do Git; `.env.example` com `admin`/`admin`, `APP_NAME="List My Series"`, `TMDB_API_KEY=` vazio.
-- Repositório **público**, nome sugerido `list-my-series`, licença **MIT** (arquivo `LICENSE`).
+- `.env` fora do Git; `.env.example` com `admin`/`admin`, `APP_NAME="My List Series"`, `TMDB_API_KEY=` vazio.
+- Repositório **público**, nome `MyListSeries`, licença **MIT** (arquivo `LICENSE`).
 - `README.md` em inglês + `README.pt-BR.md`, com link entre eles: requisito (só Docker), comando único, URLs, como testar no celular. **Já criados**; atualizar conforme o projeto andar.
 
 ## 19. Riscos conhecidos
@@ -566,23 +566,23 @@ Resumo. O detalhamento em tarefas com critério de pronto está em [`tasks/todo.
 
 ## 20. Decisões tomadas
 
-| #   | Decisão                            | Escolha                                                                                                    |
-| --- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 1   | Busca automática de capa (AniList) | mantida, opcional, último passo                                                                            |
-| 2   | Visibilidade "pública"             | só amigos                                                                                                  |
-| 3   | Catálogo de séries                 | **catálogo compartilhado de títulos** (7.5) + acompanhamento por usuário; média de notas dos amigos (10.9) |
-| 4   | Recuperar senha                    | **link de redefinição** (padrão Fortify)                                                                   |
-| 5   | Confirmar e-mail no cadastro       | não                                                                                                        |
-| 6   | Busca de amigos                    | nome ou e-mail                                                                                             |
-| 7   | Idioma                             | **pacote de idiomas, en + pt-BR** (10.7)                                                                   |
-| 8   | Tema                               | escuro por padrão, com opção claro/sistema                                                                 |
-| 9   | Nome                               | **List My Series** · nome curto do ícone: **My Series**                                                    |
-| 10  | Ícone                              | simples, letra + cor                                                                                       |
-| 11  | Telefone                           | E.164; máscara BR só com `+55`, livre para outros países (10.8)                                            |
-| 12  | Repositório                        | **público, MIT**                                                                                           |
-| 13  | Capa padrão                        | `dog_lh.webp` adaptada para pôster 600×900 com o nome da série por cima                                    |
-| 14  | Nova temporada                     | temporada +1, **episódio = 1**                                                                             |
-| 15  | Comentário                         | um comentário pessoal por série, visível para amigos se a série for pública                                |
+| #   | Decisão                            | Escolha                                                                                                        |
+| --- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | Busca automática de capa (AniList) | mantida, opcional, último passo                                                                                |
+| 2   | Visibilidade "pública"             | só amigos                                                                                                      |
+| 3   | Catálogo de séries                 | **catálogo compartilhado de títulos** (7.5) + acompanhamento por usuário; média de notas dos amigos (10.9)     |
+| 4   | Recuperar senha                    | **link de redefinição** (padrão Fortify)                                                                       |
+| 5   | Confirmar e-mail no cadastro       | não                                                                                                            |
+| 6   | Busca de amigos                    | nome ou e-mail                                                                                                 |
+| 7   | Idioma                             | **pacote de idiomas, en + pt-BR** (10.7)                                                                       |
+| 8   | Tema                               | escuro por padrão, com opção claro/sistema                                                                     |
+| 9   | Nome                               | **My List Series** · nome curto do ícone: **MyListSeries** _(renomeado em 09/12/2026, seguindo o repositório)_ |
+| 10  | Ícone                              | simples, letra + cor                                                                                           |
+| 11  | Telefone                           | E.164; máscara BR só com `+55`, livre para outros países (10.8)                                                |
+| 12  | Repositório                        | **público, MIT**                                                                                               |
+| 13  | Capa padrão                        | `dog_lh.webp` adaptada para pôster 600×900 com o nome da série por cima                                        |
+| 14  | Nova temporada                     | temporada +1, **episódio = 1**                                                                                 |
+| 15  | Comentário                         | um comentário pessoal por série, visível para amigos se a série for pública                                    |
 
 ## Referências
 

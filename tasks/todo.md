@@ -1,4 +1,4 @@
-# Tarefas: List My Series
+# Tarefas: My List Series
 
 Especificação: [`../PLANEJAMENTO.md`](../PLANEJAMENTO.md) · Plano: [`plan.md`](plan.md)
 
@@ -48,7 +48,7 @@ Tamanho: **XS** 1 arquivo · **S** 1–2 · **M** 3–5 · **L** 5–8.
 
 ### Tarefa 3: Compose + entrypoint (um comando sobe tudo)
 
-**Descrição:** `docker-compose.yml` com `app`, `pgsql`, `mailpit` (+ `tunnel` com profile, ainda sem uso), healthchecks, `restart: unless-stopped`, UID do host, volume `pgdata`. `docker/entrypoint.sh` conforme §5.3. `.env.example` com Postgres `admin`/`admin`, Mailpit, `APP_NAME="List My Series"`, `APP_LOCALE=en`. Criar `docker/smoke-test.sh` (S1–S7). Rodar `install:features` uma vez (§6).
+**Descrição:** `docker-compose.yml` com `app`, `pgsql`, `mailpit` (+ `tunnel` com profile, ainda sem uso), healthchecks, `restart: unless-stopped`, UID do host, volume `pgdata`. `docker/entrypoint.sh` conforme §5.3. `.env.example` com Postgres `admin`/`admin`, Mailpit, `APP_NAME="My List Series"`, `APP_LOCALE=en`. Criar `docker/smoke-test.sh` (S1–S7). Rodar `install:features` uma vez (§6).
 **Critérios de aceite:**
 
 - [x] Num clone limpo (`git clone` para outra pasta), `docker compose up -d` deixa `http://localhost:8000` abrindo a tela de login do kit
@@ -122,7 +122,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 **Critérios de aceite:**
 
 - [x] Primeiro acesso (sem cookie) abre em tema escuro
-- [x] "List My Series" na aba do navegador e na sidebar
+- [x] "My List Series" na aba do navegador e na sidebar
       **Verificação:** `$T --filter=Appearance`; `$B`; manual em janela anônima.
       **Dependências:** 7 · **Arquivos:** `resources/js/components/app-logo*.tsx`, `resources/views/app.blade.php`, arquivo do tema do kit · **Tamanho:** S
 

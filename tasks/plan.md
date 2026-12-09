@@ -1,4 +1,4 @@
-# Plano de implementação: List My Series
+# Plano de implementação: My List Series
 
 Especificação: [`../PLANEJAMENTO.md`](../PLANEJAMENTO.md) (as seções citadas como §N são de lá).
 Tarefas detalhadas: [`todo.md`](todo.md).

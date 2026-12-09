@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📺 List My Series
+# 📺 My List Series
 
 **Keep track of every episode you watch — and see what your friends are watching.**
 
@@ -134,8 +134,8 @@ sudo -u postgres createdb --owner=listmyseries listmyseries
 ### First deploy
 
 ```bash
-git clone https://github.com/luizvigiato/MyListSeries.git /var/www/list-my-series
-cd /var/www/list-my-series
+git clone https://github.com/luizvigiato/MyListSeries.git /var/www/MyListSeries
+cd /var/www/MyListSeries
 ./deploy.sh
 ```
 
@@ -150,7 +150,7 @@ Then:
 ### Updates
 
 ```bash
-cd /var/www/list-my-series
+cd /var/www/MyListSeries
 git pull && ./deploy.sh
 ```
 

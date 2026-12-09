@@ -35,8 +35,8 @@ export default defineConfig({
             injectRegister: false,
             includeManifestIcons: false,
             manifest: {
-                name: 'List My Series',
-                short_name: 'My Series',
+                name: 'My List Series',
+                short_name: 'MyListSeries',
                 start_url: '/dashboard',
                 scope: '/',
                 display: 'standalone',

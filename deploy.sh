@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys List My Series on a server WITHOUT Docker (PHP + PostgreSQL + Node for the build).
+# Deploys My List Series on a server WITHOUT Docker (PHP + PostgreSQL + Node for the build).
 # First time: creates .env (asks the questions below). Later runs: git pull && ./deploy.sh
 #
 # Every question can come from an environment variable instead (no prompt), e.g.
