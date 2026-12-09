@@ -72,8 +72,8 @@ env UID=$(id -u) GID=$(id -g) docker compose up -d
 ### Subir
 
 ```bash
-git clone https://github.com/<seu-usuario>/list-my-series.git
-cd list-my-series
+git clone https://github.com/luizvigiato/MyListSeries.git
+cd MyListSeries
 docker compose up -d
 ```
 
@@ -136,7 +136,7 @@ sudo -u postgres createdb --owner=listmyseries listmyseries
 ### Primeiro deploy
 
 ```bash
-git clone https://github.com/<seu-usuario>/list-my-series.git /var/www/list-my-series
+git clone https://github.com/luizvigiato/MyListSeries.git /var/www/list-my-series
 cd /var/www/list-my-series
 ./deploy.sh
 ```
