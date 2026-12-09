@@ -62,6 +62,25 @@ class Series extends Model
         return $this->belongsTo(Title::class);
     }
 
+    /**
+     * What a poster card needs (Minha lista and Início).
+     *
+     * @return array<string, mixed>
+     */
+    public function toCard(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->title->name,
+            'stream' => $this->stream,
+            'season' => $this->season,
+            'episode' => $this->episode,
+            'rating' => $this->rating,
+            'is_public' => $this->is_public,
+            'cover_url' => $this->cover_url,
+        ];
+    }
+
     /** @return Attribute<string|null, never> */
     protected function coverUrl(): Attribute
     {

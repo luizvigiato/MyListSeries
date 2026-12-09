@@ -138,5 +138,15 @@
     "series.open_existing": "Open the series",
     "series.delete": "Delete series",
     "series.delete_confirm": "Delete this series? This cannot be undone.",
-    "series.suggestions": "Titles already in the catalog"
+    "series.suggestions": "Titles already in the catalog",
+    "series.progress": "S:season · E:episode",
+    "series.next_episode": "+1 episode",
+    "series.next_season": "New season",
+    "series.more_actions": "More actions",
+    "series.private": "Private",
+    "series.search": "Search by name",
+    "series.all_streams": "All streams",
+    "series.no_match": "No series match these filters.",
+    "series.empty_text": "Add the series you are watching to track episodes and seasons.",
+    "series.add_first": "Add your first series"
 }

@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 e 13b feitas.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13, 13b e 14 feitas.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -225,11 +225,11 @@ Casos em [`docs/TESTES.md` §3 → Fase 2](../docs/TESTES.md) · roteiro manual 
 **Descrição:** grade de pôsteres (§10.3) com busca por nome e filtro por stream; componente `SeriesCard` com **camada de ações no hover/foco** (desktop) e botões fixos no celular; `PATCH next-episode` e `PATCH next-season` com atualização otimista; **capa padrão com o nome por cima** quando `cover` é `null` (§11.3).
 **Critérios de aceite:**
 
-- [ ] Desktop: passar o mouse (ou dar Tab) no pôster mostra a camada com "+1 episódio" e "Nova temporada"; cada uma atualiza o card sem recarregar
-- [ ] Nova temporada: temporada +1, **episódio 1**
-- [ ] Celular: `+1` visível sem hover; "Nova temporada" no menu `⋯`
-- [ ] Série sem capa mostra a capa do cachorro com o nome da série legível no topo
-- [ ] Busca/filtro ficam na URL (voltar no navegador mantém o filtro)
+- [x] Desktop: passar o mouse (ou dar Tab) no pôster mostra a camada com "+1 episódio" e "Nova temporada"; cada uma atualiza o card sem recarregar
+- [x] Nova temporada: temporada +1, **episódio 1**
+- [x] Celular: `+1` visível sem hover; "Nova temporada" no menu `⋯`
+- [x] Série sem capa mostra a capa do cachorro com o nome da série legível no topo
+- [x] Busca/filtro ficam na URL (voltar no navegador mantém o filtro)
       **Verificação:** `$T --filter="Series|SeriesList"`; `$B`.
       **Dependências:** 13 · **Arquivos:** `SeriesController.php`, `routes/web.php`, `pages/series/index.tsx`, `components/series-card.tsx`, testes · **Tamanho:** M
 

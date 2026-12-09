@@ -138,5 +138,15 @@
     "series.open_existing": "Abrir a série",
     "series.delete": "Apagar série",
     "series.delete_confirm": "Apagar esta série? Isso não pode ser desfeito.",
-    "series.suggestions": "Títulos já cadastrados"
+    "series.suggestions": "Títulos já cadastrados",
+    "series.progress": "T:season · E:episode",
+    "series.next_episode": "+1 episódio",
+    "series.next_season": "Nova temporada",
+    "series.more_actions": "Mais ações",
+    "series.private": "Privada",
+    "series.search": "Buscar pelo nome",
+    "series.all_streams": "Todos os streams",
+    "series.no_match": "Nenhuma série com esses filtros.",
+    "series.empty_text": "Adicione as séries que você está assistindo para acompanhar episódios e temporadas.",
+    "series.add_first": "Adicionar a primeira série"
 }

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Database\Factories\TitleFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -38,6 +40,21 @@ class Title extends Model
             ['normalized_name' => self::normalize($name)],
             ['name' => trim((string) preg_replace('/\s+/u', ' ', $name))],
         );
+    }
+
+    /**
+     * Names containing the text (after normalize), names starting with it first.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function matching(Builder $query, string $text): void
+    {
+        $like = addcslashes(self::normalize($text), '\\%_');
+
+        // Explicit ESCAPE: SQLite (tests) has no default escape character, Postgres does.
+        $query->whereRaw("normalized_name like ? escape '\\'", ["%{$like}%"])
+            ->orderByRaw("case when normalized_name like ? escape '\\' then 0 else 1 end", ["{$like}%"]);
     }
 
     /** @return HasMany<Series, $this> */

@@ -16,10 +16,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('throttle:120,1')
         ->name('titles.search');
 
-    Route::resource('series', SeriesController::class)->except(['index', 'show']);
+    Route::resource('series', SeriesController::class)->except(['show']);
+    Route::patch('series/{series}/next-episode', [SeriesController::class, 'nextEpisode'])->name('series.next-episode');
+    Route::patch('series/{series}/next-season', [SeriesController::class, 'nextSeason'])->name('series.next-season');
 
     // Placeholders until the next tasks build these screens.
-    Route::inertia('series', 'coming-soon', ['title' => 'nav.series'])->name('series.index');
     Route::inertia('friends', 'coming-soon', ['title' => 'nav.friends'])->name('friends.index');
     Route::inertia('notes', 'coming-soon', ['title' => 'nav.notes'])->name('notes.index');
 });

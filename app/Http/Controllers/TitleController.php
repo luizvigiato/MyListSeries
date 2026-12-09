@@ -17,13 +17,7 @@ class TitleController extends Controller
             return response()->json([]);
         }
 
-        $like = addcslashes($query, '\\%_');
-
-        $titles = Title::query()
-            // Explicit ESCAPE: SQLite (tests) has no default escape character, Postgres does.
-            ->whereRaw("normalized_name like ? escape '\\'", ["%{$like}%"])
-            // Names that start with the typed text come first.
-            ->orderByRaw("case when normalized_name like ? escape '\\' then 0 else 1 end", ["{$like}%"])
+        $titles = Title::matching($query)
             ->orderBy('normalized_name')
             ->limit(8)
             ->get(['id', 'name']);

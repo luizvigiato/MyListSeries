@@ -15,6 +15,47 @@ class SeriesController extends Controller
 {
     public function __construct(private ImageStore $images) {}
 
+    public function index(Request $request): Response
+    {
+        $filters = [
+            'q' => trim((string) $request->query('q')),
+            'stream' => (string) $request->query('stream'),
+        ];
+        $mine = $request->user()->series();
+
+        // shortcut: no pagination; add it if lists grow past a few hundred series.
+        $series = (clone $mine)->with('title')
+            ->when($filters['q'] !== '', fn ($query) => $query->whereHas('title', fn ($title) => $title->matching($filters['q'])))
+            ->when($filters['stream'] !== '', fn ($query) => $query->where('stream', $filters['stream']))
+            ->latest('updated_at')
+            ->get();
+
+        return Inertia::render('series/index', [
+            'series' => $series->map->toCard(),
+            'filters' => $filters,
+            'streams' => (clone $mine)->whereNotNull('stream')->distinct()->orderBy('stream')->pluck('stream'),
+            'total' => (clone $mine)->count(),
+        ]);
+    }
+
+    public function nextEpisode(Series $series): RedirectResponse
+    {
+        Gate::authorize('update', $series);
+
+        $series->increment('episode');
+
+        return back();
+    }
+
+    public function nextSeason(Series $series): RedirectResponse
+    {
+        Gate::authorize('update', $series);
+
+        $series->update(['season' => $series->season + 1, 'episode' => 1]);
+
+        return back();
+    }
+
     public function create(Request $request): Response
     {
         return Inertia::render('series/form', [
