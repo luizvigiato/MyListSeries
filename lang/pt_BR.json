@@ -185,7 +185,10 @@
     "series.see_mine": "Ver na minha lista",
     "series.friends_one": ":count amigo",
     "series.friends_other": ":count amigos",
-    "series.friends_average": "Média dos amigos (:count)",
     "dashboard.friends_watching": "Amigos estão assistindo",
-    "dashboard.friends_empty": "Quando seus amigos deixarem séries públicas, elas aparecem aqui."
+    "dashboard.friends_empty": "Quando seus amigos deixarem séries públicas, elas aparecem aqui.",
+    "series.you_and_friends_one": "você e :count amigo",
+    "series.you_and_friends_other": "você e :count amigos",
+    "series.group_average": "Média",
+    "rating.average": "Média :n de 5"
 }

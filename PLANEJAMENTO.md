@@ -370,7 +370,7 @@ Inspirada nas páginas de anime do Crunchyroll: um lugar para ver tudo sobre aqu
 - **Topo:** capa grande, nome, stream, "T2 · E5", ações rápidas (+1 / nova temporada), botão editar (só o dono).
 - **Minha avaliação:** nota e **meu comentário**, editáveis ali mesmo.
 - **Amigos:**
-    - **Nota média dos amigos:** "★ 4,2 · 5 amigos". Conta só séries **públicas** de amigos **aceitos** com o **mesmo `title_id`** e nota preenchida. Com menos de 1 nota: "Nenhum amigo avaliou ainda".
+    - **Nota média (você + amigos):** "★★½ 2,5 · você e 1 amigo", com estrelas preenchidas em parte. Entra a **sua** nota (mesmo com a série privada: a nota é sua) e as séries **públicas** de amigos **aceitos** com o **mesmo `title_id`** e nota preenchida (0 conta). Só aparece quando **pelo menos um amigo** avaliou; senão: "Nenhum amigo avaliou ainda". _(Decisão de 09/12/2026: antes era só dos amigos.)_
     - **Lista:** foto e nome do amigo, nota, progresso e comentário de cada um.
 - Também aparece **no card** (Minha lista / Início) um selo pequeno "Amigos ★ 4,2" quando houver média.
 - **Quem pode abrir:** mesma regra de visibilidade (10.6). Abrir a série pública de um amigo mostra a página dele (sem editar) com o botão "Adicionar à minha lista".

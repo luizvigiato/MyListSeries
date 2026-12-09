@@ -13,12 +13,13 @@ import { DEFAULT_COVER } from '@/components/image-input';
 import InputError from '@/components/input-error';
 import type { PublicProfile } from '@/components/person';
 import Person from '@/components/person';
+import Stars from '@/components/stars';
 import RatingInput from '@/components/rating-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { useTranslation } from '@/lib/i18n';
-import { advance, formatRating } from '@/lib/series';
+import { advance, formatRating, ratingAudienceKey } from '@/lib/series';
 import { show as friendShow } from '@/routes/friends';
 import { create, index, show } from '@/routes/series';
 import type { FriendsRating, SeriesCardData } from '@/types';
@@ -248,27 +249,31 @@ export default function SeriesShow({
                             {t('nav.friends')}
                         </h2>
                         {friendsRating ? (
-                            <p className="flex items-center gap-2 text-lg">
-                                <Star
-                                    className="size-5 fill-primary text-primary"
-                                    aria-hidden
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <Stars
+                                    value={friendsRating.average}
+                                    label={t('rating.average', {
+                                        n: formatRating(
+                                            locale,
+                                            friendsRating.average,
+                                        ),
+                                    })}
                                 />
-                                <span className="font-display text-2xl font-bold">
+                                <span
+                                    className="font-display text-2xl font-bold"
+                                    aria-hidden
+                                >
                                     {formatRating(
                                         locale,
                                         friendsRating.average,
                                     )}
                                 </span>
                                 <span className="text-muted-foreground">
-                                    ·{' '}
-                                    {t(
-                                        friendsRating.count === 1
-                                            ? 'series.friends_one'
-                                            : 'series.friends_other',
-                                        { count: friendsRating.count },
-                                    )}
+                                    {t(ratingAudienceKey(friendsRating), {
+                                        count: friendsRating.count,
+                                    })}
                                 </span>
-                            </p>
+                            </div>
                         ) : (
                             <p className="text-muted-foreground">
                                 {t('series.no_friend_ratings')}

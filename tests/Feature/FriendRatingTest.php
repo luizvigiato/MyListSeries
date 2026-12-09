@@ -41,7 +41,7 @@ class FriendRatingTest extends TestCase
         return Series::factory()->for($user)->create(['title_id' => $this->title->id, 'is_public' => true, ...$attributes]);
     }
 
-    public function test_average_uses_only_public_rated_series_of_accepted_friends()
+    public function test_average_is_me_plus_public_rated_series_of_accepted_friends()
     {
         $this->watch($this->friend(), ['rating' => 5]);
         $this->watch($this->friend(), ['rating' => 0]); // 0 is a rating
@@ -53,14 +53,36 @@ class FriendRatingTest extends TestCase
         $this->watch(User::factory()->create(), ['rating' => 1]); // stranger
         Series::factory()->for($this->friend())->create(['is_public' => true, 'rating' => 1]); // other title
 
+        // Mine (1, private) + friends 5 and 0 → 2 (JSON drops the ".0"); the others stay out.
+        $expected = ['average' => 2, 'count' => 2, 'includes_me' => true];
+
         $this->actingAs($this->me)->get(route('series.show', $this->mine))
             ->assertInertia(fn ($page) => $page
-                ->where('friendsRating', ['average' => 2.5, 'count' => 2])
+                ->where('friendsRating', $expected)
                 ->has('friendsActivity', 3)
             );
 
         $this->get(route('series.index'))
-            ->assertInertia(fn ($page) => $page->where('series.0.friends_rating', ['average' => 2.5, 'count' => 2]));
+            ->assertInertia(fn ($page) => $page->where('series.0.friends_rating', $expected));
+    }
+
+    public function test_without_my_rating_the_average_is_friends_only()
+    {
+        $this->mine->update(['rating' => null]);
+        $this->watch($this->friend(), ['rating' => 2]);
+        $this->watch($this->friend(), ['rating' => 3]);
+
+        $this->actingAs($this->me)->get(route('series.show', $this->mine))
+            ->assertInertia(fn ($page) => $page->where('friendsRating', ['average' => 2.5, 'count' => 2, 'includes_me' => false]));
+    }
+
+    public function test_reported_case_two_accounts_rating_2_and_3_give_2_5()
+    {
+        $this->mine->update(['rating' => 3]);
+        $this->watch($this->friend(), ['rating' => 2]);
+
+        $this->actingAs($this->me)->get(route('series.show', $this->mine))
+            ->assertInertia(fn ($page) => $page->where('friendsRating.average', 2.5));
     }
 
     public function test_activity_shows_progress_and_comment_but_never_private_series()
@@ -81,7 +103,7 @@ class FriendRatingTest extends TestCase
             );
     }
 
-    public function test_no_ratings_gives_null()
+    public function test_only_my_rating_gives_null()
     {
         $this->watch($this->friend(), ['rating' => null]);
 

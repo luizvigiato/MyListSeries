@@ -67,26 +67,30 @@ class Series extends Model
     }
 
     /**
-     * Friends' average rating per title, in one query (§10.9): public series of
-     * accepted friends with a rating (0 counts). Titles nobody rated are absent.
+     * Group average per title, in one query (§10.9): my own rating (even if
+     * private) plus public series of accepted friends with a rating (0 counts).
+     * Only titles at least one friend rated are returned; `count` is friends.
      *
      * @param  iterable<int>  $titleIds
-     * @return Collection<int, array{average: float, count: int}>
+     * @return Collection<int, array{average: float, count: int, includes_me: bool}>
      */
     public static function friendsRatings(User $user, iterable $titleIds): Collection
     {
         return self::query()
             ->whereIn('title_id', collect($titleIds)->unique()->values())
-            ->where('is_public', true)
-            ->whereIn('user_id', $user->friendIds())
             ->whereNotNull('rating')
+            ->where(fn ($q) => $q
+                ->where('user_id', $user->id)
+                ->orWhere(fn ($q) => $q->where('is_public', true)->whereIn('user_id', $user->friendIds())))
             ->groupBy('title_id')
-            ->selectRaw('title_id, avg(rating) as average, count(*) as total')
+            ->selectRaw('title_id, avg(rating) as average, count(*) as total, sum(case when user_id = ? then 1 else 0 end) as mine', [$user->id])
             ->toBase()
             ->get()
+            ->filter(fn ($row) => $row->total > $row->mine)
             ->mapWithKeys(fn ($row) => [(int) $row->title_id => [
                 'average' => round((float) $row->average, 1),
-                'count' => (int) $row->total,
+                'count' => (int) $row->total - (int) $row->mine,
+                'includes_me' => $row->mine > 0,
             ]]);
     }
 
@@ -116,7 +120,7 @@ class Series extends Model
     /**
      * What a poster card needs (Minha lista and Início).
      *
-     * @param  array{average: float, count: int}|null  $friendsRating
+     * @param  array{average: float, count: int, includes_me: bool}|null  $friendsRating
      * @return array<string, mixed>
      */
     public function toCard(?array $friendsRating = null): array

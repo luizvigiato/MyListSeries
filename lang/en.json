@@ -185,7 +185,10 @@
     "series.see_mine": "See in my list",
     "series.friends_one": ":count friend",
     "series.friends_other": ":count friends",
-    "series.friends_average": "Friends' average (:count)",
     "dashboard.friends_watching": "Friends are watching",
-    "dashboard.friends_empty": "When friends make series public, they show up here."
+    "dashboard.friends_empty": "When friends make series public, they show up here.",
+    "series.you_and_friends_one": "you and :count friend",
+    "series.you_and_friends_other": "you and :count friends",
+    "series.group_average": "Average",
+    "rating.average": "Average :n of 5"
 }

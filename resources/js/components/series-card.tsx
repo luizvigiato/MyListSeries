@@ -9,7 +9,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/lib/i18n';
-import { advance, formatRating } from '@/lib/series';
+import { advance, formatRating, ratingAudienceKey } from '@/lib/series';
 import type { SeriesCardData } from '@/types';
 
 /**
@@ -70,11 +70,13 @@ export default function SeriesCard({
                 {series.friends_rating && (
                     <span
                         className="absolute top-2 left-2 z-10 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white"
-                        title={t('series.friends_average', {
+                        title={t(ratingAudienceKey(series.friends_rating), {
                             count: series.friends_rating.count,
                         })}
                     >
-                        <span className="sr-only">{t('nav.friends')}</span>
+                        <span className="sr-only">
+                            {t('series.group_average')}
+                        </span>
                         <Star
                             className="size-3 fill-primary text-primary"
                             aria-hidden

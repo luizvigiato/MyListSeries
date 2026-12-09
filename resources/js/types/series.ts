@@ -10,7 +10,12 @@ export type SeriesFormData = {
     cover_url: string | null;
 };
 
-export type FriendsRating = { average: number; count: number };
+/** Group average: my rating (if any) + friends' public ratings; `count` is friends. */
+export type FriendsRating = {
+    average: number;
+    count: number;
+    includes_me: boolean;
+};
 
 export type SeriesCardData = {
     id: number;

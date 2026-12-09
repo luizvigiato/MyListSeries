@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { advance, formatRating } from './series';
+import { advance, formatRating, ratingAudienceKey } from './series';
 
 const card = { id: 1, season: 2, episode: 5 };
 
@@ -28,5 +28,16 @@ describe('formatRating', () => {
     it('uses the app language decimal separator', () => {
         expect(formatRating('en', 4.25)).toBe('4.3');
         expect(formatRating('pt_BR', 4)).toBe('4,0');
+    });
+});
+
+describe('ratingAudienceKey', () => {
+    it('says whether my rating is in the average and pluralizes friends', () => {
+        expect(ratingAudienceKey({ count: 1, includes_me: true })).toBe(
+            'series.you_and_friends_one',
+        );
+        expect(ratingAudienceKey({ count: 3, includes_me: false })).toBe(
+            'series.friends_other',
+        );
     });
 });

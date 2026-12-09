@@ -17,3 +17,15 @@ export function formatRating(locale: string, value: number): string {
         maximumFractionDigits: 1,
     }).format(value);
 }
+
+/** Who the average covers: "you and 2 friends" / "1 friend". */
+export function ratingAudienceKey(rating: {
+    count: number;
+    includes_me: boolean;
+}): string {
+    const plural = rating.count === 1 ? 'one' : 'other';
+
+    return rating.includes_me
+        ? `series.you_and_friends_${plural}`
+        : `series.friends_${plural}`;
+}
