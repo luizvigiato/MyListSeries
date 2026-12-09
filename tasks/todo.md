@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** tarefas 5 a 8 feitas (visual: paleta do cachorro, tema escuro padrão, ícones). Próxima: tarefa 9.
+> **Status (09/12/2026):** tarefas 5 a 9 feitas. Próximo: Checkpoint B (revisão humana no desktop e no celular).
 
 ### Tarefa 5: Idiomas no backend
 
@@ -131,9 +131,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 **Descrição:** `resources/js/navigation.ts` (rótulo, rota, ícone, `can?`); sidebar lê dessa lista; barra inferior no celular (§8.2) com safe-area; `auth.can` (vazio) compartilhado no Inertia. Itens apontam para páginas vazias "em breve" até as fases seguintes.
 **Critérios de aceite:**
 
-- [ ] ≥ 768px: sidebar com Início, Minha lista, Amigos, Anotações e botão "+ Adicionar"
-- [ ] < 768px: sem sidebar; barra inferior com 5 ícones, **+** central maior, item ativo destacado
-- [ ] Item com `can` que o usuário não tem some dos dois menus (testar com um item fictício e remover)
+- [x] ≥ 768px: sidebar com Início, Minha lista, Amigos, Anotações e botão "+ Adicionar"
+- [x] < 768px: sem sidebar; barra inferior com 5 ícones, **+** central maior, item ativo destacado
+- [x] Item com `can` que o usuário não tem some dos dois menus (testar com um item fictício e remover)
       **Verificação:** `$V` (`navigation.test.ts`); `$T --filter=SharedProps`; `$B`; manual no DevTools em modo celular (iPhone com notch).
       **Dependências:** 8 · **Arquivos:** `navigation.ts`, `navigation.test.ts`, `app-sidebar.tsx`, `bottom-nav.tsx`, layout do app, `HandleInertiaRequests.php` · **Tamanho:** M
 

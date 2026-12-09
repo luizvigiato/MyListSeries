@@ -99,5 +99,12 @@
     "auth.tagline_sub": "Track what you watch and see what your friends think.",
     "dashboard.greeting": "Hi, :name",
     "dashboard.empty_title": "No series yet",
-    "dashboard.empty_text": "The series you track will show up here."
+    "dashboard.empty_text": "The series you track will show up here.",
+    "nav.series": "My list",
+    "nav.add": "Add",
+    "nav.friends": "Friends",
+    "nav.notes": "Notes",
+    "nav.main": "Main menu",
+    "nav.account": "Account",
+    "common.coming_soon": "Coming soon. This screen is part of the next steps."
 }
