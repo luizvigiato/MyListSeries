@@ -185,5 +185,7 @@
     "series.see_mine": "See in my list",
     "series.friends_one": ":count friend",
     "series.friends_other": ":count friends",
-    "series.friends_average": "Friends' average (:count)"
+    "series.friends_average": "Friends' average (:count)",
+    "dashboard.friends_watching": "Friends are watching",
+    "dashboard.friends_empty": "When friends make series public, they show up here."
 }

@@ -1,19 +1,29 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { Plus } from 'lucide-react';
+import { Plus, Users } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import SeriesCard from '@/components/series-card';
+import SeriesCarousel, { CarouselItem } from '@/components/series-carousel';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
+import { timeAgo } from '@/lib/time';
 import { dashboard } from '@/routes';
+import { index as friendsIndex } from '@/routes/friends';
 import { create, index } from '@/routes/series';
 import type { SeriesCardData } from '@/types';
 
+type FriendSeries = SeriesCardData & {
+    owner: { id: number; name: string };
+    updated_at: string;
+};
+
 export default function Dashboard({
     continueWatching,
+    friendsWatching,
 }: {
     continueWatching: SeriesCardData[];
+    friendsWatching: FriendSeries[];
 }) {
-    const { t } = useTranslation();
+    const { locale, t } = useTranslation();
     const { auth } = usePage().props;
 
     return (
@@ -27,7 +37,7 @@ export default function Dashboard({
                 </h1>
 
                 {continueWatching.length === 0 ? (
-                    <section className="flex flex-1 flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-8 text-center">
+                    <section className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-8 text-center">
                         <AppLogoIcon className="size-24 rounded-2xl" />
                         <h2 className="text-xl font-bold">
                             {t('dashboard.empty_title')}
@@ -43,39 +53,56 @@ export default function Dashboard({
                         </Button>
                     </section>
                 ) : (
-                    <section
-                        aria-labelledby="continue-watching"
-                        className="grid gap-3"
-                    >
-                        <div className="flex items-baseline justify-between gap-4">
-                            <h2
-                                id="continue-watching"
-                                className="text-xl font-bold"
-                            >
-                                {t('dashboard.continue_watching')}
-                            </h2>
+                    <SeriesCarousel
+                        id="continue-watching"
+                        title={t('dashboard.continue_watching')}
+                        action={
                             <Link
                                 href={index()}
                                 className="text-sm text-muted-foreground underline-offset-4 hover:underline"
                             >
                                 {t('dashboard.see_all')}
                             </Link>
-                        </div>
-                        {/* Horizontal carousel: native scroll with snap, works with touch, wheel and keyboard. */}
-                        <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:-mx-8 md:scroll-px-8 md:px-8">
-                            {continueWatching.map((series) => (
-                                <li
-                                    key={series.id}
-                                    className="w-36 shrink-0 snap-start md:w-44"
-                                >
-                                    <SeriesCard
-                                        series={series}
-                                        propKey="continueWatching"
-                                    />
-                                </li>
-                            ))}
-                        </ul>
+                        }
+                    >
+                        {continueWatching.map((series) => (
+                            <CarouselItem key={series.id}>
+                                <SeriesCard
+                                    series={series}
+                                    propKey="continueWatching"
+                                />
+                            </CarouselItem>
+                        ))}
+                    </SeriesCarousel>
+                )}
+
+                {friendsWatching.length === 0 ? (
+                    <section className="flex items-center gap-4 rounded-xl border border-dashed p-4">
+                        <Users className="size-8 shrink-0 text-muted-foreground" />
+                        <p className="flex-1 text-sm text-muted-foreground">
+                            {t('dashboard.friends_empty')}
+                        </p>
+                        <Button size="sm" variant="secondary" asChild>
+                            <Link href={friendsIndex()}>
+                                {t('nav.friends')}
+                            </Link>
+                        </Button>
                     </section>
+                ) : (
+                    <SeriesCarousel
+                        id="friends-watching"
+                        title={t('dashboard.friends_watching')}
+                    >
+                        {friendsWatching.map((series) => (
+                            <CarouselItem key={series.id}>
+                                <SeriesCard
+                                    series={series}
+                                    readOnly
+                                    caption={`${series.owner.name} · ${timeAgo(locale, series.updated_at)}`}
+                                />
+                            </CarouselItem>
+                        ))}
+                    </SeriesCarousel>
                 )}
             </div>
         </>

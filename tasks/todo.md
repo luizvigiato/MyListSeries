@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18, 19 e 19b feitas.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 a 20 feitas. Próximo: Checkpoint E (revisão humana).
 
 ### Tarefa 5: Idiomas no backend
 
@@ -340,8 +340,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 4](../docs/TESTES.md) · roteiro manual 
 **Descrição:** segundo carrossel no dashboard com séries públicas de amigos por `updated_at` ("Maria · T1 E3 · há 2 h" com `Intl.RelativeTimeFormat`).
 **Critérios de aceite:**
 
-- [ ] Mostra só séries públicas de amigos aceitos
-- [ ] Tempo relativo no idioma do usuário
+- [x] Mostra só séries públicas de amigos aceitos
+- [x] Tempo relativo no idioma do usuário
       **Verificação:** `$T --filter=Dashboard`; `$B`.
       **Dependências:** 15, 19 · **Arquivos:** controller do dashboard, `pages/dashboard.tsx` · **Tamanho:** S
 

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Friendship;
 use App\Models\Series;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -55,5 +56,27 @@ class DashboardTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertInertia(fn ($page) => $page->where('continueWatching', []));
+    }
+
+    public function test_friends_watching_shows_only_public_series_of_accepted_friends_latest_first()
+    {
+        [$me, $friend, $pending, $stranger] = User::factory(4)->create();
+        Friendship::create(['requester_id' => $me->id, 'addressee_id' => $friend->id, 'accepted_at' => now()]);
+        Friendship::create(['requester_id' => $pending->id, 'addressee_id' => $me->id]);
+
+        $older = Series::factory()->for($friend)->create(['is_public' => true, 'updated_at' => Carbon::now()->subDay()]);
+        $newer = Series::factory()->for($friend)->create(['is_public' => true]);
+        Series::factory()->for($friend)->create(['is_public' => false]);
+        Series::factory()->for($pending)->create(['is_public' => true]);
+        Series::factory()->for($stranger)->create(['is_public' => true]);
+        Series::factory()->for($me)->create(['is_public' => true]);
+
+        $this->actingAs($me)->get(route('dashboard'))->assertInertia(fn ($page) => $page
+            ->has('friendsWatching', 2)
+            ->where('friendsWatching.0.id', $newer->id)
+            ->where('friendsWatching.1.id', $older->id)
+            ->where('friendsWatching.0.owner', ['id' => $friend->id, 'name' => $friend->name])
+            ->has('friendsWatching.0.updated_at')
+        );
     }
 }
