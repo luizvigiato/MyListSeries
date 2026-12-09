@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 a 20 feitas. Checkpoint E aprovado. Fase 6: tarefa 21 feita (falta conferir DevTools/Lighthouse).
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 a 20 feitas. Checkpoint E aprovado. Fase 6: tarefa 21 feita e conferida no DevTools.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -366,10 +366,10 @@ Casos em [`docs/TESTES.md` §3 → Fase 5](../docs/TESTES.md) · roteiro manual 
 **Descrição:** `vite-plugin-pwa` com as configurações do §14.3 (itens 1–6 e 8); manifest (§14.2); ícones 192/512/maskable/apple-touch; metas no `app.blade.php`; registro manual com `update()` a cada 1 h e no `visibilitychange`; headers no `Caddyfile`.
 **Critérios de aceite:**
 
-- [ ] DevTools → Application: manifest sem erros; SW ativo com **escopo `/`**
+- [x] DevTools → Application: manifest sem erros; SW ativo com **escopo `/`**
 - [x] `curl -I localhost:8000/build/sw.js` mostra `Cache-Control: no-cache` e `Service-Worker-Allowed: /`
 - [ ] Navegações do Inertia (`X-Inertia`) não aparecem no Cache Storage
-      **Verificação:** `$S` com S8–S10 adicionados; `$T --filter=PwaMeta`; `$B`; Lighthouse (instalável) em `localhost:8000`.
+      **Verificação:** `$S` com S8–S10 adicionados; `$T --filter=PwaMeta`; `$B`; DevTools → Application → Manifest → **Installability** sem erros em `localhost:8000` (o Lighthouse 12 não tem mais a categoria PWA).
       **Dependências:** 9 · **Arquivos:** `vite.config.ts`, `resources/js/app.tsx`, `resources/views/app.blade.php`, `public/icons/*`, `docker/Caddyfile`, `docker/smoke-test.sh` · **Tamanho:** M
 
 ### Tarefa 22: Teste no celular real (túnel)

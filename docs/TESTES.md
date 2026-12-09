@@ -154,7 +154,7 @@ Legenda: 🟢 PHPUnit · 🔵 Vitest · 🟠 smoke · 👁️ manual.
 | S8–S10 (headers do SW, manifest, cache de assets)                                 | 🟠   | `docker/smoke-test.sh`               |
 | `app.blade.php` contém `rel="manifest"`, `apple-touch-icon`, `viewport-fit=cover` | 🟢   | `tests/Feature/PwaMetaTest.php`      |
 | Com `X-Forwarded-Proto: https`, URLs geradas saem `https://` (trustProxies)       | 🟢   | `tests/Feature/TrustProxiesTest.php` |
-| Lighthouse "instalável", SW com escopo `/`, Inertia fora do Cache Storage         | 👁️   | roteiro M6                           |
+| DevTools → Manifest → Installability sem erros, SW com escopo `/`, Inertia fora do Cache Storage         | 👁️   | roteiro M6                           |
 | Instalar no Android e iPhone; **atualização sem reinstalar**                      | 👁️   | roteiro M6                           |
 
 ### Fase 7 — Fechamento (tarefas 23–24)
@@ -214,7 +214,7 @@ Marque cada item ao executar. Anote aparelho/navegador usado.
 
 ### M6 — PWA (celular real, via túnel)
 
-- [ ] Lighthouse em `localhost:8000`: instalável, sem erros de manifest
+- [ ] DevTools → Application → Manifest → Installability sem erros em `localhost:8000` (Lighthouse 12 não tem mais PWA)
 - [ ] DevTools → Application → Service Workers: escopo `/`, ativo
 - [ ] DevTools → Cache Storage: nenhuma entrada de página/JSON do Inertia
 - [ ] Android: instalar, abre em tela cheia, barra inferior acima da navegação do sistema
