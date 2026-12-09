@@ -143,6 +143,8 @@ The first run asks for the public URL, database and SMTP settings and writes `.e
 
 Then:
 
+Step-by-step for a free Oracle Cloud VM (in Portuguese): [`docs/deploy/oracle.md`](docs/deploy/oracle.md).
+
 1. Point the web server at the `public/` folder ([nginx example](docs/deploy/nginx.conf); the `/build/sw.js` headers in it are what make the app update itself).
 2. Let the web server user write to `storage/` and `bootstrap/cache/`, e.g. `sudo chown -R www-data: storage bootstrap/cache`.
 3. Images up to 5 MB: `public/.user.ini` sets the PHP limits for PHP-FPM (mod_php reads `.htaccess`); nginx needs `client_max_body_size 8M`.

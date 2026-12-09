@@ -145,6 +145,8 @@ Na primeira vez ele pergunta a URL pública, os dados do banco e do SMTP, e cria
 
 Depois:
 
+Passo a passo numa máquina grátis da Oracle Cloud: [`docs/deploy/oracle.md`](docs/deploy/oracle.md).
+
 1. Aponte o servidor web para a pasta `public/` ([exemplo de nginx](docs/deploy/nginx.conf); os headers do `/build/sw.js` são o que fazem o app se atualizar sozinho).
 2. Deixe o usuário do servidor web escrever em `storage/` e `bootstrap/cache/`, ex.: `sudo chown -R www-data: storage bootstrap/cache`.
 3. Imagens de até 5 MB: o `public/.user.ini` ajusta os limites do PHP-FPM (o mod_php lê o `.htaccess`); no nginx, `client_max_body_size 8M`.
