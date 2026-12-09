@@ -20,9 +20,14 @@ export default defineConfig({
         inertia(),
         react({ compiler: true }),
         tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
+        // Unit tests only cover pure functions; skipping Wayfinder avoids running `php artisan` for them.
+        ...(process.env.VITEST
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
     server: {
         watch: {

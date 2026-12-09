@@ -83,14 +83,16 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
+> **Status (09/12/2026):** tarefas 5 e 6 feitas (PHPUnit 38 ok / 3 pulados de 2FA, Vitest 6/6, lint, PHPStan e tipos ok). Próxima: tarefa 7.
+
 ### Tarefa 5: Idiomas no backend
 
 **Descrição:** `lang:publish`; criar `lang/pt_BR/*.php` traduzidos; `lang/en.json` e `lang/pt_BR.json` iniciais; coluna `users.locale`; middleware `SetLocale` (ordem do §10.7); rota `POST /locale`; `User` com `HasLocalePreference`; prop `locale` compartilhada no Inertia.
 **Critérios de aceite:**
 
-- [ ] `Accept-Language: pt-BR` sem login → erros de validação em português
-- [ ] `users.locale = en` vence o navegador em português
-- [ ] E-mail de redefinição de senha sai no idioma do usuário
+- [x] `Accept-Language: pt-BR` sem login → erros de validação em português
+- [x] `users.locale = en` vence o navegador em português
+- [x] E-mail de redefinição de senha sai no idioma do usuário
       **Verificação:** `$T --filter="Locale|TranslationKeys|SharedProps"`.
       **Dependências:** 4 · **Arquivos:** `lang/**`, `app/Http/Middleware/SetLocale.php`, `bootstrap/app.php`, migration, `app/Models/User.php`, `routes/web.php` · **Tamanho:** M
 
@@ -100,7 +102,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 **Critérios de aceite:**
 
 - [ ] Trocar o seletor muda todos os textos da tela (pode recarregar a página)
-- [ ] Chave sem tradução em pt-BR mostra o texto em inglês, nunca a chave crua
+- [x] Chave sem tradução em pt-BR mostra o texto em inglês, nunca a chave crua
       **Verificação:** `$V` (`i18n.test.ts`); `$B`; manual nas duas línguas.
       **Dependências:** 5 · **Arquivos:** `package.json`, `resources/js/lib/i18n.ts`, `resources/js/lib/i18n.test.ts`, `resources/js/components/locale-switcher.tsx`, layouts de auth · **Tamanho:** S
 

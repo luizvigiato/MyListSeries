@@ -59,21 +59,21 @@ Legenda: 🟢 PHPUnit · 🔵 Vitest · 🟠 smoke · 👁️ manual.
 
 ### Fase 1 — Base visual (tarefas 5–9)
 
-| Caso                                                                                                         | Tipo | Arquivo                              |
-| ------------------------------------------------------------------------------------------------------------ | ---- | ------------------------------------ |
-| `en.json` e `pt_BR.json` têm exatamente as mesmas chaves                                                     | 🟢   | `tests/Unit/TranslationKeysTest.php` |
-| Pastas `lang/en` e `lang/pt_BR` têm os mesmos arquivos e chaves                                              | 🟢   | `tests/Unit/TranslationKeysTest.php` |
-| `Accept-Language: pt-BR` → erro de validação em português                                                    | 🟢   | `tests/Feature/LocaleTest.php`       |
-| `Accept-Language: fr` → inglês                                                                               | 🟢   | idem                                 |
-| Sessão (após `POST /locale`) vence o navegador                                                               | 🟢   | idem                                 |
-| `users.locale` vence sessão e navegador                                                                      | 🟢   | idem                                 |
-| `POST /locale` com idioma não suportado → 422                                                                | 🟢   | idem                                 |
-| E-mail de reset sai no idioma do usuário (`HasLocalePreference`)                                             | 🟢   | idem                                 |
-| Props compartilhadas do Inertia contêm `locale` e `auth.can`                                                 | 🟢   | `tests/Feature/SharedPropsTest.php`  |
-| Sem cookie de aparência, HTML sai com tema escuro                                                            | 🟢   | `tests/Feature/AppearanceTest.php`   |
-| `t()` traduz, interpola `{n}`, cai para inglês se faltar, nunca devolve a chave crua quando existe em inglês | 🔵   | `resources/js/lib/i18n.test.ts`      |
-| Filtro de navegação: item sem `can` sempre aparece; com `can` só se estiver em `auth.can`                    | 🔵   | `resources/js/navigation.test.ts`    |
-| Visual nas duas línguas, sidebar ≥ 768px, barra inferior < 768px, safe-area                                  | 👁️   | roteiro M1                           |
+| Caso                                                                                                                                       | Tipo | Arquivo                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ------------------------------------ |
+| `en.json` e `pt_BR.json` têm exatamente as mesmas chaves                                                                                   | 🟢   | `tests/Unit/TranslationKeysTest.php` |
+| Pastas `lang/en` e `lang/pt_BR` têm os mesmos arquivos e chaves                                                                            | 🟢   | `tests/Unit/TranslationKeysTest.php` |
+| `Accept-Language: pt-BR` → erro de validação em português                                                                                  | 🟢   | `tests/Feature/LocaleTest.php`       |
+| `Accept-Language: fr` → inglês                                                                                                             | 🟢   | idem                                 |
+| Sessão (após `POST /locale`) vence o navegador                                                                                             | 🟢   | idem                                 |
+| `users.locale` vence sessão e navegador                                                                                                    | 🟢   | idem                                 |
+| `POST /locale` com idioma não suportado → erro de validação, sessão não muda                                                               | 🟢   | idem                                 |
+| E-mail de reset sai no idioma do usuário (`HasLocalePreference`)                                                                           | 🟢   | idem                                 |
+| Props compartilhadas do Inertia contêm `locale` e `auth.can`                                                                               | 🟢   | `tests/Feature/SharedPropsTest.php`  |
+| Sem cookie de aparência, HTML sai com tema escuro                                                                                          | 🟢   | `tests/Feature/AppearanceTest.php`   |
+| `t()` traduz, troca `:placeholders` (o mais longo primeiro), cai para inglês se faltar, nunca devolve a chave crua quando existe em inglês | 🔵   | `resources/js/lib/i18n.test.ts`      |
+| Filtro de navegação: item sem `can` sempre aparece; com `can` só se estiver em `auth.can`                                                  | 🔵   | `resources/js/navigation.test.ts`    |
+| Visual nas duas línguas, sidebar ≥ 768px, barra inferior < 768px, safe-area                                                                | 👁️   | roteiro M1                           |
 
 ### Fase 2 — Usuário (tarefas 10–12)
 

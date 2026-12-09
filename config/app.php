@@ -82,6 +82,9 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // Languages the user can pick. Each needs lang/{locale}.json and lang/{locale}/*.php.
+    'supported_locales' => ['en', 'pt_BR'],
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*

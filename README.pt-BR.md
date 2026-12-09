@@ -36,11 +36,11 @@ Você só precisa do **[Docker](https://docs.docker.com/get-docker/)**. Nada de 
 
 ### Requisitos
 
-| Ferramenta | Como conferir | Observação |
-| --- | --- | --- |
-| Docker Engine | `docker --version` | o serviço do Docker precisa estar rodando |
-| Docker Compose v2 | `docker compose version` | em algumas distros Linux é um pacote separado (`docker-compose`) |
-| Docker Buildx | `docker buildx version` | usado para montar a imagem do app; também é pacote separado em algumas distros |
+| Ferramenta        | Como conferir            | Observação                                                                     |
+| ----------------- | ------------------------ | ------------------------------------------------------------------------------ |
+| Docker Engine     | `docker --version`       | o serviço do Docker precisa estar rodando                                      |
+| Docker Compose v2 | `docker compose version` | em algumas distros Linux é um pacote separado (`docker-compose`)               |
+| Docker Buildx     | `docker buildx version`  | usado para montar a imagem do app; também é pacote separado em algumas distros |
 
 Arch / Manjaro:
 

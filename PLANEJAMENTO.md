@@ -331,7 +331,8 @@ lang/
 - `lang/en/*.php`: gerados com `php artisan lang:publish`. `lang/pt_BR/*.php`: traduzidos por nós (sem pacote extra).
 - `lang/{locale}.json`: todos os textos das telas. Chaves com nome, não frase: `"series.add": "Add series"` / `"Adicionar série"`.
 - **Backend** usa com `__('series.add')` (inclui os e-mails).
-- **Frontend** importa os mesmos JSON via Vite (`import.meta.glob('../../lang/*.json')`) e usa um helper `t('series.add')` com troca de variáveis (`t('series.episode', {n: 5})`). Sem biblioteca de i18n: são ~20 linhas.
+- **Frontend** importa os mesmos JSON via Vite (`import.meta.glob('../../../lang/*.json')`) e usa um helper `t('series.add')` com troca de variáveis no mesmo formato do Laravel (`t('series.episode', { n: 5 })` com o texto `"Episódio :n"`).
+- **Frases do próprio Laravel** (e-mail de redefinição, mensagens do Fortify) usam a frase em inglês como chave, como o Laravel exige. No `en.json` elas apontam para si mesmas, para os dois arquivos terem as mesmas chaves. Sem biblioteca de i18n: são ~20 linhas.
 - O idioma atual chega ao front como prop compartilhada do Inertia (`locale`, em `HandleInertiaRequests`).
 - **Datas e números:** `Intl.DateTimeFormat` / `Intl.RelativeTimeFormat` do próprio navegador ("2 hours ago" / "há 2 horas"). Nada para traduzir à mão.
 
