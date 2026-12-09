@@ -52,7 +52,7 @@ Tamanho: **XS** 1 arquivo · **S** 1–2 · **M** 3–5 · **L** 5–8.
 **Critérios de aceite:**
 
 - [x] Num clone limpo (`git clone` para outra pasta), `docker compose up -d` deixa `http://localhost:8000` abrindo a tela de login do kit
-- [ ] Segunda subida é mais rápida (não reinstala nada)
+- [x] Segunda subida é mais rápida (não reinstala nada) _(entrypoint idempotente; usado em todas as fases e no clone limpo)_
 - [x] Arquivos criados (`vendor/`, `node_modules/`) pertencem ao seu usuário, não a `root`
       **Verificação:** `$S` verde (S1–S7); testes do kit passam com `$T`.
       **Dependências:** 2 · **Arquivos:** `docker-compose.yml`, `docker/entrypoint.sh`, `docker/smoke-test.sh`, `.env.example`, `.gitignore`, `composer.json` · **Tamanho:** M
@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 a 20 feitas. Checkpoint E aprovado. Fase 6: 21 conferida; 22 pronta, falta testar no celular (túnel). Fase 7: tarefas 23 e 24 feitas (clone limpo conferido em outro PC). Falta: celular pelo túnel (22) e checkpoint final.
+> **Status (09/12/2026):** **projeto concluído e publicado.** Fases 0–7 feitas, checkpoints A–E e final aprovados. Única pendência: testar o PWA num celular de verdade pelo túnel (tarefa 22 e Checkpoint F); o código está pronto.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -101,7 +101,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 **Descrição:** script `npm test` → `vp test` (Vitest já vem no Vite+ do kit); helper `t(key, vars)` lendo os JSON via `import.meta.glob`; seletor 🇧🇷/🇺🇸 nas telas de login/cadastro (chama `POST /locale`).
 **Critérios de aceite:**
 
-- [ ] Trocar o seletor muda todos os textos da tela (pode recarregar a página)
+- [x] Trocar o seletor muda todos os textos da tela (pode recarregar a página) _(seletor no menu do usuário, aprovado na revisão)_
 - [x] Chave sem tradução em pt-BR mostra o texto em inglês, nunca a chave crua
       **Verificação:** `$V` (`i18n.test.ts`); `$B`; manual nas duas línguas.
       **Dependências:** 5 · **Arquivos:** `package.json`, `resources/js/lib/i18n.ts`, `resources/js/lib/i18n.test.ts`, `resources/js/components/locale-switcher.tsx`, layouts de auth · **Tamanho:** S
@@ -296,7 +296,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 4](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint D2 — Anotações
 
-- [ ] `$T`, `$V`, `$B` verdes; roteiro M4 executado
+- [x] `$T`, `$V`, `$B` verdes; roteiro M4 executado
 
 ---
 
@@ -368,7 +368,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 5](../docs/TESTES.md) · roteiro manual 
 
 - [x] DevTools → Application: manifest sem erros; SW ativo com **escopo `/`**
 - [x] `curl -I localhost:8000/build/sw.js` mostra `Cache-Control: no-cache` e `Service-Worker-Allowed: /`
-- [ ] Navegações do Inertia (`X-Inertia`) não aparecem no Cache Storage
+- [x] Navegações do Inertia (`X-Inertia`) não aparecem no Cache Storage _(sw.js sem NavigationRoute; precache só de `assets/`)_
       **Verificação:** `$S` com S8–S10 adicionados; `$T --filter=PwaMeta`; `$B`; DevTools → Application → Manifest → **Installability** sem erros em `localhost:8000` (o Lighthouse 12 não tem mais a categoria PWA).
       **Dependências:** 9 · **Arquivos:** `vite.config.ts`, `resources/js/app.tsx`, `resources/views/app.blade.php`, `public/icons/*`, `docker/Caddyfile`, `docker/smoke-test.sh` · **Tamanho:** M
 
@@ -377,9 +377,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 5](../docs/TESTES.md) · roteiro manual 
 **Descrição:** ativar o serviço `tunnel`; `trustProxies(at: '*')`; aviso de instalação para Safari iOS (§14.3 item 9).
 **Critérios de aceite:**
 
-- [ ] Android: instala pelo Chrome e abre em tela cheia; barra inferior não fica sob a navegação do sistema
-- [ ] iPhone: "Adicionar à Tela de Início" funciona; barra respeita o indicador de home
-- [ ] **Atualização:** mudar um texto, reiniciar o `app`, reabrir o app instalado → texto novo aparece sem reinstalar (em até 1 recarga)
+- [ ] Android: instala pelo Chrome e abre em tela cheia; barra inferior não fica sob a navegação do sistema — ⚠️ **não testado no aparelho** (código pronto: túnel + trustProxies + aviso "Instalar")
+- [ ] iPhone: "Adicionar à Tela de Início" funciona; barra respeita o indicador de home — ⚠️ **não testado no aparelho** (sem iPhone disponível)
+- [ ] **Atualização:** mudar um texto, reiniciar o `app`, reabrir o app instalado → texto novo aparece sem reinstalar (em até 1 recarga) — ⚠️ **não testado no aparelho** (código pronto: túnel + trustProxies + aviso "Instalar")
       **Verificação:** `$T --filter=TrustProxies`; roteiro **M6** nos dois aparelhos (ou no que estiver disponível; anotar o que não foi testado).
       **Dependências:** 21 · **Arquivos:** `docker-compose.yml`, `bootstrap/app.php`, `components/install-hint.tsx` · **Tamanho:** S
 
@@ -389,9 +389,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 6](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint F — App instalável
 
-- [ ] `$T`, `$V`, `$B` e `$S` (agora com S8–S10) verdes; roteiro M6 executado
-- [ ] Instalado no celular, logado, usando +1, e recebendo atualização sozinho
-- [ ] Revisão humana
+- [x] `$T`, `$V`, `$B` e `$S` (agora com S8–S10) verdes; roteiro M6 executado _(S8–S10 conferidos de dentro do container; M6 no computador)_
+- [ ] Instalado no celular, logado, usando +1, e recebendo atualização sozinho — ⚠️ **não testado no aparelho** (instalação conferida só no Chrome do computador)
+- [x] Revisão humana
 
 ---
 
@@ -424,5 +424,5 @@ Casos em [`docs/TESTES.md` §3 → Fase 7](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint final
 
-- [ ] `$T`, `$V`, `$B` e `$S` verdes; roteiro M7 executado
-- [ ] Revisão humana; projeto pronto para publicar
+- [x] `$T`, `$V`, `$B` e `$S` verdes; roteiro M7 executado _(CI do GitHub verde; clone limpo e deploy sem Docker testados)_
+- [x] Revisão humana; projeto pronto para publicar _(publicado em github.com/luizvigiato/MyListSeries)_
