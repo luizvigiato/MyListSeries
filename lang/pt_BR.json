@@ -182,5 +182,8 @@
     "friends.public_series": "Séries públicas: :count",
     "friends.no_public_series": "Nenhuma série pública ainda.",
     "series.add_to_my_list": "Adicionar à minha lista",
-    "series.see_mine": "Ver na minha lista"
+    "series.see_mine": "Ver na minha lista",
+    "series.friends_one": ":count amigo",
+    "series.friends_other": ":count amigos",
+    "series.friends_average": "Média dos amigos (:count)"
 }

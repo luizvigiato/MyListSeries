@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { advance } from './series';
+import { advance, formatRating } from './series';
 
 const card = { id: 1, season: 2, episode: 5 };
 
@@ -21,5 +21,12 @@ describe('advance', () => {
     it('does not mutate the original', () => {
         advance(card, 'season');
         expect(card).toEqual({ id: 1, season: 2, episode: 5 });
+    });
+});
+
+describe('formatRating', () => {
+    it('uses the app language decimal separator', () => {
+        expect(formatRating('en', 4.25)).toBe('4.3');
+        expect(formatRating('pt_BR', 4)).toBe('4,0');
     });
 });

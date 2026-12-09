@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 e 19 feitas.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18, 19 e 19b feitas.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -329,9 +329,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 4](../docs/TESTES.md) · roteiro manual 
 **Descrição:** na página da série (§10.9): "★ média · N amigos" e lista de amigos com nota, progresso e comentário; selo "Amigos ★ x,x" no `SeriesCard`. Uma consulta só, por `title_id`, reaproveitando `Series::visibleTo()`.
 **Critérios de aceite:**
 
-- [ ] Média usa só séries **públicas** de amigos **aceitos**, mesmo título, com nota preenchida (nota 0 conta)
-- [ ] Série privada de amigo não aparece na média, na contagem nem na lista
-- [ ] Lista de Minha lista não faz uma consulta por card (média carregada em lote)
+- [x] Média usa só séries **públicas** de amigos **aceitos**, mesmo título, com nota preenchida (nota 0 conta)
+- [x] Série privada de amigo não aparece na média, na contagem nem na lista
+- [x] Lista de Minha lista não faz uma consulta por card (média carregada em lote)
       **Verificação:** `$T --filter=FriendRating`; `$B`.
       **Dependências:** 15b, 19 · **Arquivos:** `Series.php` (escopo/agregação), `SeriesController.php`, `pages/series/show.tsx`, `components/series-card.tsx`, testes · **Tamanho:** M
 

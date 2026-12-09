@@ -182,5 +182,8 @@
     "friends.public_series": "Public series: :count",
     "friends.no_public_series": "No public series yet.",
     "series.add_to_my_list": "Add to my list",
-    "series.see_mine": "See in my list"
+    "series.see_mine": "See in my list",
+    "series.friends_one": ":count friend",
+    "series.friends_other": ":count friends",
+    "series.friends_average": "Friends' average (:count)"
 }

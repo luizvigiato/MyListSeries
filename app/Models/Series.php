@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -65,6 +66,41 @@ class Series extends Model
             ->orWhere(fn ($q) => $q->where('is_public', true)->whereIn('user_id', $user->friendIds())));
     }
 
+    /**
+     * Friends' average rating per title, in one query (§10.9): public series of
+     * accepted friends with a rating (0 counts). Titles nobody rated are absent.
+     *
+     * @param  iterable<int>  $titleIds
+     * @return Collection<int, array{average: float, count: int}>
+     */
+    public static function friendsRatings(User $user, iterable $titleIds): Collection
+    {
+        return self::query()
+            ->whereIn('title_id', collect($titleIds)->unique()->values())
+            ->where('is_public', true)
+            ->whereIn('user_id', $user->friendIds())
+            ->whereNotNull('rating')
+            ->groupBy('title_id')
+            ->selectRaw('title_id, avg(rating) as average, count(*) as total')
+            ->toBase()
+            ->get()
+            ->mapWithKeys(fn ($row) => [(int) $row->title_id => [
+                'average' => round((float) $row->average, 1),
+                'count' => (int) $row->total,
+            ]]);
+    }
+
+    /**
+     * @param  Collection<int, self>  $series
+     * @return Collection<int, array<string, mixed>>
+     */
+    public static function cardsFor(User $user, Collection $series): Collection
+    {
+        $ratings = self::friendsRatings($user, $series->pluck('title_id'));
+
+        return $series->map(fn (self $item) => $item->toCard($ratings->get($item->title_id)))->values();
+    }
+
     /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
@@ -80,11 +116,13 @@ class Series extends Model
     /**
      * What a poster card needs (Minha lista and Início).
      *
+     * @param  array{average: float, count: int}|null  $friendsRating
      * @return array<string, mixed>
      */
-    public function toCard(): array
+    public function toCard(?array $friendsRating = null): array
     {
         return [
+            'friends_rating' => $friendsRating,
             'id' => $this->id,
             'name' => $this->title->name,
             'stream' => $this->stream,

@@ -9,3 +9,11 @@ export function advance<T extends Progress>(
         ? { ...series, episode: series.episode + 1 }
         : { ...series, season: series.season + 1, episode: 1 };
 }
+
+/** "4.2" / "4,2" depending on the app language. */
+export function formatRating(locale: string, value: number): string {
+    return new Intl.NumberFormat(locale.replace('_', '-'), {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+    }).format(value);
+}

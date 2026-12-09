@@ -9,7 +9,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/lib/i18n';
-import { advance } from '@/lib/series';
+import { advance, formatRating } from '@/lib/series';
 import type { SeriesCardData } from '@/types';
 
 /**
@@ -30,7 +30,7 @@ export default function SeriesCard({
     /** Extra line under the title, e.g. "Maria · 2 h ago". */
     caption?: React.ReactNode;
 }) {
-    const { t } = useTranslation();
+    const { locale, t } = useTranslation();
 
     function quick(kind: 'episode' | 'season') {
         const action =
@@ -67,6 +67,21 @@ export default function SeriesCard({
                     loading="lazy"
                     className="size-full object-cover"
                 />
+                {series.friends_rating && (
+                    <span
+                        className="absolute top-2 left-2 z-10 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white"
+                        title={t('series.friends_average', {
+                            count: series.friends_rating.count,
+                        })}
+                    >
+                        <span className="sr-only">{t('nav.friends')}</span>
+                        <Star
+                            className="size-3 fill-primary text-primary"
+                            aria-hidden
+                        />
+                        {formatRating(locale, series.friends_rating.average)}
+                    </span>
+                )}
                 {!series.cover_url && (
                     // The default cover leaves the top free for the name.
                     <p className="absolute inset-x-0 top-0 line-clamp-3 p-3 text-center font-display text-lg leading-tight font-extrabold text-poster-foreground">

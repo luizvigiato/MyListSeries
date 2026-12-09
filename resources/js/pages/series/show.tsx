@@ -1,5 +1,13 @@
 import { Form, Head, Link, router } from '@inertiajs/react';
-import { ListPlus, Lock, Pencil, Play, SkipForward, Users } from 'lucide-react';
+import {
+    ListPlus,
+    Lock,
+    Pencil,
+    Play,
+    SkipForward,
+    Star,
+    Users,
+} from 'lucide-react';
 import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
 import { DEFAULT_COVER } from '@/components/image-input';
 import InputError from '@/components/input-error';
@@ -10,26 +18,39 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { useTranslation } from '@/lib/i18n';
-import { advance } from '@/lib/series';
+import { advance, formatRating } from '@/lib/series';
 import { show as friendShow } from '@/routes/friends';
 import { create, index, show } from '@/routes/series';
-import type { SeriesCardData } from '@/types';
+import type { FriendsRating, SeriesCardData } from '@/types';
 
 type SeriesPage = SeriesCardData & { comment: string | null };
+
+type FriendActivity = {
+    id: number;
+    user: PublicProfile;
+    rating: number | null;
+    season: number;
+    episode: number;
+    comment: string | null;
+};
 
 export default function SeriesShow({
     series,
     canEdit,
     owner,
     mine,
+    friendsRating,
+    friendsActivity,
 }: {
     series: SeriesPage;
     canEdit: boolean;
     owner: PublicProfile;
     /** My series of the same title when this one is a friend's. */
     mine: number | null;
+    friendsRating: FriendsRating | null;
+    friendsActivity: FriendActivity[];
 }) {
-    const { t } = useTranslation();
+    const { locale, t } = useTranslation();
 
     function quick(kind: 'episode' | 'season') {
         const action =
@@ -226,10 +247,73 @@ export default function SeriesShow({
                         <h2 id="friends" className="text-xl font-bold">
                             {t('nav.friends')}
                         </h2>
-                        {/* Friends' ratings and comments arrive in phase 4. */}
-                        <p className="text-muted-foreground">
-                            {t('series.no_friend_ratings')}
-                        </p>
+                        {friendsRating ? (
+                            <p className="flex items-center gap-2 text-lg">
+                                <Star
+                                    className="size-5 fill-primary text-primary"
+                                    aria-hidden
+                                />
+                                <span className="font-display text-2xl font-bold">
+                                    {formatRating(
+                                        locale,
+                                        friendsRating.average,
+                                    )}
+                                </span>
+                                <span className="text-muted-foreground">
+                                    ·{' '}
+                                    {t(
+                                        friendsRating.count === 1
+                                            ? 'series.friends_one'
+                                            : 'series.friends_other',
+                                        { count: friendsRating.count },
+                                    )}
+                                </span>
+                            </p>
+                        ) : (
+                            <p className="text-muted-foreground">
+                                {t('series.no_friend_ratings')}
+                            </p>
+                        )}
+                        {friendsActivity.length > 0 && (
+                            <ul className="grid gap-2">
+                                {friendsActivity.map((activity) => (
+                                    <li
+                                        key={activity.id}
+                                        className="grid gap-2 rounded-xl border bg-card p-3"
+                                    >
+                                        <Link
+                                            href={show.url(activity.id)}
+                                            className="rounded-md hover:underline"
+                                        >
+                                            <Person user={activity.user}>
+                                                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                                                    {t('series.progress', {
+                                                        season: activity.season,
+                                                        episode:
+                                                            activity.episode,
+                                                    })}
+                                                    {activity.rating !==
+                                                        null && (
+                                                        <span className="flex items-center gap-0.5">
+                                                            <Star
+                                                                className="size-3 fill-primary text-primary"
+                                                                aria-hidden
+                                                            />
+                                                            {activity.rating}
+                                                        </span>
+                                                    )}
+                                                </p>
+                                            </Person>
+                                        </Link>
+                                        {activity.comment && (
+                                            <p className="text-sm break-words">
+                                                {activity.comment}
+                                            </p>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </section>
                 </div>
             </div>

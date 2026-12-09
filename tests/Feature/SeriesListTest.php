@@ -35,7 +35,7 @@ class SeriesListTest extends TestCase
                 ->where('series.0.name', 'Newer')
                 ->where('series.1.name', 'Older')
                 ->has('series.0', fn ($card) => $card
-                    ->hasAll(['id', 'name', 'stream', 'season', 'episode', 'rating', 'is_public', 'cover_url'])
+                    ->hasAll(['id', 'name', 'stream', 'season', 'episode', 'rating', 'is_public', 'cover_url', 'friends_rating'])
                 )
             );
     }

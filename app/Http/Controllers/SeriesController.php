@@ -33,7 +33,7 @@ class SeriesController extends Controller
             ->get();
 
         return Inertia::render('series/index', [
-            'series' => $series->map->toCard(),
+            'series' => Series::cardsFor($request->user(), $series),
             'filters' => $filters,
             'streams' => (clone $mine)->whereNotNull('stream')->distinct()->orderBy('stream')->pluck('stream'),
             'total' => (clone $mine)->count(),
@@ -53,6 +53,23 @@ class SeriesController extends Controller
             'owner' => $series->user->only(['id', 'name', 'avatar']),
             // Someone else's series: my own series of the same title, if I have it.
             'mine' => $mine ? null : $request->user()->series()->where('title_id', $series->title_id)->value('id'),
+            'friendsRating' => Series::friendsRatings($request->user(), [$series->title_id])->first(),
+            // Friends' public series of this title: progress, rating and comment.
+            'friendsActivity' => Series::query()
+                ->where('title_id', $series->title_id)
+                ->where('is_public', true)
+                ->whereIn('user_id', $request->user()->friendIds())
+                ->with('user')
+                ->latest('updated_at')
+                ->get()
+                ->map(fn (Series $friendSeries) => [
+                    'id' => $friendSeries->id,
+                    'user' => $friendSeries->user->only(['id', 'name', 'avatar']),
+                    'rating' => $friendSeries->rating,
+                    'season' => $friendSeries->season,
+                    'episode' => $friendSeries->episode,
+                    'comment' => $friendSeries->comment,
+                ]),
         ]);
     }
 
