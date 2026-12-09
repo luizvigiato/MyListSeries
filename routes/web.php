@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CoverSearchController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FriendController;
 use App\Http\Controllers\LocaleController;
@@ -18,6 +19,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('titles/search', [TitleController::class, 'search'])
         ->middleware('throttle:120,1')
         ->name('titles.search');
+
+    // External API behind a cache; tighter limit (§11.5).
+    Route::get('covers/search', [CoverSearchController::class, 'search'])
+        ->middleware('throttle:30,1')
+        ->name('covers.search');
 
     Route::resource('notes', NoteController::class)->only(['index', 'store', 'update', 'destroy']);
 

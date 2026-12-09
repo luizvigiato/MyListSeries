@@ -10,6 +10,7 @@ use App\Support\ImageStore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -132,9 +133,7 @@ class SeriesController extends Controller
     public function store(SeriesRequest $request): RedirectResponse
     {
         $series = $request->user()->series()->make($request->seriesData());
-        $series->cover = $request->hasFile('cover')
-            ? $this->images->store($request->file('cover'), ImageStore::COVER)
-            : $this->copiedCover($request);
+        $series->cover = $this->newCover($request) ?? $this->copiedCover($request);
         $series->save();
 
         $removed = $this->removeNotesFor($request, $series);
@@ -144,6 +143,21 @@ class SeriesController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => $message]);
 
         return to_route('series.index');
+    }
+
+    /** Uploaded file first, then a cover picked from AniList; null when neither was sent. */
+    private function newCover(SeriesRequest $request): ?string
+    {
+        if ($request->hasFile('cover')) {
+            return $this->images->store($request->file('cover'), ImageStore::COVER);
+        }
+
+        if (! $request->filled('cover_remote')) {
+            return null;
+        }
+
+        return $this->images->storeAniList($request->string('cover_remote'), ImageStore::COVER)
+            ?? throw ValidationException::withMessages(['cover_remote' => __('covers.download_failed')]);
     }
 
     /** A copy of the cover of the friend's series the form came from, if still visible. */
@@ -189,11 +203,11 @@ class SeriesController extends Controller
 
         $series->fill($request->seriesData());
 
-        if ($request->hasFile('cover') || $request->boolean('remove_cover')) {
+        $new = $this->newCover($request);
+
+        if ($new || $request->boolean('remove_cover')) {
             $this->images->delete($series->cover);
-            $series->cover = $request->hasFile('cover')
-                ? $this->images->store($request->file('cover'), ImageStore::COVER)
-                : null;
+            $series->cover = $new;
         }
 
         $series->save();

@@ -2,6 +2,7 @@ import { Form, Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
 import ConfirmDialog from '@/components/confirm-dialog';
+import CoverSearch from '@/components/cover-search';
 import ImageInput from '@/components/image-input';
 import InputError from '@/components/input-error';
 import RatingInput from '@/components/rating-input';
@@ -47,6 +48,8 @@ export default function SeriesForm({
 }) {
     const { t } = useTranslation();
     const [duplicateOf, setDuplicateOf] = useState<number | null>(null);
+    /** AniList cover picked in the form; the server downloads it on save. */
+    const [remoteCover, setRemoteCover] = useState<string | null>(null);
     const title = t(
         series ? 'series.form.edit_title' : 'series.form.create_title',
     );
@@ -202,10 +205,25 @@ export default function SeriesForm({
                                     name="cover"
                                     variant="poster"
                                     current={
-                                        series?.cover_url ?? copyFrom?.cover_url
+                                        remoteCover ??
+                                        series?.cover_url ??
+                                        copyFrom?.cover_url
                                     }
                                     error={errors.cover}
                                 />
+                                <CoverSearch
+                                    nameInputId="name"
+                                    selected={remoteCover}
+                                    onSelect={setRemoteCover}
+                                />
+                                {remoteCover && (
+                                    <input
+                                        type="hidden"
+                                        name="cover_remote"
+                                        value={remoteCover}
+                                    />
+                                )}
+                                <InputError message={errors.cover_remote} />
                                 {series?.cover_url && (
                                     <div className="flex items-center gap-2">
                                         <Checkbox
