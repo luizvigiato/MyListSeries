@@ -15,16 +15,23 @@
 
 </div>
 
-> 🚧 **Em desenvolvimento.** O projeto está em planejamento. Veja [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
+<p align="center">
+  <img src="docs/screenshots/desktop.png" alt="Minha lista no navegador do computador" width="68%">
+  &nbsp;
+  <img src="docs/screenshots/mobile.png" alt="Início no celular" width="24%">
+</p>
+
+O planejamento completo está em [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
 
 ---
 
 ## ✨ Funcionalidades
 
 - 🎬 **Sua lista em pôsteres** — nome, streaming, temporada, episódio, capa e nota de 0 a 5
-- ➕ **Ações rápidas no pôster** — passe o mouse para somar um episódio ou começar nova temporada
+- ➕ **Ações rápidas no pôster** — +1 episódio ou nova temporada num toque, sem recarregar a página
 - 👥 **Amigos** — envie pedidos, veja as séries públicas, notas e comentários deles
-- ⭐ **Nota média dos amigos** em cada série
+- ⭐ **Nota média** — a sua mais a dos amigos, com estrelas parciais
+- 📋 **Adicionar à minha lista** a partir da série de um amigo, com capa e tudo
 - 🔒 **Pública ou privada** — você escolhe o que seus amigos veem
 - 📝 **Anotações "ver depois"** — somem sozinhas quando você adiciona a série
 - 📱 **App instalável (PWA)** — funciona como aplicativo no celular e se atualiza sozinho
@@ -82,23 +89,26 @@ A primeira subida leva alguns minutos (instala dependências e compila o fronten
 
 ## 📱 Testar no celular
 
-O celular só instala PWA via **HTTPS**. Suba o túnel opcional para ganhar um endereço HTTPS público e temporário:
+O celular só instala PWA via **HTTPS** (`localhost` conta, um endereço `192.168.x.x` não). Suba o túnel opcional para ganhar um endereço HTTPS público e temporário:
 
 ```bash
 docker compose --profile tunnel up -d
 docker compose logs tunnel   # procure https://xxxx.trycloudflare.com
 ```
 
+> ⚠️ Quem tiver esse endereço acessa o seu app local enquanto o túnel estiver ligado. Desligue com `docker compose --profile tunnel stop tunnel`.
+
 Abra o endereço no celular e:
 
-- **Android (Chrome):** menu → _Instalar app_
+- **Android (Chrome):** toque em _Instalar_ no aviso acima da barra de navegação (ou menu → _Instalar app_)
 - **iPhone (Safari):** Compartilhar → _Adicionar à Tela de Início_
 
 ## 🛠️ Comandos úteis
 
 ```bash
 docker compose logs -f app               # acompanhar logs do app
-docker compose exec app php artisan test # rodar os testes
+docker compose exec app composer test   # lint, análise estática e testes PHP
+docker compose exec app npm test        # testes do front
 docker compose exec app bash             # terminal dentro do container
 docker compose down                      # parar tudo (dados continuam)
 docker compose down -v                   # parar e APAGAR o banco

@@ -15,16 +15,21 @@ English · [Português](README.pt-BR.md)
 
 </div>
 
-> 🚧 **Work in progress.** The project is being planned. See [`PLANEJAMENTO.md`](PLANEJAMENTO.md) (in Portuguese).
+<p align="center">
+  <img src="docs/screenshots/desktop.png" alt="My list on a desktop browser" width="68%">
+  &nbsp;
+  <img src="docs/screenshots/mobile.png" alt="Home on a phone" width="24%">
+</p>
 
 ---
 
 ## ✨ Features
 
 - 🎬 **Your watch list, poster style** — name, streaming service, season, episode, cover and a 0–5 rating
-- ➕ **Quick actions on the poster** — hover to add a watched episode or start a new season
+- ➕ **Quick actions on the poster** — +1 episode or a new season in one tap, with no page reload
 - 👥 **Friends** — send requests, see their public series, ratings and comments
-- ⭐ **Friends' average rating** for every series you watch
+- ⭐ **Average rating** — yours plus your friends', with partial stars
+- 📋 **Add to my list** from a friend's series, cover included
 - 🔒 **Public or private** — you choose what your friends can see
 - 📝 **Watch-later notes** — they disappear when you add the series to your list
 - 📱 **Installable app (PWA)** — works like a native app on your phone and updates itself
@@ -82,23 +87,26 @@ The first start takes a few minutes (it installs dependencies and builds the fro
 
 ## 📱 Try it on your phone
 
-Phones only install PWAs over **HTTPS**. Start the optional tunnel to get a temporary public HTTPS URL:
+Phones only install PWAs over **HTTPS** (`localhost` counts, a `192.168.x.x` address does not). Start the optional tunnel to get a temporary public HTTPS URL:
 
 ```bash
 docker compose --profile tunnel up -d
 docker compose logs tunnel   # look for https://xxxx.trycloudflare.com
 ```
 
+> ⚠️ Anyone with that URL can reach your local app while the tunnel runs. Stop it with `docker compose --profile tunnel stop tunnel`.
+
 Open that URL on your phone, then:
 
-- **Android (Chrome):** menu → _Install app_
+- **Android (Chrome):** tap _Install_ on the banner above the tab bar (or menu → _Install app_)
 - **iPhone (Safari):** Share → _Add to Home Screen_
 
 ## 🛠️ Useful commands
 
 ```bash
 docker compose logs -f app               # follow app logs
-docker compose exec app php artisan test # run the tests
+docker compose exec app composer test   # lint, static analysis and PHP tests
+docker compose exec app npm test        # frontend tests
 docker compose exec app bash             # shell inside the container
 docker compose down                      # stop everything (data is kept)
 docker compose down -v                   # stop and ERASE the database
