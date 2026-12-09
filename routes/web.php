@@ -17,7 +17,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('throttle:120,1')
         ->name('titles.search');
 
-    Route::resource('series', SeriesController::class)->except(['show']);
+    Route::resource('series', SeriesController::class);
+    Route::patch('series/{series}/review', [SeriesController::class, 'review'])->name('series.review');
     Route::patch('series/{series}/next-episode', [SeriesController::class, 'nextEpisode'])->name('series.next-episode');
     Route::patch('series/{series}/next-season', [SeriesController::class, 'nextSeason'])->name('series.next-season');
 

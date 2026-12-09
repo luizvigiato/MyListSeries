@@ -38,6 +38,32 @@ class SeriesController extends Controller
         ]);
     }
 
+    public function show(Request $request, Series $series): Response
+    {
+        // Not 403: someone else's series must not reveal that it exists.
+        abort_unless($request->user()->can('view', $series), 404);
+
+        return Inertia::render('series/show', [
+            'series' => [...$series->toCard(), 'comment' => $series->comment],
+            'canEdit' => $request->user()->can('update', $series),
+        ]);
+    }
+
+    /** Rating and comment edited right on the series page. */
+    public function review(Request $request, Series $series): RedirectResponse
+    {
+        Gate::authorize('update', $series);
+
+        $series->update($request->validate([
+            'rating' => ['nullable', 'integer', 'between:0,5'],
+            'comment' => ['nullable', 'string', 'max:2000'],
+        ]));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('series.saved')]);
+
+        return back();
+    }
+
     public function nextEpisode(Series $series): RedirectResponse
     {
         Gate::authorize('update', $series);

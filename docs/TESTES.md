@@ -95,24 +95,25 @@ Legenda: 🟢 PHPUnit · 🔵 Vitest · 🟠 smoke · 👁️ manual.
 
 ### Fase 3 — Séries (tarefas 13–15)
 
-| Caso                                                                                                             | Tipo | Arquivo                              |
-| ---------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------ |
-| Criar só com nome → temporada 1, episódio 0, privada, nota `null`                                                | 🟢   | `tests/Feature/SeriesTest.php`       |
-| Validação: nome obrigatório; temporada ≥ 1; episódio ≥ 0; nota 0–5 (0 aceita, 6 e -1 rejeitados)                 | 🟢   | idem                                 |
-| Editar/apagar série de outro usuário → 403                                                                       | 🟢   | idem                                 |
-| Trocar capa apaga a antiga; apagar série apaga a capa                                                            | 🟢   | idem                                 |
-| `next-episode` incrementa e atualiza `updated_at`; de outro usuário → 403                                        | 🟢   | idem                                 |
-| `next-season`: temporada +1, **episódio 1**; de outro usuário → 403                                              | 🟢   | idem                                 |
-| `Title::normalize()`: maiúsculas, acentos, espaços extras e nas pontas (" Attack On Titán " → "attack on titan") | 🟢   | `tests/Unit/TitleNormalizeTest.php`  |
-| Acha ou cria: dois usuários com grafias diferentes → 1 título; editar nome troca o `title_id`                    | 🟢   | `tests/Feature/TitleCatalogTest.php` |
-| Mesmo título duas vezes para o mesmo usuário → erro de validação (não 500)                                       | 🟢   | idem                                 |
-| `/titles/search`: < 2 letras → vazio; máx. 8; resposta só `id` e `name`; exige login                             | 🟢   | `tests/Feature/TitleSearchTest.php`  |
-| Comentário: opcional; > 2000 caracteres rejeitado                                                                | 🟢   | `tests/Feature/SeriesTest.php`       |
-| Página da série: dono vê e edita; série privada de outro → 404                                                   | 🟢   | `tests/Feature/SeriesShowTest.php`   |
-| Lista: busca por nome (sem diferenciar maiúsculas) e filtro por stream via query string                          | 🟢   | `tests/Feature/SeriesListTest.php`   |
-| Lista mostra só séries do próprio usuário                                                                        | 🟢   | idem                                 |
-| Dashboard: ordem por `updated_at` desc; usuário sem séries recebe lista vazia                                    | 🟢   | `tests/Feature/DashboardTest.php`    |
-| Camada de hover/foco, botões no celular, capa padrão com nome, autocomplete                                      | 👁️   | roteiro M3                           |
+| Caso                                                                                                                | Tipo | Arquivo                             |
+| ------------------------------------------------------------------------------------------------------------------- | ---- | ----------------------------------- |
+| Criar só com nome → temporada 1, episódio 0, privada, nota `null`                                                   | 🟢   | `tests/Feature/SeriesTest.php`      |
+| Validação: nome obrigatório; temporada ≥ 1; episódio ≥ 0; nota 0–5 (0 aceita, 6 e -1 rejeitados)                    | 🟢   | idem                                |
+| Editar/apagar série de outro usuário → 403                                                                          | 🟢   | idem                                |
+| Trocar capa apaga a antiga; apagar série apaga a capa                                                               | 🟢   | idem                                |
+| `next-episode` incrementa e atualiza `updated_at`; de outro usuário → 403                                           | 🟢   | `tests/Feature/SeriesListTest.php`  |
+| `next-season`: temporada +1, **episódio 1**; de outro usuário → 403                                                 | 🟢   | idem                                |
+| Regra do avanço no front (`advance`): mesma regra do servidor, sem alterar o original                               | 🔵   | `resources/js/lib/series.test.ts`   |
+| `Title::normalize()`: maiúsculas, acentos, espaços extras e nas pontas (" Attack On Titán " → "attack on titan")    | 🟢   | `tests/Unit/TitleNormalizeTest.php` |
+| Acha ou cria: dois usuários com grafias diferentes → 1 título; editar nome troca o `title_id`                       | 🟢   | `tests/Feature/SeriesTest.php`      |
+| Mesmo título duas vezes para o mesmo usuário → erro de validação (não 500)                                          | 🟢   | idem                                |
+| `/titles/search`: < 2 letras → vazio; máx. 8; resposta só `id` e `name`; exige login; `%` e `_` tratados como texto | 🟢   | `tests/Feature/TitleSearchTest.php` |
+| Comentário: opcional; > 2000 caracteres rejeitado                                                                   | 🟢   | `tests/Feature/SeriesTest.php`      |
+| Página da série: dono vê e edita nota/comentário ali mesmo; série de outro (privada ou pública, sem amizade) → 404  | 🟢   | `tests/Feature/SeriesShowTest.php`  |
+| Lista: busca por nome (sem diferenciar maiúsculas) e filtro por stream via query string                             | 🟢   | `tests/Feature/SeriesListTest.php`  |
+| Lista mostra só séries do próprio usuário                                                                           | 🟢   | idem                                |
+| Dashboard: ordem por `updated_at` desc; usuário sem séries recebe lista vazia                                       | 🟢   | `tests/Feature/DashboardTest.php`   |
+| Camada de hover/foco, botões no celular, capa padrão com nome, autocomplete                                         | 👁️   | roteiro M3                          |
 
 ### Fase 4 — Anotações (tarefas 16–17)
 

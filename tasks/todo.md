@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13, 13b, 14 e 15 feitas.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Próximo: Checkpoint D (revisão humana).
 
 ### Tarefa 5: Idiomas no backend
 
@@ -248,9 +248,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 2](../docs/TESTES.md) · roteiro manual 
 **Descrição:** `GET /series/{id}` (§10.9, parte do dono): capa grande, progresso, ações rápidas, nota e comentário editáveis ali mesmo. Seção "Amigos" fica com estado vazio até a tarefa 19b.
 **Critérios de aceite:**
 
-- [ ] Dono edita nota e comentário sem ir ao formulário
-- [ ] Comentário > 2000 caracteres recusado
-- [ ] Série privada de outro usuário → 404
+- [x] Dono edita nota e comentário sem ir ao formulário
+- [x] Comentário > 2000 caracteres recusado
+- [x] Série privada de outro usuário → 404
       **Verificação:** `$T --filter=SeriesShow`; `$B`.
       **Dependências:** 14 · **Arquivos:** `SeriesController.php`, `pages/series/show.tsx`, testes · **Tamanho:** S
 

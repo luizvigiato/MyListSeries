@@ -69,7 +69,7 @@ export default function SeriesCard({
                 )}
 
                 <Link
-                    href={SeriesController.edit.url(series.id)}
+                    href={SeriesController.show.url(series.id)}
                     className="absolute inset-0 rounded-lg focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                 >
                     <span className="sr-only">{series.name}</span>

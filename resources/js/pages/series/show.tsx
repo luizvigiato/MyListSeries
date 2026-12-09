@@ -1,0 +1,199 @@
+import { Form, Head, Link, router } from '@inertiajs/react';
+import { Lock, Pencil, Play, SkipForward, Users } from 'lucide-react';
+import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
+import { DEFAULT_COVER } from '@/components/image-input';
+import InputError from '@/components/input-error';
+import RatingInput from '@/components/rating-input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { useTranslation } from '@/lib/i18n';
+import { advance } from '@/lib/series';
+import { index } from '@/routes/series';
+import type { SeriesCardData } from '@/types';
+
+type SeriesPage = SeriesCardData & { comment: string | null };
+
+export default function SeriesShow({
+    series,
+    canEdit,
+}: {
+    series: SeriesPage;
+    canEdit: boolean;
+}) {
+    const { t } = useTranslation();
+
+    function quick(kind: 'episode' | 'season') {
+        const action =
+            kind === 'episode'
+                ? SeriesController.nextEpisode
+                : SeriesController.nextSeason;
+
+        router.patch(
+            action.url(series.id),
+            {},
+            {
+                preserveScroll: true,
+                optimistic: (props) => ({
+                    series: advance(props.series as SeriesPage, kind),
+                }),
+            },
+        );
+    }
+
+    return (
+        <>
+            <Head title={series.name} />
+            <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-4 md:flex-row md:p-8">
+                <div className="relative mx-auto aspect-2/3 w-48 shrink-0 overflow-hidden rounded-xl bg-poster md:mx-0 md:w-64">
+                    <img
+                        src={series.cover_url ?? DEFAULT_COVER}
+                        alt=""
+                        className="size-full object-cover"
+                    />
+                    {!series.cover_url && (
+                        <p className="absolute inset-x-0 top-0 line-clamp-3 p-4 text-center font-display text-xl leading-tight font-extrabold text-poster-foreground">
+                            {series.name}
+                        </p>
+                    )}
+                </div>
+
+                <div className="flex min-w-0 flex-1 flex-col gap-8">
+                    <header className="grid gap-3">
+                        <div className="flex items-start justify-between gap-4">
+                            <h1 className="text-3xl font-bold break-words">
+                                {series.name}
+                            </h1>
+                            {canEdit && (
+                                <Button variant="outline" size="sm" asChild>
+                                    <Link
+                                        href={SeriesController.edit.url(
+                                            series.id,
+                                        )}
+                                    >
+                                        <Pencil />
+                                        {t('series.edit')}
+                                    </Link>
+                                </Button>
+                            )}
+                        </div>
+                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
+                            <span className="font-display text-2xl font-bold text-foreground">
+                                {t('series.progress', {
+                                    season: series.season,
+                                    episode: series.episode,
+                                })}
+                            </span>
+                            {series.stream && <span>{series.stream}</span>}
+                            <span className="flex items-center gap-1 text-sm">
+                                {series.is_public ? (
+                                    <Users className="size-4" aria-hidden />
+                                ) : (
+                                    <Lock className="size-4" aria-hidden />
+                                )}
+                                {t(
+                                    series.is_public
+                                        ? 'series.field.public'
+                                        : 'series.private',
+                                )}
+                            </span>
+                        </p>
+                        {canEdit && (
+                            <div className="flex flex-wrap gap-2">
+                                <Button onClick={() => quick('episode')}>
+                                    <Play />
+                                    {t('series.next_episode')}
+                                </Button>
+                                <Button
+                                    variant="secondary"
+                                    onClick={() => quick('season')}
+                                >
+                                    <SkipForward />
+                                    {t('series.next_season')}
+                                </Button>
+                            </div>
+                        )}
+                    </header>
+
+                    {canEdit && (
+                        <section
+                            aria-labelledby="my-review"
+                            className="grid gap-4 rounded-xl border p-4"
+                        >
+                            <h2 id="my-review" className="text-xl font-bold">
+                                {t('series.my_review')}
+                            </h2>
+                            <Form
+                                noValidate
+                                {...SeriesController.review.form(series.id)}
+                                options={{ preserveScroll: true }}
+                                className="grid gap-4"
+                            >
+                                {({ processing, errors }) => (
+                                    <>
+                                        <div className="grid gap-2">
+                                            <Label id="rating-label">
+                                                {t('series.field.rating')}
+                                            </Label>
+                                            <RatingInput
+                                                name="rating"
+                                                labelledBy="rating-label"
+                                                defaultValue={series.rating}
+                                            />
+                                            <InputError
+                                                message={errors.rating}
+                                            />
+                                        </div>
+                                        <div className="grid gap-2">
+                                            <Label htmlFor="comment">
+                                                {t('series.field.comment')}
+                                            </Label>
+                                            <textarea
+                                                id="comment"
+                                                name="comment"
+                                                rows={4}
+                                                maxLength={2000}
+                                                defaultValue={
+                                                    series.comment ?? ''
+                                                }
+                                                placeholder={t(
+                                                    'series.field.comment_placeholder',
+                                                )}
+                                                className="rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm"
+                                            />
+                                            <InputError
+                                                message={errors.comment}
+                                            />
+                                        </div>
+                                        <Button
+                                            type="submit"
+                                            disabled={processing}
+                                            className="justify-self-start"
+                                        >
+                                            {processing && <Spinner />}
+                                            {t('common.save')}
+                                        </Button>
+                                    </>
+                                )}
+                            </Form>
+                        </section>
+                    )}
+
+                    <section aria-labelledby="friends" className="grid gap-2">
+                        <h2 id="friends" className="text-xl font-bold">
+                            {t('nav.friends')}
+                        </h2>
+                        {/* Friends' ratings and comments arrive in phase 4. */}
+                        <p className="text-muted-foreground">
+                            {t('series.no_friend_ratings')}
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </>
+    );
+}
+
+SeriesShow.layout = {
+    breadcrumbs: [{ title: 'nav.series', href: index() }],
+};

@@ -149,5 +149,8 @@
     "series.empty_text": "Adicione as séries que você está assistindo para acompanhar episódios e temporadas.",
     "series.add_first": "Adicionar a primeira série",
     "dashboard.continue_watching": "Continuar assistindo",
-    "dashboard.see_all": "Ver tudo"
+    "dashboard.see_all": "Ver tudo",
+    "series.edit": "Editar",
+    "series.my_review": "Minha avaliação",
+    "series.no_friend_ratings": "Nenhum amigo avaliou ainda."
 }

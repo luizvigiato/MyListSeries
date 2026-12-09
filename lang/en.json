@@ -149,5 +149,8 @@
     "series.empty_text": "Add the series you are watching to track episodes and seasons.",
     "series.add_first": "Add your first series",
     "dashboard.continue_watching": "Continue watching",
-    "dashboard.see_all": "See all"
+    "dashboard.see_all": "See all",
+    "series.edit": "Edit",
+    "series.my_review": "My rating",
+    "series.no_friend_ratings": "No friend has rated it yet."
 }
