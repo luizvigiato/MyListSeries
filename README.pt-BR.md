@@ -103,6 +103,61 @@ Abra o endereço no celular e:
 - **Android (Chrome):** toque em _Instalar_ no aviso acima da barra de navegação (ou menu → _Instalar app_)
 - **iPhone (Safari):** Compartilhar → _Adicionar à Tela de Início_
 
+## 🌐 Deploy num servidor (sem Docker)
+
+O `deploy.sh` instala e atualiza o app num servidor Linux que tenha PHP e PostgreSQL.
+
+### O que o servidor precisa ter
+
+| O quê                | Versão / detalhe                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| PHP                  | 8.3+ com `pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype` (gd **com WebP**)     |
+| Composer             | 2.x                                                                                                                       |
+| Node.js              | 22.18+ ou 24.11+ (só para gerar o front)                                                                                  |
+| PostgreSQL           | um banco vazio e um usuário dono dele                                                                                     |
+| Servidor web         | nginx + PHP-FPM (exemplo em [`docs/deploy/nginx.conf`](docs/deploy/nginx.conf)) ou Apache (o `public/.htaccess` já serve) |
+| HTTPS                | obrigatório para instalar o app no celular (ex.: Let's Encrypt / certbot)                                                 |
+| SMTP _(recomendado)_ | contas novas precisam confirmar o e-mail                                                                                  |
+
+Exemplo no Debian / Ubuntu (o PHP 8.4 pode precisar do repositório `ppa:ondrej/php` / `packages.sury.org`):
+
+```bash
+sudo apt install php8.4-fpm php8.4-pgsql php8.4-gd php8.4-intl php8.4-mbstring php8.4-bcmath \
+  php8.4-zip php8.4-curl php8.4-xml composer nodejs npm git
+```
+
+Crie o banco:
+
+```bash
+sudo -u postgres createuser --pwprompt listmyseries
+sudo -u postgres createdb --owner=listmyseries listmyseries
+```
+
+### Primeiro deploy
+
+```bash
+git clone https://github.com/<seu-usuario>/list-my-series.git /var/www/list-my-series
+cd /var/www/list-my-series
+./deploy.sh
+```
+
+Na primeira vez ele pergunta a URL pública, os dados do banco e do SMTP, e cria o `.env` (modo produção, debug desligado). Cada resposta também pode vir de uma variável de ambiente, ex.: `APP_URL=https://series.exemplo.com DB_PASSWORD=... ./deploy.sh`. Depois instala as dependências, gera o front, roda as migrações e prepara os caches.
+
+Depois:
+
+1. Aponte o servidor web para a pasta `public/` ([exemplo de nginx](docs/deploy/nginx.conf); os headers do `/build/sw.js` são o que fazem o app se atualizar sozinho).
+2. Deixe o usuário do servidor web escrever em `storage/` e `bootstrap/cache/`, ex.: `sudo chown -R www-data: storage bootstrap/cache`.
+3. Imagens de até 5 MB: o `public/.user.ini` ajusta os limites do PHP-FPM (o mod_php lê o `.htaccess`); no nginx, `client_max_body_size 8M`.
+
+### Atualizar
+
+```bash
+cd /var/www/list-my-series
+git pull && ./deploy.sh
+```
+
+Enquanto atualiza, o app mostra uma página de manutenção. Não precisa de fila nem de cron.
+
 ## 🛠️ Comandos úteis
 
 ```bash

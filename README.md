@@ -101,6 +101,61 @@ Open that URL on your phone, then:
 - **Android (Chrome):** tap _Install_ on the banner above the tab bar (or menu → _Install app_)
 - **iPhone (Safari):** Share → _Add to Home Screen_
 
+## 🌐 Deploy on a server (without Docker)
+
+`deploy.sh` installs and updates the app on a Linux server that has PHP and PostgreSQL.
+
+### What the server needs
+
+| What                 | Version / detail                                                                                                        |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| PHP                  | 8.3+ with `pdo_pgsql gd exif intl mbstring bcmath zip fileinfo curl openssl xml dom tokenizer ctype` (gd **with WebP**) |
+| Composer             | 2.x                                                                                                                     |
+| Node.js              | 22.18+ or 24.11+ (only to build the frontend)                                                                           |
+| PostgreSQL           | an empty database and a user that owns it                                                                               |
+| Web server           | nginx + PHP-FPM (example in [`docs/deploy/nginx.conf`](docs/deploy/nginx.conf)) or Apache (`public/.htaccess` is ready) |
+| HTTPS                | required to install the app on phones (e.g. Let's Encrypt / certbot)                                                    |
+| SMTP _(recommended)_ | new accounts must confirm their email                                                                                   |
+
+Debian / Ubuntu example (PHP 8.4 may need the `ppa:ondrej/php` / `packages.sury.org` repository):
+
+```bash
+sudo apt install php8.4-fpm php8.4-pgsql php8.4-gd php8.4-intl php8.4-mbstring php8.4-bcmath \
+  php8.4-zip php8.4-curl php8.4-xml composer nodejs npm git
+```
+
+Create the database:
+
+```bash
+sudo -u postgres createuser --pwprompt listmyseries
+sudo -u postgres createdb --owner=listmyseries listmyseries
+```
+
+### First deploy
+
+```bash
+git clone https://github.com/<your-user>/list-my-series.git /var/www/list-my-series
+cd /var/www/list-my-series
+./deploy.sh
+```
+
+The first run asks for the public URL, database and SMTP settings and writes `.env` (production mode, debug off). Every answer can also come from an environment variable, e.g. `APP_URL=https://series.example.com DB_PASSWORD=... ./deploy.sh`. Then it installs dependencies, builds the frontend, runs the migrations and warms the caches.
+
+Then:
+
+1. Point the web server at the `public/` folder ([nginx example](docs/deploy/nginx.conf); the `/build/sw.js` headers in it are what make the app update itself).
+2. Let the web server user write to `storage/` and `bootstrap/cache/`, e.g. `sudo chown -R www-data: storage bootstrap/cache`.
+3. Images up to 5 MB: `public/.user.ini` sets the PHP limits for PHP-FPM (mod_php reads `.htaccess`); nginx needs `client_max_body_size 8M`.
+
+### Updates
+
+```bash
+cd /var/www/list-my-series
+git pull && ./deploy.sh
+```
+
+The app shows a maintenance page while it updates. No queue worker or cron job is needed.
+
 ## 🛠️ Useful commands
 
 ```bash

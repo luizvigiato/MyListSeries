@@ -23,3 +23,23 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# PWA (PLANEJAMENTO §14.3): the service worker lives in /build but controls the whole
+# site and must never be cached, or updates would not arrive. Same rules as docker/Caddyfile.
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} == '/build/sw.js'">
+        Header set Service-Worker-Allowed "/"
+    </If>
+    <If "%{REQUEST_URI} =~ m#^/build/(sw\.js|workbox-[^/]*\.js|manifest\.webmanifest)$#">
+        Header set Cache-Control "no-cache"
+    </If>
+    <If "%{REQUEST_URI} =~ m#^/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+
+# Images up to 5 MB (mod_php; PHP-FPM reads public/.user.ini instead).
+<IfModule mod_php.c>
+    php_value upload_max_filesize 6M
+    php_value post_max_size 8M
+</IfModule>
