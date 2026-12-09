@@ -184,6 +184,12 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'cover' => [
+            'dimensions' => 'The cover must be between :min_width×:min_height and :max_width×:max_height pixels.',
+        ],
+        'photo' => [
+            'dimensions' => 'The photo must be between :min_width×:min_height and :max_width×:max_height pixels.',
+        ],
     ],
 
     /*

@@ -171,6 +171,12 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'cover' => [
+            'dimensions' => 'A capa precisa ter entre :min_width×:min_height e :max_width×:max_height pixels.',
+        ],
+        'photo' => [
+            'dimensions' => 'A foto precisa ter entre :min_width×:min_height e :max_width×:max_height pixels.',
+        ],
     ],
 
     'attributes' => [
@@ -181,6 +187,7 @@ return [
         'current_password' => 'senha atual',
         'phone' => 'telefone',
         'photo' => 'foto',
+        'cover' => 'capa',
         'locale' => 'idioma',
     ],
 

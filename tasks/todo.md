@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** tarefas 5 a 9 feitas. Próximo: Checkpoint B (revisão humana no desktop e no celular).
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefa 10 feita.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -143,9 +143,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 1](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint B — Base visual
 
-- [ ] `$T`, `$V`, `$B` e `$S` verdes; roteiro M1 executado
-- [ ] App inteiro navegável em en e pt-BR, tema escuro, desktop e celular
-- [ ] Revisão humana do visual antes de construir as telas
+- [x] `$T`, `$V`, `$B` e `$S` verdes; roteiro M1 executado
+- [x] App inteiro navegável em en e pt-BR, tema escuro, desktop e celular
+- [x] Revisão humana do visual antes de construir as telas
 
 ---
 
@@ -156,8 +156,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 1](../docs/TESTES.md) · roteiro manual 
 **Descrição:** `composer require intervention/image`; classe que recebe o upload, corrige a rotação, corta no centro, converte para WebP q80 no tamanho alvo, salva `pasta/{uuid}.webp` no disco `public` e devolve o caminho; método para apagar. Regra de validação reutilizável com os limites do §11.2.
 **Critérios de aceite:**
 
-- [ ] JPG 3000×4000 → WebP 600×900 salvo; retorno é só o caminho
-- [ ] Arquivo > 5 MB, SVG, GIF, < 300×450 (capa) ou > 6000 px → rejeitados com mensagem traduzida
+- [x] JPG 3000×4000 → WebP 600×900 salvo; retorno é só o caminho
+- [x] Arquivo > 5 MB, SVG, GIF, < 300×450 (capa) ou > 6000 px → rejeitados com mensagem traduzida
       **Verificação:** `$T --filter="ImageStore|ImageValidation"` (com `Storage::fake` e `UploadedFile::fake()->image()`).
       **Dependências:** 5 · **Arquivos:** `app/Support/ImageStore.php`, `app/Rules/` (ou array de regras), testes · **Tamanho:** S
 
