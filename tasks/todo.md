@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 a 20 feitas. Checkpoint E aprovado. Fase 6: 21 conferida; 22 pronta, falta testar no celular (túnel). Fase 7: tarefa 23 em andamento (falta clone limpo); tarefa 24 feita.
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Fase 5: tarefas 18 a 20 feitas. Checkpoint E aprovado. Fase 6: 21 conferida; 22 pronta, falta testar no celular (túnel). Fase 7: tarefas 23 e 24 feitas (clone limpo conferido em outro PC). Falta: celular pelo túnel (22) e checkpoint final.
 
 ### Tarefa 5: Idiomas no backend
 
@@ -402,7 +402,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 6](../docs/TESTES.md) · roteiro manual 
 **Descrição:** passar todas as telas nas duas línguas e no celular; atualizar os READMEs (tirar o aviso "em desenvolvimento", adicionar screenshots); remover páginas "em breve" que sobraram.
 **Critérios de aceite:**
 
-- [ ] Clone limpo → `docker compose up -d` → tudo funciona seguindo só o README
+- [x] Clone limpo → `docker compose up -d` → tudo funciona seguindo só o README
 - [x] README com pelo menos 2 screenshots (desktop e celular)
       **Verificação:** `$T`; `$V`; `$B`; `$S`; roteiro **M7**.
       **Dependências:** todas acima · **Arquivos:** `README.md`, `README.pt-BR.md`, `docs/screenshots/*` · **Tamanho:** S
