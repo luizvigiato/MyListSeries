@@ -152,5 +152,13 @@
     "dashboard.see_all": "Ver tudo",
     "series.edit": "Editar",
     "series.my_review": "Minha avaliação",
-    "series.no_friend_ratings": "Nenhum amigo avaliou ainda."
+    "series.no_friend_ratings": "Nenhum amigo avaliou ainda.",
+    "series.added_notes_removed": "Série adicionada · :count anotação removida|Série adicionada · :count anotações removidas",
+    "notes.placeholder": "O que você quer assistir?",
+    "notes.add": "Anotar",
+    "notes.empty": "Anote séries que você quer assistir. Quando adicionar uma à sua lista, a anotação some sozinha.",
+    "notes.found_it": "Já achei → adicionar",
+    "notes.edit": "Editar anotação",
+    "notes.delete": "Apagar anotação",
+    "notes.delete_confirm": "Apagar esta anotação?"
 }

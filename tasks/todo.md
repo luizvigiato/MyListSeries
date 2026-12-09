@@ -83,7 +83,7 @@ Casos em [`docs/TESTES.md` §3 → Fase 0](../docs/TESTES.md) · roteiro manual 
 
 ## Fase 1 — Base visual
 
-> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Próximo: Checkpoint D (revisão humana).
+> **Status (09/12/2026):** fase 1 concluída (Checkpoint B aprovado). Fase 2: tarefas 10, 11 e 12 feitas. Checkpoint C aprovado. Fase 3: tarefas 13 a 15b feitas. Checkpoint D aprovado. Fase 4: tarefas 16 e 17 feitas. Próximo: Checkpoint D2 (roteiro M4).
 
 ### Tarefa 5: Idiomas no backend
 
@@ -260,10 +260,10 @@ Casos em [`docs/TESTES.md` §3 → Fase 3](../docs/TESTES.md) · roteiro manual 
 
 ### ✅ Checkpoint D — Séries
 
-- [ ] `$T`, `$V`, `$B` e `$S` verdes; roteiro M3 executado
-- [ ] Fluxo: adicionar série sem capa (capa padrão) → +1 pelo hover várias vezes → nova temporada (volta para E1) → comentar na página da série → aparece no Início
-- [ ] Funciona bem no celular (DevTools)
-- [ ] Revisão humana
+- [x] `$T`, `$V`, `$B` e `$S` verdes; roteiro M3 executado
+- [x] Fluxo: adicionar série sem capa (capa padrão) → +1 pelo hover várias vezes → nova temporada (volta para E1) → comentar na página da série → aparece no Início
+- [x] Funciona bem no celular (DevTools)
+- [x] Revisão humana
 
 ---
 
@@ -274,8 +274,8 @@ Casos em [`docs/TESTES.md` §3 → Fase 3](../docs/TESTES.md) · roteiro manual 
 **Descrição:** migration `notes`, model, `NotePolicy`, CRUD numa tela só (campo no topo + lista, editar inline, apagar).
 **Critérios de aceite:**
 
-- [ ] Criar, editar e apagar sem sair da tela
-- [ ] Usuário não vê nem altera anotações de outro
+- [x] Criar, editar e apagar sem sair da tela
+- [x] Usuário não vê nem altera anotações de outro
       **Verificação:** `$T --filter=Note`; `$B`.
       **Dependências:** 9 · **Arquivos:** migration, `Note.php`, `NotePolicy.php`, `NoteController.php`, `pages/notes/index.tsx` · **Tamanho:** M
 
@@ -284,9 +284,9 @@ Casos em [`docs/TESTES.md` §3 → Fase 3](../docs/TESTES.md) · roteiro manual 
 **Descrição:** botão "Já achei → adicionar" (`/series/create?from_note=ID`, nome pré-preenchido); ao salvar a série, apaga a anotação de origem e as de texto normalizado igual (§13); toast com quantidade removida.
 **Critérios de aceite:**
 
-- [ ] Salvar via `from_note` apaga aquela anotação
-- [ ] "Attack on Titan " na anotação some ao adicionar "attack on titan"
-- [ ] "algo tipo Naruto" **não** some ao adicionar "Naruto"; `from_note` de outro usuário é ignorado
+- [x] Salvar via `from_note` apaga aquela anotação
+- [x] "Attack on Titan " na anotação some ao adicionar "attack on titan"
+- [x] "algo tipo Naruto" **não** some ao adicionar "Naruto"; `from_note` de outro usuário é ignorado
       **Verificação:** `$T --filter=NoteAutoRemoval`; `$B`.
       **Dependências:** 13, 16 · **Arquivos:** `SeriesController.php` (store), `pages/notes/index.tsx`, `pages/series/form.tsx`, testes · **Tamanho:** S
 

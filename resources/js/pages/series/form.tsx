@@ -28,8 +28,11 @@ const STREAMS = [
 export default function SeriesForm({
     series,
     myTitles,
+    fromNote = null,
 }: {
     series: SeriesFormData | null;
+    /** Note the user is turning into a series; deleted when saved. */
+    fromNote?: { id: number; content: string } | null;
     /** title_id => series_id already in the user's list. */
     myTitles: Record<number, number>;
 }) {
@@ -62,6 +65,13 @@ export default function SeriesForm({
                 >
                     {({ processing, errors }) => (
                         <>
+                            {fromNote && (
+                                <input
+                                    type="hidden"
+                                    name="from_note"
+                                    value={fromNote.id}
+                                />
+                            )}
                             <div className="grid gap-2">
                                 <Label htmlFor="name">
                                     {t('series.field.name')}
@@ -71,7 +81,9 @@ export default function SeriesForm({
                                     name="name"
                                     required
                                     autoFocus={!series}
-                                    defaultValue={series?.name}
+                                    defaultValue={
+                                        series?.name ?? fromNote?.content
+                                    }
                                     placeholder={t(
                                         'series.field.name_placeholder',
                                     )}

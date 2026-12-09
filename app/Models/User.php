@@ -53,6 +53,12 @@ class User extends Authenticatable implements HasLocalePreference
         ];
     }
 
+    /** @return HasMany<Note, $this> */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class);
+    }
+
     /** @return HasMany<Series, $this> */
     public function series(): HasMany
     {

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SeriesRequest;
+use App\Models\Note;
 use App\Models\Series;
+use App\Models\Title;
 use App\Support\ImageStore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -84,9 +86,13 @@ class SeriesController extends Controller
 
     public function create(Request $request): Response
     {
+        // "Found it → add" from a note: prefill the name (only the user's own notes).
+        $note = $request->user()->notes()->find($request->integer('from_note'));
+
         return Inertia::render('series/form', [
             'series' => null,
             'myTitles' => $this->myTitles($request),
+            'fromNote' => $note?->only(['id', 'content']),
         ]);
     }
 
@@ -98,9 +104,30 @@ class SeriesController extends Controller
             : null;
         $series->save();
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('series.saved')]);
+        $removed = $this->removeNotesFor($request, $series);
+        $message = $removed > 0
+            ? trans_choice('series.added_notes_removed', $removed, ['count' => $removed])
+            : __('series.saved');
+        Inertia::flash('toast', ['type' => 'success', 'message' => $message]);
 
         return to_route('series.index');
+    }
+
+    /**
+     * Notes that disappear when the series is added (§13): the note the form
+     * came from, plus the user's notes whose normalized text equals the title.
+     * No "contains" matching: "something like Naruto" is not "Naruto".
+     */
+    private function removeNotesFor(SeriesRequest $request, Series $series): int
+    {
+        $normalized = $series->title->normalized_name;
+
+        $ids = $request->user()->notes()->get(['id', 'content'])
+            ->filter(fn (Note $note) => $note->id === $request->integer('from_note')
+                || Title::normalize($note->content) === $normalized)
+            ->modelKeys();
+
+        return $ids ? $request->user()->notes()->whereKey($ids)->delete() : 0;
     }
 
     public function edit(Request $request, Series $series): Response
