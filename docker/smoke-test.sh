@@ -43,4 +43,18 @@ for path in vendor node_modules storage; do
 done
 ok "S7 vendor, node_modules and storage owned by $(id -un)"
 
+# S8–S10 — PWA (PLANEJAMENTO §14.3)
+headers=$(curl -sI http://localhost:8000/build/sw.js)
+echo "$headers" | grep -q '^HTTP/[0-9.]* 200' || fail "S8 /build/sw.js not found (run npm run build)"
+echo "$headers" | grep -qi '^service-worker-allowed: /' || fail "S8 /build/sw.js without Service-Worker-Allowed: /"
+echo "$headers" | grep -qi '^cache-control: no-cache' || fail "S8 /build/sw.js must be Cache-Control: no-cache"
+ok "S8 service worker served with scope / and no-cache"
+
+curl -s http://localhost:8000/build/manifest.webmanifest | grep -q '"start_url":"/dashboard"' || fail "S9 manifest missing or without start_url"
+ok "S9 manifest.webmanifest served"
+
+asset=$(grep -o '"file": *"assets/[^"]*\.js"' public/build/manifest.json | head -1 | sed 's/.*"assets/assets/; s/"$//')
+curl -sI "http://localhost:8000/build/$asset" | grep -qi 'cache-control: public, max-age=31536000, immutable' || fail "S10 build assets without long immutable cache"
+ok "S10 hashed assets cached as immutable"
+
 echo "🎉 Smoke test passed"

@@ -89,4 +89,20 @@ class SeriesVisibilityTest extends TestCase
             );
         $this->patch(route('series.next-episode', $series))->assertForbidden();
     }
+
+    public function test_friendship_works_both_ways_whoever_asked()
+    {
+        [$requester, $addressee] = User::factory(2)->create();
+        Friendship::create(['requester_id' => $requester->id, 'addressee_id' => $addressee->id, 'accepted_at' => now()]);
+
+        foreach ([[$requester, $addressee], [$addressee, $requester]] as [$viewer, $owner]) {
+            $public = Series::factory()->for($owner)->create(['is_public' => true]);
+            $private = Series::factory()->for($owner)->create(['is_public' => false]);
+
+            $this->actingAs($viewer)->get(route('series.show', $public))->assertOk();
+            $this->get(route('series.show', $private))->assertNotFound();
+            $this->get(route('friends.show', $owner))->assertInertia(fn ($page) => $page
+                ->has('series', 1)->where('series.0.id', $public->id));
+        }
+    }
 }

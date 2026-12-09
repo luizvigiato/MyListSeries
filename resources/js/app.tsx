@@ -1,4 +1,5 @@
 import { createInertiaApp, router } from '@inertiajs/react';
+import { registerSW } from 'virtual:pwa-register';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -30,7 +31,7 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#4B5563',
+        color: '#e0874f',
     },
 });
 
@@ -44,3 +45,22 @@ router.on('navigate', (event) => {
 
 // This will set light / dark mode on load...
 initializeTheme();
+
+// PWA: the new service worker takes over by itself (autoUpdate). Look for a new
+// version every hour and whenever the app comes back to the foreground.
+registerSW({
+    immediate: true,
+    onRegisteredSW(_url, registration) {
+        if (!registration) {
+            return;
+        }
+
+        const check = () => void registration.update();
+        setInterval(check, 60 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                check();
+            }
+        });
+    },
+});
