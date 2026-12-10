@@ -182,6 +182,10 @@ docker compose down -v                   # stop and ERASE the database
 | PWA       | vite-plugin-pwa                                            |
 | Dev email | Mailpit                                                    |
 
+## 🙏 Credits
+
+Synopses come from [TMDB](https://www.themoviedb.org) and [AniList](https://anilist.co). This product uses the TMDB API but is not endorsed or certified by TMDB.
+
 ## 📄 License
 
 [MIT](LICENSE)

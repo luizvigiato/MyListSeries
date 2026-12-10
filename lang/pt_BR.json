@@ -213,5 +213,10 @@
     "error.500.text": "Não foi culpa sua. Tente de novo daqui a pouco.",
     "error.503.title": "Já voltamos",
     "error.503.text": "Estamos atualizando o app. Tente de novo em um minuto.",
-    "series.synopsis": "Sinopse"
+    "series.synopsis": "Sinopse",
+    "series.finish": "Assisti tudo",
+    "series.unfinish": "Ainda estou assistindo",
+    "series.finished": "Finalizada",
+    "series.synopsis_tmdb": "Sinopse do TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.",
+    "series.synopsis_anilist": "Sinopse da AniList."
 }

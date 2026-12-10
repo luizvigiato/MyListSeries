@@ -184,6 +184,10 @@ docker compose down -v                   # parar e APAGAR o banco
 | PWA          | vite-plugin-pwa                                            |
 | E-mail (dev) | Mailpit                                                    |
 
+## 🙏 Créditos
+
+As sinopses vêm do [TMDB](https://www.themoviedb.org) e da [AniList](https://anilist.co). Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+
 ## 📄 Licença
 
 [MIT](LICENSE)

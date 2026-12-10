@@ -13,8 +13,9 @@ class DashboardController extends Controller
     public function __invoke(Request $request): Response
     {
         return Inertia::render('dashboard', [
-            // "Continue watching": the latest touched series first (§10.2).
+            // "Continue watching": the latest touched series first (§10.2), finished ones left out.
             'continueWatching' => Series::cardsFor($request->user(), $request->user()->series()
+                ->whereNull('finished_at')
                 ->with('title')
                 ->latest('updated_at')
                 ->limit(20)
@@ -29,6 +30,7 @@ class DashboardController extends Controller
     {
         $series = Series::query()
             ->where('is_public', true)
+            ->whereNull('finished_at')
             ->whereIn('user_id', $request->user()->friendIds())
             ->with(['title', 'user'])
             ->latest('updated_at')

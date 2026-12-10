@@ -51,7 +51,7 @@ class SeriesController extends Controller
         $series->title->describeLater();
 
         return Inertia::render('series/show', [
-            'series' => [...$series->toCard(), 'comment' => $series->comment, 'description' => $series->title->description],
+            'series' => [...$series->toCard(), 'comment' => $series->comment, 'description' => $series->title->description, 'description_source' => $series->title->description_source],
             'canEdit' => $request->user()->can('update', $series),
             'owner' => $series->user->only(['id', 'name', 'avatar']),
             // Someone else's series: my own series of the same title, if I have it.
@@ -95,7 +95,8 @@ class SeriesController extends Controller
     {
         Gate::authorize('update', $series);
 
-        $series->increment('episode');
+        // Watching more means it isn't finished (a new episode came out).
+        $series->update(['episode' => $series->episode + 1, 'finished_at' => null]);
 
         return back();
     }
@@ -104,7 +105,18 @@ class SeriesController extends Controller
     {
         Gate::authorize('update', $series);
 
-        $series->update(['season' => $series->season + 1, 'episode' => 1]);
+        $series->update(['season' => $series->season + 1, 'episode' => 1, 'finished_at' => null]);
+
+        return back();
+    }
+
+    /** "Watched it all" (or undo): finished series leave "Continue watching". */
+    public function finished(Request $request, Series $series): RedirectResponse
+    {
+        Gate::authorize('update', $series);
+
+        $request->validate(['finished' => ['required', 'boolean']]);
+        $series->update(['finished_at' => $request->boolean('finished') ? now() : null]);
 
         return back();
     }

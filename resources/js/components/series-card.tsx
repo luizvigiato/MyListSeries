@@ -1,5 +1,12 @@
 import { Link, router } from '@inertiajs/react';
-import { Lock, MoreHorizontal, Play, SkipForward, Star } from 'lucide-react';
+import {
+    CheckCheck,
+    Lock,
+    MoreHorizontal,
+    Play,
+    SkipForward,
+    Star,
+} from 'lucide-react';
 import SeriesController from '@/actions/App/Http/Controllers/SeriesController';
 import { DEFAULT_COVER } from '@/components/image-input';
 import {
@@ -50,6 +57,14 @@ export default function SeriesCard({
                     ),
                 }),
             },
+        );
+    }
+
+    function finish() {
+        router.patch(
+            SeriesController.finished.url(series.id),
+            { finished: true },
+            { preserveScroll: true },
         );
     }
 
@@ -113,6 +128,14 @@ export default function SeriesCard({
                             label={t('series.next_season')}
                             name={series.name}
                         />
+                        {!series.finished && (
+                            <QuickButton
+                                onClick={finish}
+                                icon={<CheckCheck className="size-4" />}
+                                label={t('series.finish')}
+                                name={series.name}
+                            />
+                        )}
                     </div>
                 )}
 
@@ -136,6 +159,12 @@ export default function SeriesCard({
                     </h3>
                     <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <span>{progress}</span>
+                        {series.finished && (
+                            <span className="flex items-center gap-0.5">
+                                <CheckCheck className="size-3" aria-hidden />
+                                {t('series.finished')}
+                            </span>
+                        )}
                         {series.rating !== null && (
                             <span
                                 className="flex items-center gap-0.5"
@@ -183,6 +212,12 @@ export default function SeriesCard({
                                 <SkipForward />
                                 {t('series.next_season')}
                             </DropdownMenuItem>
+                            {!series.finished && (
+                                <DropdownMenuItem onSelect={finish}>
+                                    <CheckCheck />
+                                    {t('series.finish')}
+                                </DropdownMenuItem>
+                            )}
                             <DropdownMenuItem asChild>
                                 <Link
                                     href={SeriesController.edit.url(series.id)}

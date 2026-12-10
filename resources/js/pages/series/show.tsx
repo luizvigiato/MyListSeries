@@ -3,8 +3,10 @@ import {
     ListPlus,
     Lock,
     Pencil,
+    CheckCheck,
     Play,
     SkipForward,
+    Undo2,
     Star,
     Users,
 } from 'lucide-react';
@@ -28,6 +30,8 @@ type SeriesPage = SeriesCardData & {
     comment: string | null;
     /** Title synopsis, fetched in the background (may not exist yet). */
     description: string | null;
+    /** Where the synopsis came from, credited under it. */
+    description_source: 'tmdb' | 'anilist' | null;
 };
 
 type FriendActivity = {
@@ -70,6 +74,19 @@ export default function SeriesShow({
                 preserveScroll: true,
                 optimistic: (props) => ({
                     series: advance(props.series as SeriesPage, kind),
+                }),
+            },
+        );
+    }
+
+    function setFinished(finished: boolean) {
+        router.patch(
+            SeriesController.finished.url(series.id),
+            { finished },
+            {
+                preserveScroll: true,
+                optimistic: (props) => ({
+                    series: { ...(props.series as SeriesPage), finished },
                 }),
             },
         );
@@ -145,6 +162,24 @@ export default function SeriesShow({
                                     <SkipForward />
                                     {t('series.next_season')}
                                 </Button>
+                                <Button
+                                    variant="outline"
+                                    aria-pressed={series.finished}
+                                    onClick={() =>
+                                        setFinished(!series.finished)
+                                    }
+                                >
+                                    {series.finished ? (
+                                        <Undo2 />
+                                    ) : (
+                                        <CheckCheck />
+                                    )}
+                                    {t(
+                                        series.finished
+                                            ? 'series.unfinish'
+                                            : 'series.finish',
+                                    )}
+                                </Button>
                             </div>
                         )}
                         {!canEdit && (
@@ -195,6 +230,13 @@ export default function SeriesShow({
                             <p className="whitespace-pre-line text-muted-foreground">
                                 {series.description}
                             </p>
+                            {series.description_source && (
+                                <p className="text-xs text-muted-foreground">
+                                    {t(
+                                        `series.synopsis_${series.description_source}`,
+                                    )}
+                                </p>
+                            )}
                         </section>
                     )}
 

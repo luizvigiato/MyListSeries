@@ -27,4 +27,6 @@ export type SeriesCardData = {
     rating: number | null;
     is_public: boolean;
     cover_url: string | null;
+    /** "Watched it all": left out of "Continue watching". */
+    finished: boolean;
 };

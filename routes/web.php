@@ -31,6 +31,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('series/{series}/review', [SeriesController::class, 'review'])->name('series.review');
     Route::patch('series/{series}/next-episode', [SeriesController::class, 'nextEpisode'])->name('series.next-episode');
     Route::patch('series/{series}/next-season', [SeriesController::class, 'nextSeason'])->name('series.next-season');
+    Route::patch('series/{series}/finished', [SeriesController::class, 'finished'])->name('series.finished');
 
     Route::get('friends', [FriendController::class, 'index'])->name('friends.index');
     Route::get('friends/{user}', [FriendController::class, 'show'])->name('friends.show');

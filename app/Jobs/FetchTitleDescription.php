@@ -38,10 +38,16 @@ class FetchTitleDescription implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        $description = $this->fromTmdb() ?? $this->fromAniList();
+        $source = 'tmdb';
+        $description = $this->fromTmdb();
+        if ($description === null) {
+            $source = 'anilist';
+            $description = $this->fromAniList();
+        }
 
         $this->title->forceFill([
             'description' => $description,
+            'description_source' => $description === null ? null : $source,
             'description_checked_at' => now(),
         ])->save();
     }

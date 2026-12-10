@@ -213,5 +213,10 @@
     "error.500.text": "It's not you, it's us. Try again in a moment.",
     "error.503.title": "Back in a moment",
     "error.503.text": "We're updating the app. Try again in a minute.",
-    "series.synopsis": "Synopsis"
+    "series.synopsis": "Synopsis",
+    "series.finish": "Watched it all",
+    "series.unfinish": "Still watching",
+    "series.finished": "Finished",
+    "series.synopsis_tmdb": "Synopsis from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.",
+    "series.synopsis_anilist": "Synopsis from AniList."
 }

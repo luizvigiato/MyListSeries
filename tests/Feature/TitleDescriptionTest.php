@@ -54,6 +54,7 @@ class TitleDescriptionTest extends TestCase
         $title = $this->lookUp(Title::findOrCreateByName('Frieren'));
 
         $this->assertSame("An elf mage\n\noutlives her party. (Source: Crunchyroll) & more", $title->description);
+        $this->assertSame('anilist', $title->description_source);
         $this->assertNotNull($title->description_checked_at);
         Http::assertNotSent(fn ($request) => str_contains($request->url(), 'themoviedb'));
     }
@@ -63,7 +64,9 @@ class TitleDescriptionTest extends TestCase
         config(['services.tmdb.key' => 'key']);
         Http::fake(['api.themoviedb.org/3/search/tv*' => Http::response($this->tmdbSearch('Uma maga elfa.'))]);
 
-        $this->assertSame('Uma maga elfa.', $this->lookUp(Title::findOrCreateByName('Frieren'))->description);
+        $title = $this->lookUp(Title::findOrCreateByName('Frieren'));
+        $this->assertSame('Uma maga elfa.', $title->description);
+        $this->assertSame('tmdb', $title->description_source);
         Http::assertSent(fn ($request) => $request['language'] === 'pt-BR' && $request['api_key'] === 'key');
         Http::assertNotSent(fn ($request) => str_contains($request->url(), 'anilist'));
     }
@@ -106,6 +109,7 @@ class TitleDescriptionTest extends TestCase
         $title = $this->lookUp(Title::findOrCreateByName('My homemade show'));
 
         $this->assertNull($title->description);
+        $this->assertNull($title->description_source);
         $this->assertNotNull($title->description_checked_at);
 
         $me = User::factory()->create();
@@ -147,10 +151,10 @@ class TitleDescriptionTest extends TestCase
     {
         $me = User::factory()->create();
         $title = Title::findOrCreateByName('Frieren');
-        $title->forceFill(['description' => 'An elf mage.', 'description_checked_at' => now()])->save();
+        $title->forceFill(['description' => 'An elf mage.', 'description_source' => 'tmdb', 'description_checked_at' => now()])->save();
         $series = Series::factory()->for($me)->create(['title_id' => $title->id]);
 
         $this->actingAs($me)->get(route('series.show', $series))
-            ->assertInertia(fn ($page) => $page->where('series.description', 'An elf mage.'));
+            ->assertInertia(fn ($page) => $page->where('series.description', 'An elf mage.')->where('series.description_source', 'tmdb'));
     }
 }

@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Storage;
  * @property Carbon|null $updated_at
  * @property-read string|null $cover_url
  */
-#[Fillable(['title_id', 'stream', 'season', 'episode', 'cover', 'rating', 'comment', 'is_public'])]
+#[Fillable(['title_id', 'stream', 'season', 'episode', 'cover', 'rating', 'comment', 'is_public', 'finished_at'])]
 class Series extends Model
 {
     /** @use HasFactory<SeriesFactory> */
@@ -50,6 +50,7 @@ class Series extends Model
             'episode' => 'integer',
             'rating' => 'integer',
             'is_public' => 'boolean',
+            'finished_at' => 'datetime',
         ];
     }
 
@@ -135,6 +136,7 @@ class Series extends Model
             'rating' => $this->rating,
             'is_public' => $this->is_public,
             'cover_url' => $this->cover_url,
+            'finished' => $this->finished_at !== null,
         ];
     }
 
