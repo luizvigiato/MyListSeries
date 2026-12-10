@@ -203,5 +203,14 @@
     "covers.none": "Nenhuma capa encontrada para esse nome.",
     "covers.unavailable": "A busca de capas está fora do ar agora. Você ainda pode enviar uma imagem.",
     "covers.hint": "Busca na AniList pelo nome acima (só animes). Se você enviar uma imagem, ela tem prioridade.",
-    "covers.url_label": "Ou cole o link de uma imagem"
+    "covers.url_label": "Ou cole o link de uma imagem",
+    "error.home": "Voltar ao início",
+    "error.403.title": "Você não pode ver isso",
+    "error.403.text": "Essa página é de outra pessoa ou precisa de uma permissão que você não tem.",
+    "error.404.title": "Não tem nada aqui",
+    "error.404.text": "Essa página não existe, foi removida ou é privada. A série de um amigo só aparece quando está pública.",
+    "error.500.title": "Algo deu errado",
+    "error.500.text": "Não foi culpa sua. Tente de novo daqui a pouco.",
+    "error.503.title": "Já voltamos",
+    "error.503.text": "Estamos atualizando o app. Tente de novo em um minuto."
 }

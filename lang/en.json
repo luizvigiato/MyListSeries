@@ -203,5 +203,14 @@
     "covers.none": "No covers found for this name.",
     "covers.unavailable": "Cover search is unavailable right now. You can still upload an image.",
     "covers.hint": "Searches AniList by the name above (anime only). An uploaded image wins.",
-    "covers.url_label": "Or paste an image link"
+    "covers.url_label": "Or paste an image link",
+    "error.home": "Back to home",
+    "error.403.title": "You can't see this",
+    "error.403.text": "This page belongs to someone else or needs permission you don't have.",
+    "error.404.title": "Nothing here",
+    "error.404.text": "This page doesn't exist, was removed, or is private. A friend's series only shows up when it's public.",
+    "error.500.title": "Something went wrong",
+    "error.500.text": "It's not you, it's us. Try again in a moment.",
+    "error.503.title": "Back in a moment",
+    "error.503.text": "We're updating the app. Try again in a minute."
 }

@@ -13,20 +13,24 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $supported = config('app.supported_locales');
-
-        $locale = collect([
-            $request->user()?->locale,
-            $request->session()->get('locale'),
-            $this->browserLocale($request),
-        ])->first(fn (?string $locale) => in_array($locale, $supported, true));
-
-        app()->setLocale($locale ?? config('app.locale'));
+        app()->setLocale(self::resolve($request));
 
         return $next($request);
     }
 
-    private function browserLocale(Request $request): ?string
+    /** Also used by error pages, which may render before this middleware (no session yet). */
+    public static function resolve(Request $request): string
+    {
+        $locale = collect([
+            $request->user()?->locale,
+            $request->hasSession() ? $request->session()->get('locale') : null,
+            self::browserLocale($request),
+        ])->first(fn (?string $locale) => in_array($locale, config('app.supported_locales'), true));
+
+        return $locale ?? config('app.locale');
+    }
+
+    private static function browserLocale(Request $request): ?string
     {
         $language = strtolower((string) $request->getPreferredLanguage());
 
