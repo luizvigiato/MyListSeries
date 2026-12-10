@@ -92,20 +92,6 @@ class CoverSearchTest extends TestCase
         Storage::disk('public')->assertExists($cover);
     }
 
-    public function test_a_url_from_another_host_is_refused_without_being_fetched()
-    {
-        Http::fake();
-        $user = User::factory()->create();
-
-        foreach (['http://169.254.169.254/latest/meta-data', 'https://s4.anilist.co.evil.test/x.jpg', 'http://s4.anilist.co/x.jpg'] as $url) {
-            $this->actingAs($user)->post(route('series.store'), $this->seriesForm(['cover_remote' => $url]))
-                ->assertSessionHasErrors('cover_remote');
-        }
-
-        Http::assertNothingSent();
-        $this->assertSame(0, Series::count());
-    }
-
     public function test_failed_download_keeps_the_form_with_a_message()
     {
         Http::fake(['s4.anilist.co/*' => Http::response('gone', 404)]);

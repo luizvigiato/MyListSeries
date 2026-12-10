@@ -10,7 +10,7 @@ type Cover = { title: string; url: string };
 
 /**
  * Looks up covers on AniList by the name typed in `nameInputId` (§11.5).
- * The chosen URL goes in a hidden `cover_remote` field; the server downloads it.
+ * The chosen URL goes in the `cover_remote` field; the server downloads it.
  */
 export default function CoverSearch({
     nameInputId,

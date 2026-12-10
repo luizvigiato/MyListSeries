@@ -145,7 +145,7 @@ class SeriesController extends Controller
         return to_route('series.index');
     }
 
-    /** Uploaded file first, then a cover picked from AniList; null when neither was sent. */
+    /** Uploaded file first, then an image link (AniList pick or pasted); null when neither was sent. */
     private function newCover(SeriesRequest $request): ?string
     {
         if ($request->hasFile('cover')) {
@@ -156,7 +156,7 @@ class SeriesController extends Controller
             return null;
         }
 
-        return $this->images->storeAniList($request->string('cover_remote'), ImageStore::COVER)
+        return $this->images->storeRemote($request->string('cover_remote'), ImageStore::COVER)
             ?? throw ValidationException::withMessages(['cover_remote' => __('covers.download_failed')]);
     }
 

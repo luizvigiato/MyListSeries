@@ -197,10 +197,11 @@
     "install.share": "Share",
     "install.ios_before": "Tap",
     "install.ios_after": "then “Add to Home Screen”.",
-    "covers.download_failed": "Couldn't download that cover. Try again or upload an image.",
+    "covers.download_failed": "Couldn't get an image from that link. Check that it opens the image itself (JPEG, PNG or WebP, up to 5 MB), or upload the file.",
     "covers.search": "Search cover",
     "covers.results": "Covers found",
     "covers.none": "No covers found for this name.",
     "covers.unavailable": "Cover search is unavailable right now. You can still upload an image.",
-    "covers.hint": "Searches AniList by the name above (anime only). An uploaded image wins."
+    "covers.hint": "Searches AniList by the name above (anime only). An uploaded image wins.",
+    "covers.url_label": "Or paste an image link"
 }

@@ -197,10 +197,11 @@
     "install.share": "Compartilhar",
     "install.ios_before": "Toque em",
     "install.ios_after": "e depois em “Adicionar à Tela de Início”.",
-    "covers.download_failed": "Não foi possível baixar essa capa. Tente de novo ou envie uma imagem.",
+    "covers.download_failed": "Não foi possível pegar a imagem desse link. Confira se ele abre a própria imagem (JPEG, PNG ou WebP, até 5 MB), ou envie o arquivo.",
     "covers.search": "Buscar capa",
     "covers.results": "Capas encontradas",
     "covers.none": "Nenhuma capa encontrada para esse nome.",
     "covers.unavailable": "A busca de capas está fora do ar agora. Você ainda pode enviar uma imagem.",
-    "covers.hint": "Busca na AniList pelo nome acima (só animes). Se você enviar uma imagem, ela tem prioridade."
+    "covers.hint": "Busca na AniList pelo nome acima (só animes). Se você enviar uma imagem, ela tem prioridade.",
+    "covers.url_label": "Ou cole o link de uma imagem"
 }

@@ -216,13 +216,26 @@ export default function SeriesForm({
                                     selected={remoteCover}
                                     onSelect={setRemoteCover}
                                 />
-                                {remoteCover && (
-                                    <input
-                                        type="hidden"
-                                        name="cover_remote"
-                                        value={remoteCover}
-                                    />
-                                )}
+                                <Label
+                                    htmlFor="cover_remote"
+                                    className="font-normal text-muted-foreground"
+                                >
+                                    {t('covers.url_label')}
+                                </Label>
+                                <Input
+                                    id="cover_remote"
+                                    name="cover_remote"
+                                    type="url"
+                                    inputMode="url"
+                                    placeholder="https://…"
+                                    value={remoteCover ?? ''}
+                                    onChange={(event) =>
+                                        setRemoteCover(
+                                            event.target.value.trim() || null,
+                                        )
+                                    }
+                                    aria-invalid={!!errors.cover_remote}
+                                />
                                 <InputError message={errors.cover_remote} />
                                 {series?.cover_url && (
                                     <div className="flex items-center gap-2">

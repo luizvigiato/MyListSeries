@@ -24,7 +24,8 @@ class SeriesRequest extends FormRequest
             'comment' => ['nullable', 'string', 'max:2000'],
             'cover' => ['nullable', ...ImageStore::rules(ImageStore::COVER)],
             'remove_cover' => ['boolean'],
-            'cover_remote' => ['nullable', 'string', 'max:500', 'starts_with:'.ImageStore::ANILIST_PREFIX],
+            // Any image link; ImageStore::storeRemote refuses internal addresses (SSRF).
+            'cover_remote' => ['nullable', 'string', 'max:2000', 'url:http,https'],
         ];
     }
 
