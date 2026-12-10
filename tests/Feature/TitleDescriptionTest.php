@@ -68,6 +68,16 @@ class TitleDescriptionTest extends TestCase
         Http::assertNotSent(fn ($request) => str_contains($request->url(), 'anilist'));
     }
 
+    public function test_the_tmdb_read_access_token_goes_in_a_bearer_header()
+    {
+        config(['services.tmdb.key' => 'eyJhbGciOiJIUzI1NiJ9.token']);
+        Http::fake(['api.themoviedb.org/3/search/tv*' => Http::response($this->tmdbSearch('Uma maga elfa.'))]);
+
+        $this->assertSame('Uma maga elfa.', $this->lookUp(Title::findOrCreateByName('Frieren'))->description);
+        Http::assertSent(fn ($request) => $request->hasHeader('Authorization', 'Bearer eyJhbGciOiJIUzI1NiJ9.token')
+            && ! isset($request['api_key']));
+    }
+
     public function test_without_portuguese_text_tmdb_english_is_used()
     {
         config(['services.tmdb.key' => 'key']);

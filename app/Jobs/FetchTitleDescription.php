@@ -55,7 +55,16 @@ class FetchTitleDescription implements ShouldBeUnique, ShouldQueue
         }
 
         $tmdb = Http::baseUrl('https://api.themoviedb.org/3')->timeout(10)->acceptJson();
-        $show = $tmdb->get('search/tv', ['api_key' => $key, 'query' => $this->title->name, 'language' => 'pt-BR'])
+        // TMDB offers two credentials: the "API Read Access Token" (a JWT, "eyJ…") goes in a
+        // Bearer header; the short "API Key" goes in the query string.
+        $auth = [];
+        if (str_starts_with($key, 'eyJ')) {
+            $tmdb->withToken($key);
+        } else {
+            $auth = ['api_key' => $key];
+        }
+
+        $show = $tmdb->get('search/tv', [...$auth, 'query' => $this->title->name, 'language' => 'pt-BR'])
             ->throw()->json('results.0');
 
         if (! $show) {
@@ -64,7 +73,7 @@ class FetchTitleDescription implements ShouldBeUnique, ShouldQueue
 
         // TMDB returns an empty overview when there's no Portuguese text.
         return self::clean($show['overview'] ?? '')
-            ?? self::clean($tmdb->get("tv/{$show['id']}", ['api_key' => $key, 'language' => 'en-US'])->throw()->json('overview') ?? '');
+            ?? self::clean($tmdb->get("tv/{$show['id']}", [...$auth, 'language' => 'en-US'])->throw()->json('overview') ?? '');
     }
 
     private function fromAniList(): ?string
