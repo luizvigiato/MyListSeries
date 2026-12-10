@@ -8,7 +8,8 @@ services:
         # Same user as the host, so files created in the project folder are not owned by root.
         user: '${UID:-1000}:${GID:-1000}'
         ports:
-            - '8000:8000'
+            # Host port from APP_PORT in .env (e.g. 80 on a home server); the app listens on 8000 inside.
+            - '${APP_PORT:-8000}:8000'
         volumes:
             - .:/app
         depends_on:
