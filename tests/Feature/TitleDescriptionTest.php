@@ -120,6 +120,19 @@ class TitleDescriptionTest extends TestCase
         $this->assertSame(3, $job->tries);
     }
 
+    public function test_opening_a_series_whose_title_was_never_looked_up_queues_it()
+    {
+        $me = User::factory()->create();
+        $old = Series::factory()->for($me)->create(); // e.g. added before synopses existed
+
+        $this->actingAs($me)->get(route('series.show', $old))->assertOk();
+        Queue::assertPushed(FetchTitleDescription::class, fn ($job) => $job->title->is($old->title));
+
+        $old->title->forceFill(['description_checked_at' => now()])->save();
+        $this->get(route('series.show', $old))->assertOk();
+        Queue::assertPushed(FetchTitleDescription::class, 1);
+    }
+
     public function test_series_page_shows_the_title_description()
     {
         $me = User::factory()->create();

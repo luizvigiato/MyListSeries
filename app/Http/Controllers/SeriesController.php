@@ -47,6 +47,8 @@ class SeriesController extends Controller
         abort_unless($request->user()->can('view', $series), 404);
 
         $mine = $series->user_id === $request->user()->id;
+        // Titles from before synopses existed, or whose lookup failed, are looked up on first view.
+        $series->title->describeLater();
 
         return Inertia::render('series/show', [
             'series' => [...$series->toCard(), 'comment' => $series->comment, 'description' => $series->title->description],
