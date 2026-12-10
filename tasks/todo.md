@@ -426,3 +426,40 @@ Casos em [`docs/TESTES.md` §3 → Fase 7](../docs/TESTES.md) · roteiro manual 
 
 - [x] `$T`, `$V`, `$B` e `$S` verdes; roteiro M7 executado _(CI do GitHub verde; clone limpo e deploy sem Docker testados)_
 - [x] Revisão humana; projeto pronto para publicar _(publicado em github.com/luizvigiato/MyListSeries)_
+
+---
+
+## Fase 8 — Próximos passos
+
+### Tarefa 25: Sinopse automática do título (em segundo plano)
+
+**Decidido (10/12/2026):** a sinopse é **do título** (coluna `titles.description`, uma para todo mundo), não de cada pessoa. Quem adicionar um título que já tem sinopse vê na hora, sem buscar de novo.
+
+**Fontes (implementar as duas, nesta ordem):**
+
+| Fonte       | Cobre                    | Idioma                 | Chave                            |
+| ----------- | ------------------------ | ---------------------- | -------------------------------- |
+| **AniList** | só animes                | inglês                 | não precisa (já usada nas capas) |
+| **TMDB**    | séries em geral e animes | **português** e outros | grátis, `TMDB_API_KEY` no `.env` |
+
+Ordem de busca: TMDB em `pt-BR` (se houver chave) → TMDB em `en` → AniList. Sem chave do TMDB, só AniList. A AniList devolve HTML (`<br>`, `<i>`): guardar texto puro.
+
+**Em segundo plano:** salvar a série nunca espera a busca.
+
+- Ao criar um título sem sinopse, disparar o job `FetchTitleDescription` (fila `database`, já configurada em `QUEUE_CONNECTION`).
+- Precisa de um worker rodando `php artisan queue:work`:
+    - Docker: serviço `queue` no `docker-compose.yml` (mesma imagem do `app`).
+    - Servidor (`deploy.sh` / Oracle): serviço `systemd`; o `deploy.sh` roda `php artisan queue:restart` a cada deploy.
+- Job com `tries = 3` e `backoff` crescente; se nenhuma fonte achar, grava "não encontrado" (`description_checked_at`) para não buscar de novo a cada série.
+- A página da série mostra a sinopse quando existir; enquanto não existir, nada (sem "carregando" eterno).
+- _(Opcional)_ botão "buscar de novo" para quando a sinopse veio errada (título com nome ambíguo).
+
+**Critérios de aceite:**
+
+- [ ] Adicionar "Frieren" salva na hora; segundos depois a página da série mostra a sinopse
+- [ ] Segundo usuário adicionando "Frieren" vê a sinopse sem nova busca (nenhum job novo)
+- [ ] Sem `TMDB_API_KEY`: usa só AniList, sem erro
+- [ ] AniList/TMDB fora do ar: job tenta 3 vezes e desiste; o app continua normal
+- [ ] Texto da AniList sem tags HTML
+      **Verificação:** `$T --filter=TitleDescription` (com `Http::fake` e `Queue::fake`); `$B`; worker rodando no Docker.
+      **Dependências:** 24 · **Arquivos:** migration `titles.description`, `app/Jobs/FetchTitleDescription.php`, `Title.php`, `SeriesController.php`, `pages/series/show.tsx`, `docker-compose.yml`, `deploy.sh`, `docs/deploy/oracle.md`, `.env.example` · **Tamanho:** M
