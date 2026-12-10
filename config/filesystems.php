@@ -41,7 +41,9 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Relative: images load from whatever address the app was opened at (LAN IP, tunnel, domain),
+            // not from APP_URL, which a fresh clone leaves as localhost.
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
