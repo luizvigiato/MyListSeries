@@ -75,7 +75,7 @@ export default function SeriesShow({
         <>
             <Head title={series.name} />
             <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-4 md:flex-row md:p-8">
-                <div className="relative mx-auto aspect-2/3 w-48 shrink-0 overflow-hidden rounded-xl bg-poster md:mx-0 md:w-64">
+                <div className="relative mx-auto aspect-2/3 w-48 shrink-0 self-center overflow-hidden rounded-xl bg-poster md:mx-0 md:w-64 md:self-start">
                     <img
                         src={series.cover_url ?? DEFAULT_COVER}
                         alt=""
