@@ -1,0 +1,18 @@
+# systemd service for the queue worker (synopsis lookups) on a server without Docker.
+# Adjust User and WorkingDirectory, then:
+#   sudo cp docs/deploy/mylistseries-queue.service /etc/systemd/system/
+#   sudo systemctl enable --now mylistseries-queue
+# deploy.sh runs "php artisan queue:restart"; systemd starts the worker again with the new code.
+[Unit]
+Description=My List Series queue worker
+After=network.target postgresql.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/MyListSeries
+ExecStart=/usr/bin/php artisan queue:work --sleep=3 --max-time=3600
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

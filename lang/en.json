@@ -212,5 +212,6 @@
     "error.500.title": "Something went wrong",
     "error.500.text": "It's not you, it's us. Try again in a moment.",
     "error.503.title": "Back in a moment",
-    "error.503.text": "We're updating the app. Try again in a minute."
+    "error.503.text": "We're updating the app. Try again in a minute.",
+    "series.synopsis": "Synopsis"
 }

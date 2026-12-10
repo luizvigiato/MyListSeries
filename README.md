@@ -148,6 +148,8 @@ Step-by-step for a free Oracle Cloud VM (in Portuguese): [`docs/deploy/oracle.md
 1. Point the web server at the `public/` folder ([nginx example](docs/deploy/nginx.conf); the `/build/sw.js` headers in it are what make the app update itself).
 2. Let the web server user write to `storage/` and `bootstrap/cache/`, e.g. `sudo chown -R www-data: storage bootstrap/cache`.
 3. Images up to 5 MB: `public/.user.ini` sets the PHP limits for PHP-FPM (mod_php reads `.htaccess`); nginx needs `client_max_body_size 8M`.
+4. Start the queue worker, which fetches series synopses in the background: [`docs/deploy/mylistseries-queue.service`](docs/deploy/mylistseries-queue.service) (adjust `User` and the folder, copy it to `/etc/systemd/system/`, then `sudo systemctl enable --now mylistseries-queue`).
+5. _(Optional)_ synopses in Portuguese: a free [TMDB API key](https://www.themoviedb.org/settings/api) in `TMDB_API_KEY` in `.env` (as the application URL, the repository link works). Without it, synopses come from AniList (anime, English).
 
 ### Updates
 
@@ -156,7 +158,7 @@ cd /var/www/MyListSeries
 git pull && ./deploy.sh
 ```
 
-The app shows a maintenance page while it updates. No queue worker or cron job is needed.
+The app shows a maintenance page while it updates. No cron job is needed.
 
 ## 🛠️ Useful commands
 

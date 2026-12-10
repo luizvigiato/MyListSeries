@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    // Optional: synopses in Portuguese (FetchTitleDescription). Without it, AniList only.
+    'tmdb' => [
+        'key' => env('TMDB_API_KEY'),
+    ],
+
 ];

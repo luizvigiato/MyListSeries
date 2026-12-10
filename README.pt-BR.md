@@ -150,6 +150,8 @@ Passo a passo numa máquina grátis da Oracle Cloud: [`docs/deploy/oracle.md`](d
 1. Aponte o servidor web para a pasta `public/` ([exemplo de nginx](docs/deploy/nginx.conf); os headers do `/build/sw.js` são o que fazem o app se atualizar sozinho).
 2. Deixe o usuário do servidor web escrever em `storage/` e `bootstrap/cache/`, ex.: `sudo chown -R www-data: storage bootstrap/cache`.
 3. Imagens de até 5 MB: o `public/.user.ini` ajusta os limites do PHP-FPM (o mod_php lê o `.htaccess`); no nginx, `client_max_body_size 8M`.
+4. Ligue o worker da fila, que busca as sinopses das séries em segundo plano: [`docs/deploy/mylistseries-queue.service`](docs/deploy/mylistseries-queue.service) (ajuste `User` e a pasta, copie para `/etc/systemd/system/` e rode `sudo systemctl enable --now mylistseries-queue`).
+5. _(Opcional)_ sinopses em português: uma [chave grátis do TMDB](https://www.themoviedb.org/settings/api) em `TMDB_API_KEY` no `.env` (como URL da aplicação, o link do repositório serve). Sem ela, as sinopses vêm da AniList (animes, em inglês).
 
 ### Atualizar
 
@@ -158,7 +160,7 @@ cd /var/www/MyListSeries
 git pull && ./deploy.sh
 ```
 
-Enquanto atualiza, o app mostra uma página de manutenção. Não precisa de fila nem de cron.
+Enquanto atualiza, o app mostra uma página de manutenção. Não precisa de cron.
 
 ## 🛠️ Comandos úteis
 

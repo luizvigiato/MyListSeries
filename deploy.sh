@@ -65,6 +65,7 @@ if [ ! -f .env ]; then
   ask DB_DATABASE "Database name" listmyseries
   ask DB_USERNAME "Database user" listmyseries
   ask DB_PASSWORD "Database password" "" secret
+  ask TMDB_API_KEY "TMDB API key (optional: synopses in Portuguese; empty = AniList only)" "" optional
   ask MAIL_HOST "SMTP host (empty = emails only go to the log)" "" optional
   if [ -n "$MAIL_HOST" ]; then
     ask MAIL_PORT "SMTP port" 587
@@ -82,7 +83,7 @@ if [ ! -f .env ]; then
   export APP_ENV=production APP_DEBUG=false LOG_LEVEL=warning SESSION_SECURE_COOKIE=true
   case "$APP_URL" in https://*) ;; *) SESSION_SECURE_COOKIE=false;; esac
   for key in APP_ENV APP_DEBUG APP_URL LOG_LEVEL SESSION_SECURE_COOKIE \
-             DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD MAIL_MAILER; do
+             DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD TMDB_API_KEY MAIL_MAILER; do
     set_env "$key"
   done
   if [ "$MAIL_MAILER" = smtp ]; then
@@ -112,7 +113,9 @@ ok "frontend built"
 php artisan migrate --force
 [ -L public/storage ] || php artisan storage:link
 php artisan optimize
-ok "database migrated, caches warmed"
+# The worker (docs/deploy/mylistseries-queue.service) exits after its current job; systemd restarts it on the new code.
+php artisan queue:restart >/dev/null
+ok "database migrated, caches warmed, queue worker restarted"
 
 for dir in storage bootstrap/cache; do
   [ -w "$dir" ] || warn "$dir is not writable by $(id -un); the web server user must be able to write to it"

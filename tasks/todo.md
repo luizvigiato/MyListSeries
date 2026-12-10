@@ -456,10 +456,10 @@ Ordem de busca: TMDB em `pt-BR` (se houver chave) → TMDB em `en` → AniList. 
 
 **Critérios de aceite:**
 
-- [ ] Adicionar "Frieren" salva na hora; segundos depois a página da série mostra a sinopse
-- [ ] Segundo usuário adicionando "Frieren" vê a sinopse sem nova busca (nenhum job novo)
-- [ ] Sem `TMDB_API_KEY`: usa só AniList, sem erro
-- [ ] AniList/TMDB fora do ar: job tenta 3 vezes e desiste; o app continua normal
-- [ ] Texto da AniList sem tags HTML
+- [x] Adicionar "Frieren" salva na hora; segundos depois a página da série mostra a sinopse
+- [x] Segundo usuário adicionando "Frieren" vê a sinopse sem nova busca (nenhum job novo)
+- [x] Sem `TMDB_API_KEY`: usa só AniList, sem erro
+- [x] AniList/TMDB fora do ar: job tenta 3 vezes e desiste; o app continua normal
+- [x] Texto da AniList sem tags HTML
       **Verificação:** `$T --filter=TitleDescription` (com `Http::fake` e `Queue::fake`); `$B`; worker rodando no Docker.
       **Dependências:** 24 · **Arquivos:** migration `titles.description`, `app/Jobs/FetchTitleDescription.php`, `Title.php`, `SeriesController.php`, `pages/series/show.tsx`, `docker-compose.yml`, `deploy.sh`, `docs/deploy/oracle.md`, `.env.example` · **Tamanho:** M

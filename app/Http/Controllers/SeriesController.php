@@ -49,7 +49,7 @@ class SeriesController extends Controller
         $mine = $series->user_id === $request->user()->id;
 
         return Inertia::render('series/show', [
-            'series' => [...$series->toCard(), 'comment' => $series->comment],
+            'series' => [...$series->toCard(), 'comment' => $series->comment, 'description' => $series->title->description],
             'canEdit' => $request->user()->can('update', $series),
             'owner' => $series->user->only(['id', 'name', 'avatar']),
             // Someone else's series: my own series of the same title, if I have it.
@@ -135,6 +135,7 @@ class SeriesController extends Controller
         $series = $request->user()->series()->make($request->seriesData());
         $series->cover = $this->newCover($request) ?? $this->copiedCover($request);
         $series->save();
+        $series->title->describeLater();
 
         $removed = $this->removeNotesFor($request, $series);
         $message = $removed > 0
@@ -211,6 +212,7 @@ class SeriesController extends Controller
         }
 
         $series->save();
+        $series->title->describeLater(); // the name may have changed to a new title
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('series.saved')]);
 

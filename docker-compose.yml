@@ -4,6 +4,7 @@ name: list-my-series
 services:
     app:
         build: .
+        image: list-my-series-app
         # Same user as the host, so files created in the project folder are not owned by root.
         user: '${UID:-1000}:${GID:-1000}'
         ports:
@@ -23,6 +24,23 @@ services:
             retries: 3
             # First start installs dependencies and builds the frontend.
             start_period: 10m
+
+    # Background jobs (synopsis lookup). Waits for "app", which installs and migrates.
+    queue:
+        build: .
+        image: list-my-series-app
+        user: '${UID:-1000}:${GID:-1000}'
+        entrypoint:
+            ['php', 'artisan', 'queue:work', '--sleep=3', '--max-time=3600']
+        volumes:
+            - .:/app
+        depends_on:
+            app:
+                condition: service_healthy
+        restart: unless-stopped
+        # The image's healthcheck is for the web server; a worker has none.
+        healthcheck:
+            disable: true
 
     pgsql:
         image: postgres:17-alpine

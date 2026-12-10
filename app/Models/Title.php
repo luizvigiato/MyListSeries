@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Jobs\FetchTitleDescription;
 use Database\Factories\TitleFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -23,6 +24,20 @@ class Title extends Model
 {
     /** @use HasFactory<TitleFactory> */
     use HasFactory;
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['description_checked_at' => 'datetime'];
+    }
+
+    /** Queues the synopsis lookup unless it was already done (found or not). */
+    public function describeLater(): void
+    {
+        if ($this->description_checked_at === null) {
+            FetchTitleDescription::dispatch($this);
+        }
+    }
 
     /** " Attack On Titán " → "attack on titan". Also used by notes. */
     public static function normalize(string $name): string

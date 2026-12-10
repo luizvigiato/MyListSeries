@@ -152,11 +152,23 @@ sudo nginx -t && sudo systemctl restart nginx
 
 `nginx -t` precisa dizer _syntax is ok_ e _test is successful_. O arquivo já aponta para `/var/www/MyListSeries/public` e para o socket `php8.4-fpm.sock`.
 
+## 11b. Worker da fila (sinopses)
+
+As sinopses das séries são buscadas em segundo plano por um _worker_. O arquivo já está pronto para este guia (usuário `ubuntu`, pasta `/var/www/MyListSeries`):
+
+```bash
+sudo cp /var/www/MyListSeries/docs/deploy/mylistseries-queue.service /etc/systemd/system/
+sudo systemctl enable --now mylistseries-queue
+systemctl status mylistseries-queue   # deve mostrar "active (running)"
+```
+
+Sinopses em português: crie uma chave grátis em [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api) (no campo de URL da aplicação, o link do repositório serve), coloque em `TMDB_API_KEY=` no `.env` e rode `php artisan config:cache && php artisan queue:restart`. Sem chave, as sinopses vêm da AniList (animes, em inglês).
+
 ## 12. Testar
 
 1. Abra `https://seu-dominio` no computador: deve aparecer o login com o cadeado de HTTPS.
 2. Crie uma conta e confirme o e-mail (se não chegar, veja `storage/logs/laravel.log` e os dados de SMTP no `.env`).
-3. Adicione uma série com capa (testa upload e permissões).
+3. Adicione uma série com capa (testa upload e permissões). Alguns segundos depois, a página da série mostra a **Sinopse** (testa o worker).
 4. No celular: abra o endereço, use um pouco e toque em **Instalar** no aviso acima da barra de baixo.
 
 ## Atualizar depois
@@ -194,6 +206,7 @@ Copie a pasta `~/backups` para fora da máquina de vez em quando (ex.: `scp -r u
 | Site não abre (timeout)                 | porta fechada: confira as **duas** regras do passo 3 (Security List da Oracle e `iptables`)                                |
 | `certbot` falha                         | o DuckDNS ainda não aponta para o IP (`ping seu-dominio`), ou a porta 80 está fechada                                      |
 | Erro 502 Bad Gateway                    | PHP-FPM parado ou socket diferente: `sudo systemctl status php8.4-fpm` e `ls /run/php/`                                    |
+| Sinopse nunca aparece                   | worker parado: `systemctl status mylistseries-queue` e `journalctl -u mylistseries-queue -n 50`                            |
 | Erro 500                                | `tail -50 /var/www/MyListSeries/storage/logs/laravel.log`                                                                  |
 | Upload de capa falha                    | arquivo acima de 5 MB, ou `client_max_body_size` removido do nginx                                                         |
 | Botão "Instalar" não aparece no celular | precisa de HTTPS válido; se você já tocou no X do aviso, use o menu do Chrome → _Instalar app_                             |

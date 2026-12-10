@@ -24,7 +24,11 @@ import { show as friendShow } from '@/routes/friends';
 import { create, index, show } from '@/routes/series';
 import type { FriendsRating, SeriesCardData } from '@/types';
 
-type SeriesPage = SeriesCardData & { comment: string | null };
+type SeriesPage = SeriesCardData & {
+    comment: string | null;
+    /** Title synopsis, fetched in the background (may not exist yet). */
+    description: string | null;
+};
 
 type FriendActivity = {
     id: number;
@@ -179,6 +183,20 @@ export default function SeriesShow({
                             </blockquote>
                         )}
                     </header>
+
+                    {series.description && (
+                        <section
+                            aria-labelledby="synopsis"
+                            className="grid gap-2"
+                        >
+                            <h2 id="synopsis" className="text-xl font-bold">
+                                {t('series.synopsis')}
+                            </h2>
+                            <p className="whitespace-pre-line text-muted-foreground">
+                                {series.description}
+                            </p>
+                        </section>
+                    )}
 
                     {canEdit && (
                         <section
