@@ -98,12 +98,12 @@ class FriendController extends Controller
      */
     private function search(User $me, string $q, $rows): array
     {
-        $like = '%'.addcslashes(mb_strtolower($q), '\\%_').'%';
+        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_strtolower($q)).'%';
 
         return User::query()
             ->whereKeyNot($me->id)
             ->where(fn ($query) => $query
-                ->whereRaw("lower(name) like ? escape '\\'", [$like])
+                ->whereRaw("lower(name) like ? escape '!'", [$like])
                 ->orWhere('email', mb_strtolower($q)))
             ->orderBy('name')
             ->limit(10)

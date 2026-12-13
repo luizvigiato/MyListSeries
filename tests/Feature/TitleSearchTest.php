@@ -53,9 +53,13 @@ class TitleSearchTest extends TestCase
     {
         Title::findOrCreateByName('Frieren');
         Title::findOrCreateByName('100% Orange');
+        Title::findOrCreateByName('Yes! Precure 5');
         $this->actingAs(User::factory()->create());
 
         $this->getJson(route('titles.search', ['q' => '%%']))->assertExactJson([]);
+        // "!" is the escape character in the query: it must still match itself.
+        $this->getJson(route('titles.search', ['q' => 's! p']))->assertExactJson([['id' => Title::where('name', 'Yes! Precure 5')->value('id'), 'name' => 'Yes! Precure 5']]);
+        $this->getJson(route('titles.search', ['q' => '!%']))->assertExactJson([]);
         $this->getJson(route('titles.search', ['q' => '0% o']))->assertJsonPath('0.name', '100% Orange');
     }
 }

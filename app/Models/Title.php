@@ -65,11 +65,11 @@ class Title extends Model
     #[Scope]
     protected function matching(Builder $query, string $text): void
     {
-        $like = addcslashes(self::normalize($text), '\\%_');
+        $like = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], self::normalize($text));
 
-        // Explicit ESCAPE: SQLite (tests) has no default escape character, Postgres does.
-        $query->whereRaw("normalized_name like ? escape '\\'", ["%{$like}%"])
-            ->orderByRaw("case when normalized_name like ? escape '\\' then 0 else 1 end", ["{$like}%"]);
+        // Explicit ESCAPE '!': SQLite has no default; a backslash literal breaks MySQL.
+        $query->whereRaw("normalized_name like ? escape '!'", ["%{$like}%"])
+            ->orderByRaw("case when normalized_name like ? escape '!' then 0 else 1 end", ["{$like}%"]);
     }
 
     /** @return HasMany<Series, $this> */

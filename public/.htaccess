@@ -27,13 +27,14 @@
 # PWA (PLANEJAMENTO §14.3): the service worker lives in /build but controls the whole
 # site and must never be cached, or updates would not arrive. Same rules as docker/Caddyfile.
 <IfModule mod_headers.c>
-    <If "%{REQUEST_URI} == '/build/sw.js'">
+    # (/public)? : on shared hosting a root .htaccess rewrites everything into public/.
+    <If "%{REQUEST_URI} =~ m#^(/public)?/build/sw\.js$#">
         Header set Service-Worker-Allowed "/"
     </If>
-    <If "%{REQUEST_URI} =~ m#^/build/(sw\.js|workbox-[^/]*\.js|manifest\.webmanifest)$#">
+    <If "%{REQUEST_URI} =~ m#^(/public)?/build/(sw\.js|workbox-[^/]*\.js|manifest\.webmanifest)$#">
         Header set Cache-Control "no-cache"
     </If>
-    <If "%{REQUEST_URI} =~ m#^/build/assets/#">
+    <If "%{REQUEST_URI} =~ m#^(/public)?/build/assets/#">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </If>
 </IfModule>

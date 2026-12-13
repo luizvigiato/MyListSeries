@@ -40,7 +40,9 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // public/storage: normally the storage:link symlink to storage/app/public; on shared
+            // hosting that can't create symlinks it's a plain folder, and images still load.
+            'root' => public_path('storage'),
             // Relative: images load from whatever address the app was opened at (LAN IP, tunnel, domain),
             // not from APP_URL, which a fresh clone leaves as localhost.
             'url' => '/storage',
