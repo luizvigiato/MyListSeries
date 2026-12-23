@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\MangaRequest;
 use App\Models\Manga;
+use App\Models\Note;
 use App\Support\ImageStore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,9 +30,12 @@ class MangaController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return Inertia::render('mangas/form', ['manga' => null]);
+        // "Found it → add" from a note: prefill the name (only the user's own notes).
+        $note = $request->user()->notes()->find($request->integer('from_note'));
+
+        return Inertia::render('mangas/form', ['manga' => null, 'fromNote' => $note?->only(['id', 'content'])]);
     }
 
     public function store(MangaRequest $request): RedirectResponse
@@ -40,7 +44,11 @@ class MangaController extends Controller
         $manga->cover = $this->newCover($request);
         $manga->save();
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('manga.saved')]);
+        $removed = Note::removeFor($request->user(), $manga->name, $request->integer('from_note'));
+        $message = $removed > 0
+            ? trans_choice('manga.added_notes_removed', $removed, ['count' => $removed])
+            : __('manga.saved');
+        Inertia::flash('toast', ['type' => 'success', 'message' => $message]);
 
         return to_route('mangas.index');
     }

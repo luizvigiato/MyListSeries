@@ -151,7 +151,7 @@ class SeriesController extends Controller
         $series->save();
         $series->title->describeLater();
 
-        $removed = $this->removeNotesFor($request, $series);
+        $removed = Note::removeFor($request->user(), $series->title->name, $request->integer('from_note'));
         $message = $removed > 0
             ? trans_choice('series.added_notes_removed', $removed, ['count' => $removed])
             : __('series.saved');
@@ -183,23 +183,6 @@ class SeriesController extends Controller
             : null;
 
         return $source?->cover ? $this->images->copy($source->cover) : null;
-    }
-
-    /**
-     * Notes that disappear when the series is added (§13): the note the form
-     * came from, plus the user's notes whose normalized text equals the title.
-     * No "contains" matching: "something like Naruto" is not "Naruto".
-     */
-    private function removeNotesFor(SeriesRequest $request, Series $series): int
-    {
-        $normalized = $series->title->normalized_name;
-
-        $ids = $request->user()->notes()->get(['id', 'content'])
-            ->filter(fn (Note $note) => $note->id === $request->integer('from_note')
-                || Title::normalize($note->content) === $normalized)
-            ->modelKeys();
-
-        return $ids ? $request->user()->notes()->whereKey($ids)->delete() : 0;
     }
 
     public function edit(Request $request, Series $series): Response

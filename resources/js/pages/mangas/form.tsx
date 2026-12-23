@@ -14,7 +14,14 @@ import { Spinner } from '@/components/ui/spinner';
 import { useTranslation } from '@/lib/i18n';
 import type { MangaFormData } from '@/types';
 
-export default function MangaForm({ manga }: { manga: MangaFormData | null }) {
+export default function MangaForm({
+    manga,
+    fromNote = null,
+}: {
+    manga: MangaFormData | null;
+    /** "Found it → add" from a note: prefills the name; the note is removed on save. */
+    fromNote?: { id: number; content: string } | null;
+}) {
     const { t } = useTranslation();
     /** AniList cover picked in the form; the server downloads it on save. */
     const [remoteCover, setRemoteCover] = useState<string | null>(null);
@@ -39,6 +46,13 @@ export default function MangaForm({ manga }: { manga: MangaFormData | null }) {
                 >
                     {({ processing, errors }) => (
                         <>
+                            {fromNote && (
+                                <input
+                                    type="hidden"
+                                    name="from_note"
+                                    value={fromNote.id}
+                                />
+                            )}
                             <div className="grid gap-2">
                                 <Label htmlFor="name">
                                     {t('manga.field.name')}
@@ -49,7 +63,9 @@ export default function MangaForm({ manga }: { manga: MangaFormData | null }) {
                                     required
                                     maxLength={150}
                                     autoFocus={!manga}
-                                    defaultValue={manga?.name}
+                                    defaultValue={
+                                        manga?.name ?? fromNote?.content
+                                    }
                                     placeholder={t(
                                         'manga.field.name_placeholder',
                                     )}

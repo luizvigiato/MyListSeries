@@ -152,9 +152,9 @@
     "series.my_review": "Minha avaliação",
     "series.no_friend_ratings": "Nenhum amigo avaliou ainda.",
     "series.added_notes_removed": "Série adicionada · :count anotação removida|Série adicionada · :count anotações removidas",
-    "notes.placeholder": "O que você quer assistir?",
+    "notes.placeholder": "O que você quer assistir ou ler?",
     "notes.add": "Anotar",
-    "notes.empty": "Anote séries que você quer assistir. Quando adicionar uma à sua lista, a anotação some sozinha.",
+    "notes.empty": "Anote séries e mangás que você quer conferir. Quando adicionar um deles às suas listas, a anotação some sozinha.",
     "notes.found_it": "Já achei → adicionar",
     "notes.edit": "Editar anotação",
     "notes.delete": "Apagar anotação",
@@ -253,5 +253,8 @@
     "manga.field.comment_placeholder": "O que você achou?",
     "covers.hint_manga": "Busca na AniList pelo nome acima (só mangás). Se você enviar uma imagem, ela tem prioridade.",
     "nav.add_series": "Nova série",
-    "nav.add_manga": "Novo mangá"
+    "nav.add_manga": "Novo mangá",
+    "manga.added_notes_removed": "Mangá adicionado · :count anotação removida|Mangá adicionado · :count anotações removidas",
+    "notes.add_series": "É uma série",
+    "notes.add_manga": "É um mangá"
 }

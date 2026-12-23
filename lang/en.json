@@ -152,9 +152,9 @@
     "series.my_review": "My rating",
     "series.no_friend_ratings": "No friend has rated it yet.",
     "series.added_notes_removed": "Series added · :count note removed|Series added · :count notes removed",
-    "notes.placeholder": "What do you want to watch?",
+    "notes.placeholder": "What do you want to watch or read?",
     "notes.add": "Add",
-    "notes.empty": "Write down series you want to watch. When you add one to your list, its note goes away.",
+    "notes.empty": "Note series and manga you want to check out. When you add one to your lists, the note goes away on its own.",
     "notes.found_it": "Found it → add",
     "notes.edit": "Edit note",
     "notes.delete": "Delete note",
@@ -253,5 +253,8 @@
     "manga.field.comment_placeholder": "What did you think?",
     "covers.hint_manga": "Searches AniList by the name above (manga only). An uploaded image wins.",
     "nav.add_series": "New series",
-    "nav.add_manga": "New manga"
+    "nav.add_manga": "New manga",
+    "manga.added_notes_removed": "Manga added · :count note removed|Manga added · :count notes removed",
+    "notes.add_series": "It's a series",
+    "notes.add_manga": "It's a manga"
 }

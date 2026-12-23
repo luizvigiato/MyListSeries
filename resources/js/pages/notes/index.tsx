@@ -1,14 +1,30 @@
 import { Form, Head, Link, router } from '@inertiajs/react';
-import { Check, NotebookPen, Pencil, Plus, Trash2, X } from 'lucide-react';
+import {
+    BookOpen,
+    Check,
+    List,
+    NotebookPen,
+    Pencil,
+    Plus,
+    Trash2,
+    X,
+} from 'lucide-react';
 import { useState } from 'react';
 import NoteController from '@/actions/App/Http/Controllers/NoteController';
 import ConfirmDialog from '@/components/confirm-dialog';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { useTranslation } from '@/lib/i18n';
 import { index } from '@/routes/notes';
-import { create } from '@/routes/series';
+import { create as createManga } from '@/routes/mangas';
+import { create as createSeries } from '@/routes/series';
 
 type Note = { id: number; content: string };
 
@@ -134,17 +150,50 @@ export default function NotesIndex({ notes }: { notes: Note[] }) {
                                             {note.content}
                                         </p>
                                         <div className="flex items-center gap-1">
-                                            <Button size="sm" asChild>
-                                                <Link
-                                                    href={create.url({
-                                                        query: {
-                                                            from_note: note.id,
-                                                        },
-                                                    })}
-                                                >
-                                                    {t('notes.found_it')}
-                                                </Link>
-                                            </Button>
+                                            {/* Series or manga: the note becomes either. */}
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild>
+                                                    <Button size="sm">
+                                                        {t('notes.found_it')}
+                                                    </Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent align="end">
+                                                    <DropdownMenuItem asChild>
+                                                        <Link
+                                                            href={createSeries.url(
+                                                                {
+                                                                    query: {
+                                                                        from_note:
+                                                                            note.id,
+                                                                    },
+                                                                },
+                                                            )}
+                                                        >
+                                                            <List />
+                                                            {t(
+                                                                'notes.add_series',
+                                                            )}
+                                                        </Link>
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuItem asChild>
+                                                        <Link
+                                                            href={createManga.url(
+                                                                {
+                                                                    query: {
+                                                                        from_note:
+                                                                            note.id,
+                                                                    },
+                                                                },
+                                                            )}
+                                                        >
+                                                            <BookOpen />
+                                                            {t(
+                                                                'notes.add_manga',
+                                                            )}
+                                                        </Link>
+                                                    </DropdownMenuItem>
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
                                             <Button
                                                 size="icon"
                                                 variant="ghost"
