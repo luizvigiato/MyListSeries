@@ -66,6 +66,7 @@ class ProfileController extends Controller
         // Files are not covered by the database cascade.
         $images->delete($user->photo);
         $user->series()->whereNotNull('cover')->pluck('cover')->each(fn (string $cover) => $images->delete($cover));
+        $user->mangas()->whereNotNull('cover')->pluck('cover')->each(fn (string $cover) => $images->delete($cover));
 
         Auth::logout();
 

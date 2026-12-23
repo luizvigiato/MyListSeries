@@ -10,13 +10,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
-/** Cover suggestions from AniList (§11.5): free API, no key; anime only. */
+/** Cover suggestions from AniList (§11.5): free API, no key; anime, or manga with type=manga. */
 class CoverSearchController extends Controller
 {
     private const QUERY = <<<'GRAPHQL'
-        query ($search: String) {
+        query ($search: String, $type: MediaType) {
           Page(perPage: 8) {
-            media(search: $search, type: ANIME) {
+            media(search: $search, type: $type) {
               id
               title { romaji english }
               coverImage { extraLarge }
@@ -33,11 +33,12 @@ class CoverSearchController extends Controller
             return response()->json(['unavailable' => false, 'results' => []]);
         }
 
-        $key = 'anilist-covers:'.md5($query);
+        $type = $request->query('type') === 'manga' ? 'MANGA' : 'ANIME';
+        $key = 'anilist-covers:'.$type.':'.md5($query);
         $results = Cache::get($key);
 
         if ($results === null) {
-            $results = $this->fetch($query);
+            $results = $this->fetch($query, $type);
 
             if ($results === null) {
                 // Not cached: the next try may work.
@@ -51,11 +52,11 @@ class CoverSearchController extends Controller
     }
 
     /** @return array<int, array{title: string, url: string}>|null null when AniList is unreachable or erroring */
-    private function fetch(string $query): ?array
+    private function fetch(string $query, string $type): ?array
     {
         try {
             $response = Http::timeout(5)->acceptJson()
-                ->post('https://graphql.anilist.co', ['query' => self::QUERY, 'variables' => ['search' => $query]]);
+                ->post('https://graphql.anilist.co', ['query' => self::QUERY, 'variables' => ['search' => $query, 'type' => $type]]);
         } catch (ConnectionException) {
             return null;
         }

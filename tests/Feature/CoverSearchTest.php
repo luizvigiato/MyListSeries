@@ -55,6 +55,19 @@ class CoverSearchTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_manga_type_searches_anilist_manga_with_its_own_cache()
+    {
+        $this->fakeAniList();
+        $this->actingAs(User::factory()->create());
+
+        $this->getJson(route('covers.search', ['q' => 'Frieren']))->assertJsonCount(1, 'results');
+        $this->getJson(route('covers.search', ['q' => 'Frieren', 'type' => 'manga']))->assertJsonCount(1, 'results');
+
+        Http::assertSentCount(2);
+        Http::assertSent(fn ($request) => $request['variables']['type'] === 'MANGA');
+        Http::assertSent(fn ($request) => $request['variables']['type'] === 'ANIME');
+    }
+
     public function test_short_query_does_not_call_anilist()
     {
         Http::fake();

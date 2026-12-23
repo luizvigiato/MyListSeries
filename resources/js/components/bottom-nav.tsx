@@ -46,7 +46,7 @@ export function BottomNav() {
                                             active ? 'page' : undefined
                                         }
                                         className={cn(
-                                            'flex min-h-11 min-w-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem]',
+                                            'flex min-h-11 min-w-14 flex-col items-center justify-center gap-0.5 text-center text-[0.6875rem] leading-tight',
                                             active
                                                 ? 'font-semibold text-foreground'
                                                 : 'text-muted-foreground',

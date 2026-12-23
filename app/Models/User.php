@@ -86,6 +86,12 @@ class User extends Authenticatable implements HasLocalePreference
         return $this->hasMany(Series::class);
     }
 
+    /** @return HasMany<Manga, $this> */
+    public function mangas(): HasMany
+    {
+        return $this->hasMany(Manga::class);
+    }
+
     /**
      * Public URL of the profile photo, used by the frontend avatar.
      *

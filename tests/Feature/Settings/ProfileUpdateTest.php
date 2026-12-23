@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Settings;
 
+use App\Models\Manga;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProfileUpdateTest extends TestCase
@@ -106,7 +108,10 @@ class ProfileUpdateTest extends TestCase
 
     public function test_user_can_delete_their_account()
     {
+        Storage::fake('public');
         $user = User::factory()->create();
+        Storage::disk('public')->put('covers/manga.webp', 'x');
+        Manga::factory()->for($user)->create(['cover' => 'covers/manga.webp']);
 
         $response = $this
             ->actingAs($user)
@@ -120,6 +125,7 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertGuest();
         $this->assertNull($user->fresh());
+        Storage::disk('public')->assertMissing('covers/manga.webp');
     }
 
     public function test_correct_password_must_be_provided_to_delete_account()

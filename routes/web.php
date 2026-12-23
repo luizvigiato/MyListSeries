@@ -4,6 +4,7 @@ use App\Http\Controllers\CoverSearchController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FriendController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MangaController;
 use App\Http\Controllers\NoteController;
 use App\Http\Controllers\SeriesController;
 use App\Http\Controllers\TitleController;
@@ -32,6 +33,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('series/{series}/next-episode', [SeriesController::class, 'nextEpisode'])->name('series.next-episode');
     Route::patch('series/{series}/next-season', [SeriesController::class, 'nextSeason'])->name('series.next-season');
     Route::patch('series/{series}/finished', [SeriesController::class, 'finished'])->name('series.finished');
+
+    Route::resource('mangas', MangaController::class)->except(['show']);
+    Route::patch('mangas/{manga}/next-chapter', [MangaController::class, 'nextChapter'])->name('mangas.next-chapter');
+    Route::patch('mangas/{manga}/finished', [MangaController::class, 'finished'])->name('mangas.finished');
 
     Route::get('friends', [FriendController::class, 'index'])->name('friends.index');
     Route::get('friends/{user}', [FriendController::class, 'show'])->name('friends.show');

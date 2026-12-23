@@ -16,8 +16,11 @@ export default function CoverSearch({
     nameInputId,
     selected,
     onSelect,
+    type = 'anime',
 }: {
     nameInputId: string;
+    /** AniList media type to search. */
+    type?: 'anime' | 'manga';
     selected: string | null;
     onSelect: (url: string | null) => void;
 }) {
@@ -38,7 +41,7 @@ export default function CoverSearch({
         }
 
         setStatus('loading');
-        fetch(search.url({ query: { q } }), {
+        fetch(search.url({ query: { q, type } }), {
             headers: { Accept: 'application/json' },
         })
             .then((response) => {
@@ -119,7 +122,9 @@ export default function CoverSearch({
                     })}
                 </ul>
             )}
-            <p className="text-xs text-muted-foreground">{t('covers.hint')}</p>
+            <p className="text-xs text-muted-foreground">
+                {t(type === 'manga' ? 'covers.hint_manga' : 'covers.hint')}
+            </p>
         </div>
     );
 }

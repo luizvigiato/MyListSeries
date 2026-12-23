@@ -1,5 +1,6 @@
-import { Home, List, NotebookPen, Plus, Users } from 'lucide-react';
+import { BookOpen, Home, List, NotebookPen, Plus, Users } from 'lucide-react';
 import { dashboard } from '@/routes';
+import { index as mangas } from '@/routes/mangas';
 import { index as friends } from '@/routes/friends';
 import { index as notes } from '@/routes/notes';
 import { create as addSeries, index as series } from '@/routes/series';
@@ -16,6 +17,7 @@ export type AppNavItem = NavItem & {
 export const navItems: AppNavItem[] = [
     { title: 'nav.dashboard', href: dashboard(), icon: Home },
     { title: 'nav.series', href: series(), icon: List },
+    { title: 'nav.mangas', href: mangas(), icon: BookOpen },
     { title: 'nav.add', href: addSeries(), icon: Plus, primary: true },
     { title: 'nav.friends', href: friends(), icon: Users },
     { title: 'nav.notes', href: notes(), icon: NotebookPen },
