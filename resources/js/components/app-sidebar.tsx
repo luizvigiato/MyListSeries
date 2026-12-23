@@ -1,3 +1,4 @@
+import { AddMenu } from '@/components/add-menu';
 import { Link, usePage } from '@inertiajs/react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
@@ -41,16 +42,15 @@ export function AppSidebar() {
                     <SidebarGroup className="px-2 pb-0">
                         <SidebarMenu>
                             <SidebarMenuItem>
-                                <SidebarMenuButton
-                                    asChild
-                                    tooltip={{ children: t(add.title) }}
-                                    className="bg-primary font-semibold text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
-                                >
-                                    <Link href={add.href}>
+                                <AddMenu side="right" align="start">
+                                    <SidebarMenuButton
+                                        tooltip={{ children: t(add.title) }}
+                                        className="bg-primary font-semibold text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground data-[state=open]:bg-primary/90 data-[state=open]:text-primary-foreground"
+                                    >
                                         <add.icon />
                                         <span>{t(add.title)}</span>
-                                    </Link>
-                                </SidebarMenuButton>
+                                    </SidebarMenuButton>
+                                </AddMenu>
                             </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarGroup>

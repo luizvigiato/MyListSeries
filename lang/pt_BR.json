@@ -251,5 +251,7 @@
     "manga.field.rating": "Nota",
     "manga.field.comment": "Comentário",
     "manga.field.comment_placeholder": "O que você achou?",
-    "covers.hint_manga": "Busca na AniList pelo nome acima (só mangás). Se você enviar uma imagem, ela tem prioridade."
+    "covers.hint_manga": "Busca na AniList pelo nome acima (só mangás). Se você enviar uma imagem, ela tem prioridade.",
+    "nav.add_series": "Nova série",
+    "nav.add_manga": "Novo mangá"
 }

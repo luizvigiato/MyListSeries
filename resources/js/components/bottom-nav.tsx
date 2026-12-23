@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { AddMenu } from '@/components/add-menu';
 import { InstallHint } from '@/components/install-hint';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useTranslation } from '@/lib/i18n';
@@ -29,16 +30,18 @@ export function BottomNav() {
                                 className="flex flex-1 justify-center"
                             >
                                 {item.primary ? (
-                                    <Link
-                                        href={item.href}
-                                        aria-label={t(item.title)}
-                                        className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm"
-                                    >
-                                        <Icon
-                                            className="size-6"
-                                            strokeWidth={2.5}
-                                        />
-                                    </Link>
+                                    <AddMenu side="top" align="center">
+                                        <button
+                                            type="button"
+                                            aria-label={t(item.title)}
+                                            className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm"
+                                        >
+                                            <Icon
+                                                className="size-6"
+                                                strokeWidth={2.5}
+                                            />
+                                        </button>
+                                    </AddMenu>
                                 ) : (
                                     <Link
                                         href={item.href}

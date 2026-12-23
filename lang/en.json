@@ -251,5 +251,7 @@
     "manga.field.rating": "Rating",
     "manga.field.comment": "Comment",
     "manga.field.comment_placeholder": "What did you think?",
-    "covers.hint_manga": "Searches AniList by the name above (manga only). An uploaded image wins."
+    "covers.hint_manga": "Searches AniList by the name above (manga only). An uploaded image wins.",
+    "nav.add_series": "New series",
+    "nav.add_manga": "New manga"
 }
